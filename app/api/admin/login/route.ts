@@ -2,12 +2,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyCredentials, createSessionToken, setSessionCookie } from '@/lib/auth';
 import { verifyTOTP, isTOTPConfigured } from '@/lib/totp';
 import { appendAuditEvent, extractIp } from '@/lib/audit';
+import { isRateLimited, recordFailure, clearAttempts } from '@/lib/rateLimit';
 
 export async function POST(req: NextRequest) {
   const ip = extractIp(req);
   const userAgent = req.headers.get('user-agent') ?? 'unknown';
 
   try {
+    if (isRateLimited(ip)) {
+      await appendAuditEvent({ type: 'LOGIN_BLOCKED', username: 'unknown', ip, userAgent, reason: 'Rate limited' });
+      return NextResponse.json({ error: 'Too many attempts. Please try again later.' }, { status: 429 });
+    }
+
     const { username, password, totpCode } = await req.json();
 
     if (!username || !password) {
@@ -15,6 +21,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (!verifyCredentials(username, password)) {
+      recordFailure(ip);
       await Promise.all([
         new Promise((r) => setTimeout(r, 500)),
         appendAuditEvent({
@@ -33,6 +40,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Two-factor code required' }, { status: 400 });
       }
       if (!verifyTOTP(process.env.ADMIN_TOTP_SECRET!, totpCode)) {
+        recordFailure(ip);
         await Promise.all([
           new Promise((r) => setTimeout(r, 500)),
           appendAuditEvent({
@@ -47,6 +55,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    clearAttempts(ip);
     const token = createSessionToken();
     await Promise.all([
       setSessionCookie(token),

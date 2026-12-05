@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { randomBytes } from 'crypto';
 
-export type AuditEventType = 'LOGIN_SUCCESS' | 'LOGIN_FAILURE';
+export type AuditEventType = 'LOGIN_SUCCESS' | 'LOGIN_FAILURE' | 'LOGIN_BLOCKED';
 
 export interface AuditEvent {
   id: string;
@@ -21,12 +21,11 @@ const MAX_EVENTS = 200;
 export async function getAuditLog(): Promise<AuditEvent[]> {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
-      const { list } = await import('@vercel/blob');
-      const { blobs } = await list({ prefix: BLOB_PATHNAME });
-      const blob = blobs.find((b) => b.pathname === BLOB_PATHNAME);
-      if (blob) {
-        const res = await fetch(blob.url, { cache: 'no-store' });
-        if (res.ok) return (await res.json()) as AuditEvent[];
+      const { get } = await import('@vercel/blob');
+      const result = await get(BLOB_PATHNAME, { access: 'private', useCache: false });
+      if (result?.stream) {
+        const text = await new Response(result.stream).text();
+        return JSON.parse(text) as AuditEvent[];
       }
     } catch (e) {
       console.error('[audit] blob read failed:', e);
@@ -63,7 +62,7 @@ export async function appendAuditEvent(
     try {
       const { put } = await import('@vercel/blob');
       await put(BLOB_PATHNAME, json, {
-        access: 'public',
+        access: 'private',
         contentType: 'application/json',
         addRandomSuffix: false,
       });

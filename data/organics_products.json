@@ -15,7 +15,7 @@
         "price": 100
       }
     ],
-    "stock": false,
+    "stock": true,
     "ingredients": [],
     "images": [
       "/images/pages/india/product_images/amla_powder/NYR03685.JPG"

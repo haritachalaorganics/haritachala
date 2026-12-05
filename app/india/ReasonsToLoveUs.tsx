@@ -340,6 +340,7 @@ function SectionHeader() {
 
   return (
     <div
+      id="reasons-to-love-us"
       ref={ref}
       className="w-full py-8 md:py-10 text-center"
       style={{ backgroundColor: 'var(--foreground-pink)' }}

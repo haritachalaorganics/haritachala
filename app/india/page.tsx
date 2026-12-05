@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import NavBar from '@/components/NavBar';
+import IndiaNavBar from '@/components/IndiaNavBar';
 import IndiaHeroSection from './IndiaHeroSection';
 import IndiaProductsSection from './IndiaProductsSection';
 import ContactUs from '@/components/ContactUs';
@@ -58,18 +58,20 @@ export default async function IndiaPage() {
   return (
     <div className="relative">
       <div className="absolute top-0 left-0 right-0 z-30">
-        <NavBar showOrderNow={false} />
+        <IndiaNavBar />
       </div>
 
       <IndiaHeroSection />
       <IndiaProductsSection products={products} />
-      <ContactUs
-        bottomImage="/images/pages/faq/faq.contactUs.namaste.png"
-        locationTitle="India"
-        address="Sri Sainathuni Dhyana Mandiram, Girivalam Rd, Tiruvannamalai, Tamil Nadu"
-        phoneNumber="+91 93200 97980"
-        socialPhoneHref="tel:+919320097980"
-      />
+      <div id="contact-india">
+        <ContactUs
+          bottomImage="/images/pages/faq/faq.contactUs.namaste.png"
+          locationTitle="India"
+          address="Sri Sainathuni Dhyana Mandiram, Girivalam Rd, Tiruvannamalai, Tamil Nadu"
+          phoneNumber="+91 93200 97980"
+          socialPhoneHref="tel:+919320097980"
+        />
+      </div>
     </div>
   );
 }

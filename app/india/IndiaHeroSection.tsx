@@ -5,7 +5,7 @@ import StaggerItem from '@/components/animations/StaggerItem';
 
 export default function IndiaHeroSection() {
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-white">
+    <section id="india-home" className="relative w-full h-screen overflow-hidden bg-white">
       <video
         autoPlay
         loop

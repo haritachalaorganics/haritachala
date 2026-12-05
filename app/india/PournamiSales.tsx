@@ -6,7 +6,6 @@ import { FaTimes } from 'react-icons/fa';
 
 const photos = [
   { src: '/images/pages/india/pournami_1.jpeg',         alt: 'Pournami night at Haritachala' },
-  { src: '/images/pages/india/pournami_volunteers.JPG', alt: 'Haritachala volunteers at Pournami' },
   { src: '/images/pages/india/pournami_2.jpeg',         alt: 'Full moon stall at Haritachala' },
 ];
 
@@ -48,7 +47,7 @@ export default function PournamiSales() {
   }, [videoOpen]);
 
   return (
-    <section style={{ backgroundColor: 'var(--background-pink)' }}>
+    <section id="pournami-sales" style={{ backgroundColor: 'var(--background-pink)' }}>
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 lg:py-24">
 
         {/* Header */}
@@ -87,89 +86,87 @@ export default function PournamiSales() {
           </p>
         </div>
 
-        {/* Text card — full width, matching the photo strip below */}
-        <div
-          className="mb-4 md:mb-5"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? 'translateY(0)' : 'translateY(24px)',
-            transition: 'opacity 0.7s ease-out 0.3s, transform 0.7s ease-out 0.3s',
-          }}
-        >
-          <div
-            className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
-            style={{ borderTop: '4px solid var(--foreground-pink)' }}
-          >
-            <p
-              className="rubik-light text-base md:text-lg leading-relaxed mb-4"
-              style={{ color: 'var(--foreground-pink)' }}
-            >
-              Each month on the night of Pournami, Full Moon Night, the mandir remains open all
-              night as devotees walk the Giripradhakshina. Our Haritachala Organics stall and
-              plant nursery remain open through the night as well, supported by our staff and
-              volunteers, offering freshly brewed herbal teas, refreshing drinks, wholesome
-              snacks, and herbal botanicals and powders to nourish you along the way.
-              Some of our full moon volunteers are pictured below, along with our mandir.
-            </p>
-            <p
-              className="rubik-light text-base md:text-lg leading-relaxed mb-6"
-              style={{ color: 'var(--foreground-pink)' }}
-            >
-              100% of proceeds from our Full Moon Sales directly support Haritachala, our Sai
-              Baba temple, spiritual retreats, our biodiverse organic farm, and the livelihoods
-              of rural women.
-            </p>
-            <p
-              className="rubik-light text-base md:text-lg leading-relaxed mb-6 text-center"
-              style={{ color: 'var(--foreground-pink)' }}
-            >
-              Watch clips from our Full Moon nights by clicking the button below.
-            </p>
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={() => setVideoOpen(true)}
-                className="inline-flex items-center gap-3 px-7 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-md"
-                style={{ backgroundColor: 'var(--foreground-pink)', color: 'white' }}
+        {/* Two photos side by side on top, longer text card below */}
+        <div className="flex flex-col items-center gap-5 md:gap-6">
+
+          {/* Photos row */}
+          <div className="w-full grid grid-cols-2 gap-4 md:gap-5">
+            {photos.map((photo, i) => (
+              <div
+                key={photo.src}
+                className="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300"
+                style={{
+                  aspectRatio: '4 / 3',
+                  opacity: visible ? 1 : 0,
+                  transform: visible ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
+                  transition: `opacity 0.75s ease-out ${0.1 + i * 0.12}s, transform 0.75s ease-out ${0.1 + i * 0.12}s`,
+                }}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-                Watch Here
-              </button>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 40rem"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Text card */}
+          <div
+            className="w-full"
+            style={{
+              opacity: visible ? 1 : 0,
+              transform: visible ? 'translateY(0)' : 'translateY(24px)',
+              transition: 'opacity 0.75s ease-out 0.35s, transform 0.75s ease-out 0.35s',
+            }}
+          >
+            <div
+              className="w-full bg-white rounded-3xl shadow-xl overflow-hidden relative p-8 md:p-12 lg:p-16 text-center"
+              style={{ borderTop: '5px solid var(--foreground-pink)' }}
+            >
+              <p
+                className="rubik-light text-base md:text-lg leading-relaxed mb-4"
+                style={{ color: 'var(--foreground-pink)' }}
+              >
+                Each month on the night of Pournami, Full Moon Night, the mandir remains open all
+                night as devotees walk the Giripradhakshina. Our Haritachala Organics stall and
+                plant nursery remain open through the night as well, supported by our staff and
+                volunteers, offering freshly brewed herbal teas, refreshing drinks, wholesome
+                snacks, and herbal botanicals and powders to nourish you along the way.
+                Some of our full moon volunteers are pictured above, along with our mandir.
+              </p>
+              <p
+                className="rubik-light text-base md:text-lg leading-relaxed mb-6"
+                style={{ color: 'var(--foreground-pink)' }}
+              >
+                100% of proceeds from our Full Moon Sales directly support Haritachala, our Sai
+                Baba temple, spiritual retreats, our biodiverse organic farm, and the livelihoods
+                of rural women.
+              </p>
+              <p
+                className="rubik-light text-base md:text-lg leading-relaxed mb-6"
+                style={{ color: 'var(--foreground-pink)' }}
+              >
+                Watch clips from our Full Moon nights by clicking the button below.
+              </p>
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  className="inline-flex items-center gap-3 px-7 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-md"
+                  style={{ backgroundColor: 'var(--foreground-pink)', color: 'white' }}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  Watch Here
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Photo strip */}
-        <div
-          className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? 'translateY(0)' : 'translateY(24px)',
-            transition: 'opacity 0.7s ease-out 0.45s, transform 0.7s ease-out 0.45s',
-          }}
-        >
-          {photos.map((photo, i) => (
-            <div
-              key={photo.src}
-              className="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300"
-              style={{
-                aspectRatio: '3 / 2',
-                opacity: visible ? 1 : 0,
-                transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
-                transition: `opacity 0.75s ease-out ${0.45 + i * 0.12}s, transform 0.75s ease-out ${0.45 + i * 0.12}s`,
-              }}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, 33vw"
-              />
-            </div>
-          ))}
         </div>
 
       </div>

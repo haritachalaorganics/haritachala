@@ -77,7 +77,7 @@ export default function TeaCollection({ products }: Props) {
   if (teas.length === 0) return null;
 
   return (
-    <section style={{ backgroundColor: 'var(--background-purple)' }}>
+    <section id="tea-collection" style={{ backgroundColor: 'var(--background-purple)' }}>
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 lg:py-24">
 
         {/* Header */}

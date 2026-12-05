@@ -327,11 +327,11 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       {/* 3. Products Available — always shows teaser; shop opens as modal */}
       <section
         id="products-india"
-        className="w-full -mt-px pt-10 md:pt-12 lg:pt-16 pb-16 md:pb-20"
+        className="w-full -mt-px pt-10 md:pt-12 lg:pt-14 pb-12 md:pb-14"
         style={{ backgroundColor: 'var(--background-pink)' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 md:mb-12">
+          <div className="text-center mb-8 md:mb-10">
             <h2
               className="afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase mb-4"
               style={{ color: 'var(--foreground-pink)' }}
@@ -348,23 +348,23 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
 
           {/* Teaser card */}
           <div
-            className="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-10 text-center"
+            className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-6 md:p-8 text-center"
             style={{ borderTop: '4px solid var(--foreground-pink)' }}
           >
             <p
-              className="afacad-regular text-6xl md:text-7xl leading-none mb-1"
+              className="afacad-regular text-5xl md:text-6xl leading-none mb-1"
               style={{ color: 'var(--foreground-pink)' }}
             >
               {totalProductCount}
             </p>
             <p
-              className="rubik-regular text-xs uppercase tracking-[0.25em] mb-7"
+              className="rubik-regular text-xs uppercase tracking-[0.25em] mb-5"
               style={{ color: 'var(--foreground-pink)', opacity: 0.65 }}
             >
               products available
             </p>
             <p
-              className="rubik-light text-base md:text-lg mb-8 leading-relaxed"
+              className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
               style={{ color: 'var(--foreground-pink)' }}
             >
               From herbal powders and dried flowers to seasonal fruits and prepared wellness

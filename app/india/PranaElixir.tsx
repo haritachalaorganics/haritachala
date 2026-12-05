@@ -32,7 +32,7 @@ export default function PranaElixir() {
   }, []);
 
   return (
-    <section style={{ backgroundColor: 'var(--background-pink)' }}>
+    <section id="prana-elixir" style={{ backgroundColor: 'var(--background-pink)' }}>
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 lg:py-24">
 
         {/* Header */}
