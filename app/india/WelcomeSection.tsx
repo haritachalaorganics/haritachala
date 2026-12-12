@@ -20,7 +20,7 @@ export default function WelcomeSection() {
             <h2
               className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase text-center lg:text-left mb-5 ${styles.heading}`}
             >
-              We are Haritachala Organics
+              We are <span className="whitespace-nowrap">Haritachala Organics</span>
             </h2>
             <IndiaOrnament className="mb-7 lg:justify-start" />
 

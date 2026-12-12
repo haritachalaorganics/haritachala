@@ -1,5 +1,13 @@
 [
   {
+    "id": "ec5cf241b673496b",
+    "timestamp": "2026-12-12T03:57:09.613Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "hcadmin",
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  {
     "id": "ae471263ba1136d1",
     "timestamp": "2026-12-05T02:28:10.816Z",
     "type": "LOGIN_SUCCESS",

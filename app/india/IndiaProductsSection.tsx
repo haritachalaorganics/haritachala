@@ -181,6 +181,14 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
     setCustomerNameError('');
     setShippingAddressError('');
     window.open(cartWhatsAppLink, '_blank', 'noopener,noreferrer');
+
+    // Order has been handed off to WhatsApp — reset the cart and form
+    setCartItems([]);
+    setCustomerName('');
+    setWantsShipping(false);
+    setShippingAddress('');
+    setShippingAcknowledged(false);
+    setIsCartOpen(false);
   };
 
   const handleCloseShop = useCallback(() => {
@@ -368,11 +376,18 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
               products available
             </p>
             <p
-              className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
+              className="rubik-light text-base md:text-lg mb-4 leading-relaxed max-w-xl mx-auto"
               style={{ color: 'var(--hi-body)' }}
             >
               From herbal powders and dried flowers to seasonal fruits and prepared wellness
               products — all organically grown and handpicked with love.
+            </p>
+            <p
+              className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
+              style={{ color: 'var(--hi-body)' }}
+            >
+              We ship nationwide across India — handpicked with love and delivered from our
+              farm to your hands.
             </p>
             <button
               type="button"

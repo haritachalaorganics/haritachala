@@ -6,7 +6,7 @@
  * The shared ContactUs component is left untouched for every other page.
  */
 
-import { FaInstagram, FaYoutube, FaPhone, FaTiktok, FaFacebookF, FaPhoneAlt } from 'react-icons/fa';
+import { FaInstagram, FaYoutube, FaPhone, FaFacebookF, FaPhoneAlt } from 'react-icons/fa';
 import { MdEmail, MdLocationOn } from 'react-icons/md';
 import SlideUp from '@/components/animations/SlideUp';
 import FadeIn from '@/components/animations/FadeIn';
@@ -42,7 +42,6 @@ export default function IndiaContactUs({
     { icon: FaInstagram, href: 'https://www.instagram.com/haritachalaorganics/', label: 'Instagram' },
     { icon: MdEmail, href: 'mailto:haritachalaorganics@saimail.com', label: 'Email' },
     { icon: FaYoutube, href: 'https://www.youtube.com/@HaritachalaOrganics', label: 'YouTube' },
-    { icon: FaTiktok, href: 'http://www.tiktok.com/@haritachalaorganics', label: 'TikTok' },
     { icon: FaFacebookF, href: 'https://www.facebook.com/haritachalaorganicsusa', label: 'Facebook' },
     { icon: FaPhone, href: socialPhoneHref, label: 'Phone' },
   ];

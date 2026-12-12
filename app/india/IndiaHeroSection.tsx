@@ -15,7 +15,7 @@ export default function IndiaHeroSection() {
         playsInline
         preload="none"
         poster="/images/pages/india/general_images/products_1.JPG"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="absolute inset-0 w-full h-full object-cover object-top"
       >
         <source src="/images/pages/india/hero_section_india_slideshow.mp4" type="video/mp4" />
       </video>
