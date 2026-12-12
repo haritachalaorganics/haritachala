@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import styles from './india-theme.module.css';
 import ScrollButton from '@/components/ScrollButton';
 
 interface ProductVariant {
@@ -112,9 +113,9 @@ function ProductCard({ product, productKey, isCartEnabled, onAddToCart }: Produc
   return (
     <article
       key={productKey}
-      className="flex-shrink-0 w-[300px] sm:w-[340px] md:w-[360px] min-h-[360px] bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 border border-white/30 overflow-hidden flex flex-col"
+      className={`flex-shrink-0 w-[300px] sm:w-[340px] md:w-[360px] min-h-[360px] rounded-xl overflow-hidden flex flex-col ${styles.card} ${styles.cardHover}`}
     >
-      <div className="relative w-full h-48 flex-shrink-0 overflow-hidden bg-stone-100">
+      <div className="relative w-full h-48 flex-shrink-0 overflow-hidden bg-[var(--hi-image-placeholder)]">
         {firstImage ? (
           <Image
             src={firstImage}
@@ -126,28 +127,27 @@ function ProductCard({ product, productKey, isCartEnabled, onAddToCart }: Produc
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-[var(--hi-border-strong)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 3l18 18M3 8.25A2.25 2.25 0 015.25 6h13.5A2.25 2.25 0 0121 8.25v7.5" />
             </svg>
-            <span className="rubik-regular text-xs text-stone-400">Image Not Available</span>
+            <span className="rubik-regular text-xs text-[var(--hi-muted)]">Image Not Available</span>
           </div>
         )}
       </div>
 
       <div className="p-5 md:p-6 text-center flex flex-col flex-1">
         <h3
-          className="afacad-regular text-2xl md:text-3xl leading-tight mb-3"
-          style={{ color: 'var(--foreground-pink)' }}
+          className={`afacad-regular text-2xl md:text-3xl leading-tight mb-3 ${styles.heading}`}
         >
           {product.name}
         </h3>
 
         <div className="mb-2">
           <span
-            className="flex w-full items-center justify-center rubik-medium text-sm md:text-base px-3 py-1"
+            className="flex w-full items-center justify-center rubik-medium text-sm md:text-base px-3 py-1 rounded-full"
             style={{
-              backgroundColor: isInStock ? 'var(--background-pink)' : '#E5E7EB',
-              color: 'var(--foreground-white)',
+              backgroundColor: isInStock ? 'var(--hi-badge-in-bg)' : 'var(--hi-badge-out-bg)',
+              color: isInStock ? 'var(--hi-badge-in-text)' : 'var(--hi-badge-out-text)',
             }}
           >
             {isInStock ? 'In Stock' : 'Out of Stock'}
@@ -155,7 +155,7 @@ function ProductCard({ product, productKey, isCartEnabled, onAddToCart }: Produc
         </div>
 
         {product.ingredients && (
-          <p className="rubik-light text-sm md:text-base" style={{ color: 'var(--foreground-pink)' }}>
+          <p className="rubik-light text-sm md:text-base" style={{ color: 'var(--hi-body)' }}>
             <span className="rubik-medium">Ingredients: </span>
             {formatIngredients(product.ingredients)}
           </p>
@@ -171,8 +171,9 @@ function ProductCard({ product, productKey, isCartEnabled, onAddToCart }: Produc
                 <span
                   className="rubik-regular text-sm md:text-base px-3 py-1 rounded-full"
                   style={{
-                    backgroundColor: 'var(--background-pink)',
-                    color: 'var(--foreground-pink)',
+                    backgroundColor: 'var(--hi-surface-alt)',
+                    color: 'var(--hi-body)',
+                    border: '1px solid var(--hi-border)',
                   }}
                 >
                   {variant.weight} • ₹{variant.price}
@@ -183,23 +184,21 @@ function ProductCard({ product, productKey, isCartEnabled, onAddToCart }: Produc
                     <button
                       type="button"
                       onClick={() => decrementVariant(variantIndex)}
-                      className="w-8 h-8 rounded-full border text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-                      style={{ borderColor: 'var(--foreground-pink)', color: 'var(--foreground-pink)' }}
+                      className={`w-8 h-8 rounded-full text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 ${styles.btnQuiet}`}
                       aria-label={`Decrease ${variant.weight} quantity for ${product.name}`}
                     >
                       −
                     </button>
                     <span
                       className="rubik-bold text-sm min-w-6 text-center"
-                      style={{ color: 'var(--foreground-pink)' }}
+                      style={{ color: 'var(--hi-body)' }}
                     >
                       {variantQuantities[variantIndex] || 0}
                     </span>
                     <button
                       type="button"
                       onClick={() => incrementVariant(variantIndex)}
-                      className="w-8 h-8 rounded-full border text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-                      style={{ borderColor: 'var(--foreground-pink)', color: 'var(--foreground-pink)' }}
+                      className={`w-8 h-8 rounded-full text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 ${styles.btnQuiet}`}
                       aria-label={`Increase ${variant.weight} quantity for ${product.name}`}
                     >
                       +
@@ -216,22 +215,14 @@ function ProductCard({ product, productKey, isCartEnabled, onAddToCart }: Produc
             <button
               type="button"
               onClick={handleAddToCart}
-              className="inline-flex w-full items-center justify-center rubik-bold uppercase tracking-wide text-base md:text-lg px-6 py-3 rounded-lg border-2 transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-              style={{
-                borderColor: 'var(--foreground-pink)',
-                color: 'var(--foreground-pink)',
-              }}
+              className={`inline-flex w-full items-center justify-center rubik-bold uppercase tracking-wide text-base md:text-lg px-6 py-3 rounded-full transition-all duration-300 hover:scale-[1.03] active:scale-95 ${styles.btnPrimary}`}
               aria-label={`Add ${product.name} to cart`}
             >
               {addedFeedback === 'added' ? 'Added' : addedFeedback === 'select' ? 'Select Quantity' : 'Add to Cart'}
             </button>
           ) : (
             <span
-              className="inline-flex w-full items-center justify-center rubik-bold uppercase tracking-wide text-sm md:text-base px-6 py-3 rounded-lg border-2"
-              style={{
-                borderColor: 'var(--foreground-pink)',
-                color: 'var(--foreground-pink)',
-              }}
+              className={`inline-flex w-full items-center justify-center rubik-bold uppercase tracking-wide text-sm md:text-base px-6 py-3 rounded-full ${styles.btnDisabled}`}
             >
               {isInStock ? 'Not Available in Cart' : 'Out of Stock'}
             </span>
@@ -308,8 +299,7 @@ function CategoryCarousel({ category, products, onAddToCart }: CategoryCarouselP
     <section id={getCategoryId(category)} className="scroll-mt-28 mb-10 md:mb-12 lg:mb-14">
       <div className="mb-5 md:mb-6 text-center">
         <h3
-          className="afacad-regular text-2xl md:text-3xl lg:text-4xl uppercase"
-          style={{ color: 'var(--foreground-pink)' }}
+          className={`afacad-regular text-2xl md:text-3xl lg:text-4xl uppercase ${styles.heading}`}
         >
           {category}
         </h3>
@@ -318,7 +308,7 @@ function CategoryCarousel({ category, products, onAddToCart }: CategoryCarouselP
       <div className="relative">
         {showLeftButton && (
           <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-6 z-20">
-            <ScrollButton direction="left" onClick={() => scroll('left')} />
+            <ScrollButton direction="left" onClick={() => scroll('left')} buttonColor="var(--hi-primary)" arrowColor="var(--hi-on-primary)" />
           </div>
         )}
 
@@ -354,7 +344,7 @@ function CategoryCarousel({ category, products, onAddToCart }: CategoryCarouselP
 
         {showRightButton && (
           <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-6 z-20">
-            <ScrollButton direction="right" onClick={() => scroll('right')} />
+            <ScrollButton direction="right" onClick={() => scroll('right')} buttonColor="var(--hi-primary)" arrowColor="var(--hi-on-primary)" />
           </div>
         )}
 
@@ -377,7 +367,7 @@ export default function ProductGrid({ groupedProducts, onAddToCart }: ProductGri
   };
 
   return (
-    <section className="w-full pb-12 md:pb-16 lg:pb-20 pt-0" style={{ backgroundColor: 'var(--background-pink)' }}>
+    <section className="w-full pb-12 md:pb-16 lg:pb-20 pt-0" style={{ backgroundColor: 'var(--hi-bg-alt)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8 md:mb-10">
           <div
@@ -391,11 +381,8 @@ export default function ProductGrid({ groupedProducts, onAddToCart }: ProductGri
                 key={`${category}-${categoryIndex}`}
                 type="button"
                 onClick={() => scrollToCategory(category)}
-                className="rubik-regular text-xs md:text-sm px-3 md:px-4 py-2 rounded-full border transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 whitespace-nowrap w-full"
-                style={{
-                  borderColor: 'var(--foreground-pink)',
-                  color: 'var(--foreground-pink)',
-                }}
+                className={`rubik-regular text-xs md:text-sm px-3 md:px-4 py-2 rounded-full transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 whitespace-nowrap w-full ${styles.btnQuiet}`}
+                style={{ backgroundColor: 'var(--hi-surface)' }}
               >
                 {category}
               </button>
@@ -404,7 +391,7 @@ export default function ProductGrid({ groupedProducts, onAddToCart }: ProductGri
         </div>
 
         {groupedProducts.length === 0 ? (
-          <p className="rubik-regular text-center text-base md:text-lg" style={{ color: 'var(--foreground-pink)' }}>
+          <p className="rubik-regular text-center text-base md:text-lg" style={{ color: 'var(--hi-body)' }}>
             No products found for the current search.
           </p>
         ) : (
@@ -412,7 +399,7 @@ export default function ProductGrid({ groupedProducts, onAddToCart }: ProductGri
             <div key={`${category}-${index}`}>
               <CategoryCarousel category={category} products={products} onAddToCart={onAddToCart} />
               {index < groupedProducts.length - 1 && (
-                <div className="border-t border-white/60 mb-10 md:mb-12 lg:mb-14" />
+                <div className="border-t border-[var(--hi-border)] mb-10 md:mb-12 lg:mb-14" />
               )}
             </div>
           ))

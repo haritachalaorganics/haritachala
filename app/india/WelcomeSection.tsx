@@ -1,25 +1,32 @@
 "use client";
 
+import IndiaOrnament from './IndiaOrnament';
+import styles from './india-theme.module.css';
+
 export default function WelcomeSection() {
   return (
     <section
       id="we-are-haritachala"
-      className="w-full py-10 md:py-20 lg:py-24 -mt-1 relative z-10"
-      style={{ backgroundColor: 'var(--background-pink)' }}
+      className={`w-full py-14 md:py-24 lg:py-28 -mt-1 relative z-10 ${styles.section} ${styles.grain}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div>
+            <p
+              className={`rubik-regular font-bold text-[10px] uppercase mb-3 text-center lg:text-left ${styles.eyebrow}`}
+            >
+              Farm to Table · Tiruvannamalai
+            </p>
             <h2
-              className="afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase text-center lg:text-left mb-6"
-              style={{ color: 'var(--foreground-pink)' }}
+              className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase text-center lg:text-left mb-5 ${styles.heading}`}
             >
               We are Haritachala Organics
             </h2>
+            <IndiaOrnament className="mb-7 lg:justify-start" />
 
             <p
               className="rubik-light text-base md:text-lg text-center lg:text-left"
-              style={{ color: 'var(--foreground-pink)' }}
+              style={{ color: 'var(--hi-body)' }}
             >
               100% of proceeds directly support Haritachala, our Sai Baba temple, spiritual retreats,
               our biodiverse organic farm, and the livelihoods of rural women.
@@ -27,7 +34,7 @@ export default function WelcomeSection() {
 
             <p
               className="rubik-light text-base md:text-lg text-center lg:text-left mt-4"
-              style={{ color: 'var(--foreground-pink)' }}
+              style={{ color: 'var(--hi-body)' }}
             >
               This page lists Haritachala Organics products currently available in Tiruvannamalai for
               pickup at Haritachala and for national shipping in India. 
@@ -35,12 +42,12 @@ export default function WelcomeSection() {
 
             <p
               className="alegreya-italic text-base md:text-lg text-center lg:text-left mt-4"
-              style={{ color: 'var(--foreground-pink)' }}
+              style={{ color: 'var(--hi-body)' }}
             >
               For purchase inquiries, please contact us on WhatsApp at{' '}
               <a
                 href="https://wa.me/916369728545"
-                className="underline hover:opacity-75 transition-opacity"
+                className={`underline underline-offset-4 transition-colors ${styles.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -50,7 +57,10 @@ export default function WelcomeSection() {
             </p>
           </div>
 
-          <div className="relative w-full rounded-2xl overflow-hidden shadow-lg max-h-[300px] md:max-h-none">
+          <div
+            className="relative w-full rounded-2xl overflow-hidden max-h-[300px] md:max-h-none p-1.5 md:p-2"
+            style={{ backgroundColor: 'var(--hi-surface-alt)', border: '1px solid var(--hi-border)', boxShadow: 'var(--hi-shadow-lg)' }}
+          >
             <video
               autoPlay
               loop
@@ -58,7 +68,7 @@ export default function WelcomeSection() {
               playsInline
               preload="none"
               poster="/images/pages/india/general_images/products_1.JPG"
-              className="block w-full h-auto"
+              className="block w-full h-auto rounded-xl"
             >
               <source src="/images/pages/india/welcomeToHaritachala.mp4" type="video/mp4" />
             </video>

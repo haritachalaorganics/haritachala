@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import IndiaNavBar from '@/components/IndiaNavBar';
 import IndiaHeroSection from './IndiaHeroSection';
 import IndiaProductsSection from './IndiaProductsSection';
-import ContactUs from '@/components/ContactUs';
+import IndiaContactUs from './IndiaContactUs';
+import styles from './india-theme.module.css';
 import { getProducts } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
@@ -56,7 +57,7 @@ export default async function IndiaPage() {
   }));
 
   return (
-    <div className="relative">
+    <div className={`relative ${styles.theme}`}>
       <div className="absolute top-0 left-0 right-0 z-30">
         <IndiaNavBar />
       </div>
@@ -64,12 +65,12 @@ export default async function IndiaPage() {
       <IndiaHeroSection />
       <IndiaProductsSection products={products} />
       <div id="contact-india">
-        <ContactUs
+        <IndiaContactUs
           bottomImage="/images/pages/faq/faq.contactUs.namaste.png"
           locationTitle="India"
           address="Sri Sainathuni Dhyana Mandiram, Girivalam Rd, Tiruvannamalai, Tamil Nadu"
-          phoneNumber="+91 93200 97980"
-          socialPhoneHref="tel:+919320097980"
+          phoneNumber="+91 63697 28545"
+          socialPhoneHref="tel:+916369728545"
         />
       </div>
     </div>

@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { HiMenuAlt3 } from 'react-icons/hi';
 import { IoClose } from 'react-icons/io5';
 import FadeIn from './animations/FadeIn';
 import Stagger from './animations/Stagger';
 import StaggerItem from './animations/StaggerItem';
+import styles from '@/app/india/india-theme.module.css';
 
 const sectionLinks = [
   { name: 'About Us', href: '#we-are-haritachala' },
@@ -22,11 +22,47 @@ const usaLink = { name: 'Haritachala Organics USA', href: '/' };
 export default function IndiaNavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  // Hide the bar while scrolling down; bring it back as soon as the user scrolls up
+  const [isHiddenOnScroll, setIsHiddenOnScroll] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 100);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    const SHOW_NEAR_TOP = 80; // always visible near the top of the page
+    const THRESHOLD = 6;      // ignore tiny scroll jitters
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const delta = y - lastScrollY.current;
+      if (y < SHOW_NEAR_TOP) {
+        setIsHiddenOnScroll(false);
+      } else if (delta > THRESHOLD) {
+        setIsHiddenOnScroll(true);
+      } else if (delta < -THRESHOLD) {
+        setIsHiddenOnScroll(false);
+      }
+      if (Math.abs(delta) > THRESHOLD || y < SHOW_NEAR_TOP) lastScrollY.current = y;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    lastScrollY.current = window.scrollY;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isShown = isVisible && (!isHiddenOnScroll || isMenuOpen);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -36,14 +72,13 @@ export default function IndiaNavBar() {
     <>
       {/* Main Navigation Bar */}
       <nav
-        className="w-full sticky top-0 z-50"
+        className={`w-full fixed top-0 inset-x-0 z-50 ${styles.nav}`}
         style={{
           opacity: isVisible ? 1 : 0,
-          transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.10)',
+          transform: isShown ? 'translateY(0)' : 'translateY(-110%)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
-          transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
+          transition: 'opacity 0.6s ease-out, transform 0.35s ease-out',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,8 +86,12 @@ export default function IndiaNavBar() {
             {/* Logo */}
             <a
               href="#india-home"
-              className="afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl text-white whitespace-nowrap"
+              className={`afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl whitespace-nowrap inline-flex items-center gap-2 ${styles.navText}`}
             >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                <path d="M12 21c0-7 2.5-12.5 8-16-1 7-3.5 12.5-8 16z" fill="var(--hi-nav-logo-leaf)" />
+                <path d="M12 21C12 15 9.5 10.5 4 8c.8 6 3.3 10.5 8 13z" fill="var(--hi-nav-logo-leaf-alt)" />
+              </svg>
               Haritachala Organics
             </a>
 
@@ -62,7 +101,7 @@ export default function IndiaNavBar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="afacad-bold text-base lg:text-lg text-white hover:opacity-70 transition-opacity whitespace-nowrap"
+                  className={`afacad-bold text-base lg:text-lg whitespace-nowrap pb-0.5 ${styles.navText} ${styles.navLink}`}
                 >
                   {link.name}
                 </a>
@@ -70,7 +109,7 @@ export default function IndiaNavBar() {
 
               <Link
                 href={usaLink.href}
-                className="afacad-bold text-base lg:text-lg text-white border-2 border-white px-4 py-1.5 rounded hover:bg-white hover:text-[#C4735A] transition-all whitespace-nowrap"
+                className={`afacad-bold text-base lg:text-lg px-4 py-1.5 rounded-full transition-all whitespace-nowrap ${styles.btnPrimary}`}
               >
                 {usaLink.name}
               </Link>
@@ -79,7 +118,7 @@ export default function IndiaNavBar() {
             {/* Mobile/Tablet Menu Button */}
             <button
               onClick={toggleMenu}
-              className="lg:hidden text-white p-2 hover:opacity-70 transition-opacity"
+              className={`lg:hidden p-2 ${styles.navText}`}
               aria-label="Toggle menu"
             >
               <HiMenuAlt3 className="w-8 h-8" />
@@ -93,7 +132,7 @@ export default function IndiaNavBar() {
         <div className="fixed inset-0 z-50 lg:hidden">
           {/* Background Overlay */}
           <div
-            className="absolute inset-0 bg-[#B3B0D1] overflow-y-auto"
+            className={`absolute inset-0 overflow-y-auto ${styles.menu}`}
             onClick={toggleMenu}
           />
 
@@ -103,7 +142,7 @@ export default function IndiaNavBar() {
             <FadeIn delay={0.1}>
               <button
                 onClick={toggleMenu}
-                className="absolute top-8 right-8 text-white hover:opacity-70 transition-opacity"
+                className={`absolute top-8 right-8 ${styles.navText}`}
                 aria-label="Close menu"
               >
                 <IoClose size={40} />
@@ -113,12 +152,16 @@ export default function IndiaNavBar() {
             {/* Arunachala Line Art */}
             <FadeIn delay={0.2}>
               <div className="mb-10 md:mb-12">
-                <Image
-                  src="/images/pages/menu/arunachala_lineart.png"
-                  alt="Arunachala"
-                  width={300}
-                  height={100}
-                  className="w-56 md:w-72 h-auto"
+                {/* Line art recoloured from the theme: the PNG is used as a mask */}
+                <div
+                  role="img"
+                  aria-label="Arunachala"
+                  className={`w-56 md:w-72 aspect-[2/1] ${styles.lineArt}`}
+                  style={{
+                    backgroundColor: 'var(--hi-menu-art)',
+                    WebkitMaskImage: 'url(/images/pages/menu/arunachala_lineart.png)',
+                    maskImage: 'url(/images/pages/menu/arunachala_lineart.png)',
+                  }}
                 />
               </div>
             </FadeIn>
@@ -131,7 +174,7 @@ export default function IndiaNavBar() {
                     <a
                       href={link.href}
                       onClick={toggleMenu}
-                      className="afacad-bold text-xl md:text-2xl text-white hover:opacity-70 transition-opacity"
+                      className={`afacad-bold text-xl md:text-2xl ${styles.navText}`}
                     >
                       {link.name}
                     </a>
@@ -141,7 +184,7 @@ export default function IndiaNavBar() {
                   <Link
                     href={usaLink.href}
                     onClick={toggleMenu}
-                    className="afacad-bold text-xl md:text-2xl text-white border-2 border-white px-6 py-2 rounded hover:bg-white hover:text-[#B3B0D1] transition-all"
+                    className={`afacad-bold text-xl md:text-2xl px-6 py-2 rounded-full transition-all ${styles.btnPrimary}`}
                   >
                     {usaLink.name}
                   </Link>

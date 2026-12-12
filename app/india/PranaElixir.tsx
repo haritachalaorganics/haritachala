@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import IndiaOrnament from './IndiaOrnament';
+import styles from './india-theme.module.css';
 
 const images = [
   '/images/pages/india/product_images/prana_daily_elixir_malt_powder/elixir_1.JPG',
@@ -32,25 +34,24 @@ export default function PranaElixir() {
   }, []);
 
   return (
-    <section id="prana-elixir" style={{ backgroundColor: 'var(--background-pink)' }}>
-      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 lg:py-24">
+    <section id="prana-elixir" className={`relative ${styles.sectionAlt} ${styles.grain}`}>
+      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24 lg:py-28">
 
         {/* Header */}
         <div className="text-center mb-8 md:mb-16">
           <p
-            className="rubik-regular font-bold text-[10px] tracking-[0.3em] uppercase mb-3"
+            className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
             style={{
-              color: 'var(--foreground-pink)',
-              opacity: visible ? 0.7 : 0,
+              opacity: visible ? 1 : 0,
               transition: 'opacity 0.6s ease-out',
             }}
           >
             FEATURED PRODUCT
           </p>
           <h2
-            className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase mb-5"
+            className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase mb-4"
             style={{
-              color: 'var(--foreground-pink)',
+              color: 'var(--hi-heading)',
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(22px)',
               transition: 'opacity 0.7s ease-out 0.1s, transform 0.7s ease-out 0.1s',
@@ -58,6 +59,7 @@ export default function PranaElixir() {
           >
             Prana Elixir
           </h2>
+          <IndiaOrnament />
           
         </div>
 
@@ -72,7 +74,7 @@ export default function PranaElixir() {
         >
           {/* YouTube embed */}
           <div className="w-full lg:w-1/2">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl" style={{ paddingBottom: '56.25%' }}>
+            <div className={`relative w-full rounded-2xl overflow-hidden ${styles.mediaLg}`} style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src="https://www.youtube.com/embed/sEr7nIzEEbM"
                 title="Prana Elixir — Haritachala Organics"
@@ -86,18 +88,18 @@ export default function PranaElixir() {
           {/* Text card */}
           <div className="w-full lg:w-1/2 flex">
             <div
-              className="w-full bg-white rounded-2xl shadow-xl p-6 md:p-8 flex flex-col justify-center"
-              style={{ borderTop: '4px solid var(--foreground-pink)' }}
+              className={`w-full rounded-2xl p-6 md:p-8 flex flex-col justify-center ${styles.card}`}
+              style={{ borderTop: '3px solid var(--hi-accent)' }}
             >
               <p
                 className="rubik-regular text-[10px] tracking-[0.28em] uppercase mb-4 font-bold"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-eyebrow)' }}
               >
                 ABOUT THE MALT
               </p>
               <p
                 className="rubik-light text-sm md:text-base leading-relaxed mb-5"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-body)' }}
               >
                 Rooted in a family recipe passed down through generations, Prana Elixir was first prepared as
                 a daily ritual to restore strength and vitality. Each batch is sprouted naturally, slow
@@ -106,13 +108,13 @@ export default function PranaElixir() {
               </p>
               <p
                 className="rubik-regular text-[10px] tracking-[0.28em] uppercase mb-3 font-bold"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-eyebrow)' }}
               >
                 HOW TO PREPARE
               </p>
               <p
                 className="rubik-light text-sm md:text-base leading-relaxed mb-5"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-body)' }}
               >
                 Boil 200 ml of water. Mix 1 tablespoon of Prana Elixir with a little water until smooth,
                 then stir into boiling water until it thickens. Add cardamom, saffron, or blue pea flower
@@ -120,7 +122,7 @@ export default function PranaElixir() {
               </p>
               <p
                 className="alegreya-italic text-base md:text-lg"
-                style={{ color: 'var(--foreground-pink)', opacity: 0.7 }}
+                style={{ color: 'var(--hi-body)', opacity: 0.8 }}
               >
                 Nourishment made with intention — shared with love.
               </p>
@@ -140,7 +142,7 @@ export default function PranaElixir() {
           {images.slice(0, 4).map((src, i) => (
             <div
               key={src}
-              className="relative aspect-square rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
+              className={`relative aspect-square rounded-2xl overflow-hidden ${styles.media} ${styles.mediaHover}`}
             >
               <Image
                 src={src}

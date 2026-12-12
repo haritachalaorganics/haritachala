@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { FaLeaf, FaShieldAlt, FaHandPaper, FaSun, FaFemale } from 'react-icons/fa';
+import IndiaOrnament from './IndiaOrnament';
+import styles from './india-theme.module.css';
+import SectionWave from './SectionWave';
 
 interface PanelConfig {
   id: string;
@@ -30,10 +33,10 @@ const panels: PanelConfig[] = [
       '/images/pages/india/general_images/staff_bluepea_2.JPG',
       '/images/pages/india/general_images/staff_bluepea_3.JPG',
     ],
-    sectionBg: 'var(--background-pink)',
-    cardAccentColor: 'var(--foreground-pink)',
-    labelColor: 'var(--foreground-blue)',
-    headingColor: 'var(--foreground-pink)',
+    sectionBg: 'var(--hi-bg-alt)',
+    cardAccentColor: 'var(--hi-primary)',
+    labelColor: 'var(--hi-eyebrow)',
+    headingColor: 'var(--hi-heading)',
   },
   {
     id: 'handpicked',
@@ -47,10 +50,10 @@ const panels: PanelConfig[] = [
       '/images/pages/india/general_images/staff_hib_2.JPG',
       '/images/pages/india/general_images/staff_hib_3.JPG',
     ],
-    sectionBg: 'var(--background-blue)',
-    cardAccentColor: 'var(--foreground-blue)',
-    labelColor: 'var(--foreground-pink)',
-    headingColor: 'var(--foreground-blue)',
+    sectionBg: 'var(--hi-bg)',
+    cardAccentColor: 'var(--hi-accent)',
+    labelColor: 'var(--hi-eyebrow)',
+    headingColor: 'var(--hi-heading)',
   },
   {
     id: 'sundried',
@@ -64,10 +67,10 @@ const panels: PanelConfig[] = [
       '/images/pages/india/general_images/staff_drying_2.JPG',
       '/images/pages/india/general_images/staff_drying_3.JPG',
     ],
-    sectionBg: 'var(--background-purple)',
-    cardAccentColor: 'var(--foreground-purple)',
-    labelColor: 'var(--foreground-blue)',
-    headingColor: 'var(--foreground-purple)',
+    sectionBg: 'var(--hi-bg-alt)',
+    cardAccentColor: 'var(--hi-primary)',
+    labelColor: 'var(--hi-eyebrow)',
+    headingColor: 'var(--hi-heading)',
   },
   {
     id: 'women',
@@ -81,10 +84,10 @@ const panels: PanelConfig[] = [
       '/images/pages/india/general_images/staff_praying_2.JPG',
       '/images/pages/india/general_images/staff_smiling.JPG',
     ],
-    sectionBg: 'var(--background-pink)',
-    cardAccentColor: 'var(--foreground-pink)',
-    labelColor: 'var(--foreground-blue)',
-    headingColor: 'var(--foreground-pink)',
+    sectionBg: 'var(--hi-bg)',
+    cardAccentColor: 'var(--hi-accent)',
+    labelColor: 'var(--hi-eyebrow)',
+    headingColor: 'var(--hi-heading)',
   },
 ];
 
@@ -138,7 +141,7 @@ function ParallaxTile({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full overflow-hidden rounded-2xl shadow-md hover:shadow-xl"
+      className={`relative w-full h-full overflow-hidden rounded-2xl ${styles.media} ${styles.mediaHover}`}
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.97)',
@@ -163,7 +166,18 @@ function ParallaxTile({
 }
 
 /* ─── Single panel ──────────────────────────────────────────────────────── */
-function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number; onShopNow?: () => void }) {
+function Panel({
+  panel,
+  index,
+  nextBg,
+  onShopNow,
+}: {
+  panel: PanelConfig;
+  index: number;
+  /** Background of whatever follows this panel (next panel, or the footer) */
+  nextBg: string;
+  onShopNow?: () => void;
+}) {
   const [isVisible, setIsVisible] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const isReversed = index % 2 !== 0;
@@ -240,8 +254,8 @@ function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number;
       }}
     >
       <div
-        className="w-full bg-white rounded-3xl shadow-xl overflow-hidden relative"
-        style={{ borderTop: `5px solid ${panel.cardAccentColor}` }}
+        className={`w-full rounded-3xl overflow-hidden relative ${styles.card}`}
+        style={{ borderTop: `3px solid ${panel.cardAccentColor}` }}
       >
         {/* watermark number */}
         <span
@@ -249,7 +263,7 @@ function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number;
           style={{
             fontSize: '9rem',
             color: panel.cardAccentColor,
-            opacity: 0.07,
+            opacity: 0.12,
           }}
         >
           {panel.number}
@@ -270,7 +284,7 @@ function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number;
           </h3>
           <p
             className="rubik-light text-base md:text-lg leading-relaxed mb-8"
-            style={{ color: panel.headingColor, opacity: 0.8 }}
+            style={{ color: 'var(--hi-body)' }}
           >
             {panel.description}
           </p>
@@ -279,8 +293,7 @@ function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number;
               <button
                 type="button"
                 onClick={onShopNow}
-                className="inline-flex items-center gap-2.5 px-8 py-3 rounded-full rubik-regular uppercase tracking-widest text-white text-sm transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-md"
-                style={{ backgroundColor: panel.cardAccentColor }}
+                className={`inline-flex items-center gap-2.5 px-8 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
               >
                 Shop Now
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
@@ -295,8 +308,8 @@ function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number;
   );
 
   return (
-    <article ref={panelRef} style={{ backgroundColor: panel.sectionBg }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 lg:py-24">
+    <article ref={panelRef} className={`relative ${styles.grain}`} style={{ backgroundColor: panel.sectionBg }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 md:pt-24 lg:pt-28 pb-20 md:pb-28 lg:pb-32">
         <div
           className={`flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 lg:gap-12 items-center`}
         >
@@ -304,6 +317,7 @@ function Panel({ panel, index, onShopNow }: { panel: PanelConfig; index: number;
           {textCard}
         </div>
       </div>
+      <SectionWave color={nextBg} flip={index % 2 === 0} />
     </article>
   );
 }
@@ -342,11 +356,10 @@ function SectionHeader() {
     <div
       id="reasons-to-love-us"
       ref={ref}
-      className="w-full py-8 md:py-10 text-center"
-      style={{ backgroundColor: 'var(--foreground-pink)' }}
+      className={`relative w-full pt-14 md:pt-20 pb-20 md:pb-28 text-center ${styles.section} ${styles.grain}`}
     >
       <p
-        className="rubik-regular font-bold text-[10px] tracking-[0.3em] uppercase mb-3 text-white/70"
+        className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
         style={{
           opacity: visible ? 1 : 0,
           transition: 'opacity 0.6s ease-out',
@@ -355,8 +368,9 @@ function SectionHeader() {
         WHY HARITACHALA
       </p>
       <h2
-        className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase text-white"
+        className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase mb-4"
         style={{
+          color: 'var(--hi-heading)',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(22px)',
           transition: 'opacity 0.7s ease-out 0.1s, transform 0.7s ease-out 0.1s',
@@ -364,9 +378,11 @@ function SectionHeader() {
       >
         Reasons to Love Us
       </h2>
+      <IndiaOrnament />
       <p
-        className="rubik-light text-base md:text-lg mt-5 max-w-xl mx-auto text-white/80"
+        className="rubik-light text-base md:text-lg mt-5 max-w-xl mx-auto px-4"
         style={{
+          color: 'var(--hi-body)',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(22px)',
           transition: 'opacity 0.7s ease-out 0.22s, transform 0.7s ease-out 0.22s',
@@ -387,20 +403,21 @@ function SectionHeader() {
             }}
           >
             <div
-              className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-white flex items-center justify-center mb-2 sm:mb-3"
-              style={{ boxShadow: '0 4px 20px rgba(196, 115, 90, 0.25)' }}
+              className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-3"
+              style={{ backgroundColor: 'var(--hi-surface-alt)', border: '1px solid var(--hi-border)', boxShadow: 'var(--hi-shadow)' }}
             >
               <Icon
                 className="text-base sm:text-2xl md:text-3xl"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-icon)' }}
               />
             </div>
-            <p className="rubik-regular text-[8px] sm:text-xs md:text-sm text-white/90 text-center leading-tight">
+            <p className="rubik-regular text-[8px] sm:text-xs md:text-sm text-center leading-tight" style={{ color: 'var(--hi-body)' }}>
               {label}
             </p>
           </div>
         ))}
       </div>
+      <SectionWave color={panels[0].sectionBg} />
     </div>
   );
 }
@@ -411,7 +428,13 @@ export default function ReasonsToLoveUs({ onShopNow }: { onShopNow?: () => void 
     <>
       <SectionHeader />
       {panels.map((panel, index) => (
-        <Panel key={panel.id} panel={panel} index={index} onShopNow={onShopNow} />
+        <Panel
+          key={panel.id}
+          panel={panel}
+          index={index}
+          nextBg={panels[index + 1]?.sectionBg ?? 'var(--hi-footer-bg)'}
+          onShopNow={onShopNow}
+        />
       ))}
     </>
   );

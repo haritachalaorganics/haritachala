@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { FaTimes } from 'react-icons/fa';
+import IndiaOrnament from './IndiaOrnament';
+import styles from './india-theme.module.css';
 
 const photos = [
   { src: '/images/pages/india/pournami_1.jpeg',         alt: 'Pournami night at Haritachala' },
@@ -47,16 +49,15 @@ export default function PournamiSales() {
   }, [videoOpen]);
 
   return (
-    <section id="pournami-sales" style={{ backgroundColor: 'var(--background-pink)' }}>
-      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20 lg:py-24">
+    <section id="pournami-sales" className={`relative ${styles.sectionAlt} ${styles.grain}`}>
+      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24 lg:py-28">
 
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
           <p
-            className="rubik-regular font-bold text-[10px] tracking-[0.3em] uppercase mb-3"
+            className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
             style={{
-              color: 'var(--foreground-pink)',
-              opacity: visible ? 0.7 : 0,
+              opacity: visible ? 1 : 0,
               transition: 'opacity 0.6s ease-out',
             }}
           >
@@ -65,7 +66,7 @@ export default function PournamiSales() {
           <h2
             className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase mb-4"
             style={{
-              color: 'var(--foreground-pink)',
+              color: 'var(--hi-heading)',
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(22px)',
               transition: 'opacity 0.7s ease-out 0.1s, transform 0.7s ease-out 0.1s',
@@ -73,10 +74,11 @@ export default function PournamiSales() {
           >
             Pournami Sales
           </h2>
+          <IndiaOrnament className="mb-4" />
           <p
             className="alegreya-italic text-xl md:text-2xl"
             style={{
-              color: 'var(--foreground-pink)',
+              color: 'var(--hi-body)',
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(22px)',
               transition: 'opacity 0.7s ease-out 0.2s, transform 0.7s ease-out 0.2s',
@@ -94,7 +96,7 @@ export default function PournamiSales() {
             {photos.map((photo, i) => (
               <div
                 key={photo.src}
-                className="relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300"
+                className={`relative overflow-hidden rounded-2xl ${styles.media} ${styles.mediaHover}`}
                 style={{
                   aspectRatio: '4 / 3',
                   opacity: visible ? 1 : 0,
@@ -123,12 +125,12 @@ export default function PournamiSales() {
             }}
           >
             <div
-              className="w-full bg-white rounded-3xl shadow-xl overflow-hidden relative p-8 md:p-12 lg:p-16 text-center"
-              style={{ borderTop: '5px solid var(--foreground-pink)' }}
+              className={`w-full rounded-3xl overflow-hidden relative p-8 md:p-12 lg:p-16 text-center ${styles.card}`}
+              style={{ borderTop: '3px solid var(--hi-accent)' }}
             >
               <p
                 className="rubik-light text-base md:text-lg leading-relaxed mb-4"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-body)' }}
               >
                 Each month on the night of Pournami, Full Moon Night, the mandir remains open all
                 night as devotees walk the Giripradhakshina. Our Haritachala Organics stall and
@@ -139,7 +141,7 @@ export default function PournamiSales() {
               </p>
               <p
                 className="rubik-light text-base md:text-lg leading-relaxed mb-6"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-body)' }}
               >
                 100% of proceeds from our Full Moon Sales directly support Haritachala, our Sai
                 Baba temple, spiritual retreats, our biodiverse organic farm, and the livelihoods
@@ -147,7 +149,7 @@ export default function PournamiSales() {
               </p>
               <p
                 className="rubik-light text-base md:text-lg leading-relaxed mb-6"
-                style={{ color: 'var(--foreground-pink)' }}
+                style={{ color: 'var(--hi-body)' }}
               >
                 Watch clips from our Full Moon nights by clicking the button below.
               </p>
@@ -155,8 +157,7 @@ export default function PournamiSales() {
                 <button
                   type="button"
                   onClick={() => setVideoOpen(true)}
-                  className="inline-flex items-center gap-3 px-7 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-md"
-                  style={{ backgroundColor: 'var(--foreground-pink)', color: 'white' }}
+                  className={`inline-flex items-center gap-3 px-7 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnSecondary}`}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
                     <path d="M8 5v14l11-7z" />
@@ -181,7 +182,7 @@ export default function PournamiSales() {
         >
           <button
             type="button"
-            className="absolute inset-0 bg-black/75"
+            className={`absolute inset-0 ${styles.overlayStrong}`}
             aria-label="Close video"
             onClick={() => setVideoOpen(false)}
           />
@@ -189,7 +190,7 @@ export default function PournamiSales() {
             <button
               type="button"
               onClick={() => setVideoOpen(false)}
-              className="absolute -top-10 right-0 inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors rubik-regular text-sm uppercase tracking-widest"
+              className={`absolute -top-10 right-0 inline-flex items-center gap-2 ${styles.overlayText} transition-colors rubik-regular text-sm uppercase tracking-widest`}
               aria-label="Close video"
             >
               <FaTimes size={12} /> Close
@@ -199,7 +200,7 @@ export default function PournamiSales() {
               controls
               muted
               playsInline
-              className="block w-full h-auto rounded-2xl shadow-2xl"
+              className="block w-full h-auto rounded-2xl "
             >
               <source src="/images/pages/india/pournami_video.mp4" type="video/mp4" />
             </video>

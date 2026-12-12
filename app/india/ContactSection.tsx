@@ -29,7 +29,7 @@ export default function ContactSection() {
                 Phone
               </p>
               <a
-                href="tel:+919320097980"
+                href="tel:+916369728545"
                 className="rubik-light text-base md:text-lg hover:opacity-75 transition-opacity"
                 style={{ color: 'var(--foreground-blue)' }}
               >
