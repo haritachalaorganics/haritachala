@@ -113,8 +113,8 @@ export default function TeaCollection({ products }: Props) {
               transition: 'opacity 0.7s ease-out 0.22s, transform 0.7s ease-out 0.22s',
             }}
           >
-            Each of these beautiful teas can be crafted using our organically grown, sun-dried botanicals —
-            bringing the garden&apos;s purest gifts directly to your cup. These are just a few of the many teas we offer.
+            Each of these teas can be made with our organically grown, sun-dried botanicals,
+            straight from the garden to your cup. These are just a few of the many teas we offer.
           </p>
         </div>
 

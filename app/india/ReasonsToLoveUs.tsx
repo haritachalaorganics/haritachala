@@ -78,7 +78,7 @@ const panels: PanelConfig[] = [
     label: 'OUR COMMUNITY',
     title: 'Empowering Women. Rooted in Spirit.',
     description:
-      'Every purchase directly supports the livelihoods of the remarkable rural women of Haritachala. With devotion and care, they are the living soul behind every product — nurturing life, community, and one another.',
+      'Every purchase directly supports the livelihoods of the rural women of Haritachala. They are the heart behind every product, caring for life, community, and each other.',
     images: [
       '/images/pages/india/general_images/staff_praying_1.JPG',
       '/images/pages/india/general_images/staff_praying_2.JPG',

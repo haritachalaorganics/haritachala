@@ -380,14 +380,13 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
               style={{ color: 'var(--hi-body)' }}
             >
               From herbal powders and dried flowers to seasonal fruits and prepared wellness
-              products — all organically grown and handpicked with love.
+              products, everything is organically grown and picked by hand.
             </p>
             <p
               className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
               style={{ color: 'var(--hi-body)' }}
             >
-              We ship nationwide across India — handpicked with love and delivered from our
-              farm to your hands.
+              We ship across India, straight from our farm to your door.
             </p>
             <button
               type="button"

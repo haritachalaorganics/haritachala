@@ -67,7 +67,7 @@ function SectionHeader() {
           transition: 'opacity 0.7s ease-out 0.22s, transform 0.7s ease-out 0.22s',
         }}
       >
-        From our farm and forest to your hands — grown, foraged, and crafted with care.
+        From our farm and forest to your hands. Grown, foraged, and made with care.
       </p>
     </div>
   );
