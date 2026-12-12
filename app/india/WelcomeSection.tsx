@@ -12,16 +12,16 @@ export default function WelcomeSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div>
-            <p
-              className={`rubik-regular font-bold text-[10px] uppercase mb-3 text-center lg:text-left ${styles.eyebrow}`}
-            >
-              Farm to Table · Tiruvannamalai
-            </p>
             <h2
-              className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase text-center lg:text-left mb-5 ${styles.heading}`}
+              className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase text-center lg:text-left mb-3 ${styles.heading}`}
             >
               We are <span className="whitespace-nowrap">Haritachala Organics</span>
             </h2>
+            <p
+              className={`rubik-regular font-bold text-[10px] uppercase mb-5 text-center lg:text-left ${styles.eyebrow}`}
+            >
+              Farm to Table · Tiruvannamalai
+            </p>
             <IndiaOrnament className="mb-7 lg:justify-start" />
 
             <p

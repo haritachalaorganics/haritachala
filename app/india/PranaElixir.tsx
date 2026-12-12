@@ -77,7 +77,7 @@ export default function PranaElixir() {
             <div className={`relative w-full rounded-2xl overflow-hidden ${styles.mediaLg}`} style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src="https://www.youtube.com/embed/sEr7nIzEEbM"
-                title="Prana Elixir — Haritachala Organics"
+                title="Prana Elixir by Haritachala Organics"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="absolute inset-0 w-full h-full"
@@ -103,8 +103,8 @@ export default function PranaElixir() {
               >
                 Rooted in a family recipe passed down through generations, Prana Elixir was first prepared as
                 a daily ritual to restore strength and vitality. Each batch is sprouted naturally, slow
-                sun-dried, lightly toasted, and gently ground — seven ingredients working in harmony under
-                the guidance of a Siddha doctor and nutritionist.
+                sun-dried, lightly toasted, and gently ground. It uses seven ingredients and is made with
+                guidance from a Siddha doctor and nutritionist.
               </p>
               <p
                 className="rubik-regular text-[10px] tracking-[0.28em] uppercase mb-3 font-bold"
@@ -118,13 +118,13 @@ export default function PranaElixir() {
               >
                 Boil 200 ml of water. Mix 1 tablespoon of Prana Elixir with a little water until smooth,
                 then stir into boiling water until it thickens. Add cardamom, saffron, or blue pea flower
-                for infusion. Sweeten as desired — or use the malt to make soft dosas or banana pancakes.
+                for infusion. Sweeten as desired, or use the malt to make soft dosas or banana pancakes.
               </p>
               <p
                 className="alegreya-italic text-base md:text-lg"
                 style={{ color: 'var(--hi-body)', opacity: 0.8 }}
               >
-                Nourishment made with intention — shared with love.
+                Made with intention, shared with love.
               </p>
             </div>
           </div>

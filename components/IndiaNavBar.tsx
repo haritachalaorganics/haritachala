@@ -13,8 +13,8 @@ const sectionLinks = [
   { name: 'About Us', href: '#we-are-haritachala' },
   { name: 'Shop', href: '#products-india' },
   { name: 'Pournami Sales', href: '#pournami-sales' },
-  { name: 'Tea Collection', href: '#tea-collection' },
   { name: 'Prana Elixir', href: '#prana-elixir' },
+  { name: 'Reasons to Love Us', href: '#reasons-to-love-us' },
 ];
 
 const usaLink = { name: 'Haritachala Organics USA', href: '/' };
@@ -88,10 +88,16 @@ export default function IndiaNavBar() {
               href="#india-home"
               className={`afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl whitespace-nowrap inline-flex items-center gap-2 ${styles.navText}`}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                <path d="M12 21c0-7 2.5-12.5 8-16-1 7-3.5 12.5-8 16z" fill="var(--hi-nav-logo-leaf)" />
-                <path d="M12 21C12 15 9.5 10.5 4 8c.8 6 3.3 10.5 8 13z" fill="var(--hi-nav-logo-leaf-alt)" />
-              </svg>
+              {/* Arunachala line art (same image as the mobile menu), recoloured via mask */}
+              <span
+                aria-hidden="true"
+                className={`shrink-0 w-10 md:w-12 aspect-[2/1] ${styles.lineArt}`}
+                style={{
+                  backgroundColor: 'var(--hi-menu-art)',
+                  WebkitMaskImage: 'url(/images/pages/menu/arunachala_lineart.png)',
+                  maskImage: 'url(/images/pages/menu/arunachala_lineart.png)',
+                }}
+              />
               Haritachala Organics
             </a>
 

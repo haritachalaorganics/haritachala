@@ -137,7 +137,6 @@ export default function PournamiSales() {
                 plant nursery remain open through the night as well, supported by our staff and
                 volunteers, offering freshly brewed herbal teas, refreshing drinks, wholesome
                 snacks, and herbal botanicals and powders to nourish you along the way.
-                Some of our full moon volunteers are pictured above, along with our mandir.
               </p>
               <p
                 className="rubik-light text-base md:text-lg leading-relaxed mb-6"
