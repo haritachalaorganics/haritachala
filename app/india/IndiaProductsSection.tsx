@@ -10,6 +10,9 @@ import ReasonsToLoveUs from './ReasonsToLoveUs';
 import TeaCollection from './TeaCollection';
 import PranaElixir from './PranaElixir';
 import PournamiSales from './PournamiSales';
+import IndiaOrnament from './IndiaOrnament';
+import styles from './india-theme.module.css';
+import SectionWave from './SectionWave';
 
 interface ProductVariant {
   weight: string;
@@ -178,6 +181,14 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
     setCustomerNameError('');
     setShippingAddressError('');
     window.open(cartWhatsAppLink, '_blank', 'noopener,noreferrer');
+
+    // Order has been handed off to WhatsApp — reset the cart and form
+    setCartItems([]);
+    setCustomerName('');
+    setWantsShipping(false);
+    setShippingAddress('');
+    setShippingAcknowledged(false);
+    setIsCartOpen(false);
   };
 
   const handleCloseShop = useCallback(() => {
@@ -311,7 +322,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       <WelcomeSection />
 
       {/* 2. First Video — products_intro.mp4 */}
-      <section className="w-full" style={{ backgroundColor: '#000' }}>
+      <section className="w-full" style={{ backgroundColor: 'var(--hi-media-bg)' }}>
         <video
           ref={firstVideoRef}
           muted
@@ -327,20 +338,21 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       {/* 3. Products Available — always shows teaser; shop opens as modal */}
       <section
         id="products-india"
-        className="w-full -mt-px pt-10 md:pt-12 lg:pt-14 pb-12 md:pb-14"
-        style={{ backgroundColor: 'var(--background-pink)' }}
+        className={`relative w-full -mt-px pt-14 md:pt-20 lg:pt-24 pb-20 md:pb-28 ${styles.feature} ${styles.featureGrain}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-10">
+            <p className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.featureMuted}`}>
+              Shop the Harvest
+            </p>
             <h2
-              className="afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase mb-4"
-              style={{ color: 'var(--foreground-pink)' }}
+              className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase mb-4 ${styles.featureText}`}
             >
               Products Available in India
             </h2>
+            <IndiaOrnament tone="feature" className="mb-4" />
             <p
-              className="alegreya-italic text-lg md:text-xl lg:text-2xl"
-              style={{ color: 'var(--foreground-pink)' }}
+              className={`alegreya-italic text-lg md:text-xl lg:text-2xl ${styles.featureText}`}
             >
               Organically Grown, Sun-dried, and Handpicked with Love
             </p>
@@ -348,33 +360,39 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
 
           {/* Teaser card */}
           <div
-            className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-6 md:p-8 text-center"
-            style={{ borderTop: '4px solid var(--foreground-pink)' }}
+            className={`max-w-3xl mx-auto rounded-2xl p-7 md:p-10 text-center ${styles.card} ${styles.featureCard}`}
+            style={{ borderTop: '3px solid var(--hi-accent)' }}
           >
             <p
-              className="afacad-regular text-5xl md:text-6xl leading-none mb-1"
-              style={{ color: 'var(--foreground-pink)' }}
+              className="afacad-regular text-5xl md:text-6xl leading-none mb-2"
+              style={{ color: 'var(--hi-primary)' }}
             >
               {totalProductCount}
             </p>
             <p
               className="rubik-regular text-xs uppercase tracking-[0.25em] mb-5"
-              style={{ color: 'var(--foreground-pink)', opacity: 0.65 }}
+              style={{ color: 'var(--hi-eyebrow)' }}
             >
               products available
             </p>
             <p
-              className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
-              style={{ color: 'var(--foreground-pink)' }}
+              className="rubik-light text-base md:text-lg mb-4 leading-relaxed max-w-xl mx-auto"
+              style={{ color: 'var(--hi-body)' }}
             >
               From herbal powders and dried flowers to seasonal fruits and prepared wellness
               products — all organically grown and handpicked with love.
             </p>
+            <p
+              className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
+              style={{ color: 'var(--hi-body)' }}
+            >
+              We ship nationwide across India — handpicked with love and delivered from our
+              farm to your hands.
+            </p>
             <button
               type="button"
               onClick={handleShopNow}
-              className="inline-flex items-center gap-3 px-10 py-4 rounded-full rubik-regular uppercase tracking-widest text-white text-sm md:text-base transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-lg"
-              style={{ backgroundColor: 'var(--foreground-pink)' }}
+              className={`inline-flex items-center gap-3 px-10 py-4 rounded-full rubik-regular uppercase tracking-widest text-sm md:text-base transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
             >
               Shop Now
               <svg
@@ -390,6 +408,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
             </button>
           </div>
         </div>
+        <SectionWave color="var(--hi-bg)" flip />
       </section>
 
       {/* 4. Our Products Section */}
@@ -407,7 +426,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       <PranaElixir />
 
       {/* 8. Second Video — hero_section_india_slideshow.mp4 */}
-      <section className="w-full" style={{ backgroundColor: '#000' }}>
+      <section className="w-full" style={{ backgroundColor: 'var(--hi-media-bg)' }}>
         <video
           ref={secondVideoRef}
           muted
@@ -434,32 +453,31 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
           {/* Backdrop */}
           <button
             type="button"
-            className="absolute inset-0 bg-black/55 cursor-default"
+            className={`absolute inset-0 cursor-default ${styles.overlay}`}
             aria-label="Close shop"
             onClick={handleCloseShop}
           />
 
           {/* Panel — bottom sheet on mobile, centered on desktop */}
           <div
-            className="relative w-full mt-auto sm:mt-0 sm:max-w-5xl max-h-[94vh] sm:max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden"
-            style={{ backgroundColor: 'var(--background-pink)' }}
+            className="relative w-full mt-auto sm:mt-0 sm:max-w-5xl max-h-[94vh] sm:max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl overflow-hidden"
+            style={{ backgroundColor: 'var(--hi-bg-alt)', border: '1px solid var(--hi-border)' }}
           >
             {/* Sticky header */}
             <div
               className="flex-shrink-0 flex items-center justify-between px-5 py-4 md:px-8 md:py-5"
-              style={{ borderBottom: '1px solid rgba(196,115,90,0.2)' }}
+              style={{ borderBottom: '1px solid var(--hi-border)', backgroundColor: 'var(--hi-surface)' }}
             >
               <div>
                 <h2
-                  className="afacad-regular text-xl md:text-2xl uppercase"
-                  style={{ color: 'var(--foreground-pink)' }}
+                  className={`afacad-regular text-xl md:text-2xl uppercase ${styles.heading}`}
                 >
                   Products Available in India
                 </h2>
                 <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                   <p
                     className="rubik-regular text-xs"
-                    style={{ color: 'var(--foreground-pink)', opacity: 0.65 }}
+                    style={{ color: 'var(--hi-body)', opacity: 0.8 }}
                   >
                     {filteredProducts.length} products
                   </p>
@@ -468,15 +486,15 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                     onClick={() => setShowOnlyInStock((prev) => !prev)}
                     className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full rubik-regular text-xs border transition-all duration-200 hover:opacity-80"
                     style={{
-                      borderColor: 'var(--foreground-pink)',
-                      backgroundColor: showOnlyInStock ? 'var(--foreground-pink)' : 'transparent',
-                      color: showOnlyInStock ? 'white' : 'var(--foreground-pink)',
+                      borderColor: showOnlyInStock ? 'var(--hi-primary)' : 'var(--hi-border-strong)',
+                      backgroundColor: showOnlyInStock ? 'var(--hi-primary)' : 'transparent',
+                      color: showOnlyInStock ? 'var(--hi-on-primary)' : 'var(--hi-body)',
                     }}
                     aria-pressed={showOnlyInStock}
                   >
                     <span
                       className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: showOnlyInStock ? '#86efac' : 'rgba(196,115,90,0.4)' }}
+                      style={{ backgroundColor: showOnlyInStock ? 'var(--hi-toggle-dot-on)' : 'var(--hi-toggle-dot-off)' }}
                     />
                     In Stock Only
                   </button>
@@ -488,8 +506,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                 <button
                   type="button"
                   onClick={() => setIsCartOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 border bg-white"
-                  style={{ borderColor: 'var(--foreground-purple)', color: 'var(--foreground-purple)' }}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnSecondary}`}
                   aria-label={`Open cart, ${totalCartItems} item${totalCartItems !== 1 ? 's' : ''}`}
                 >
                   <FaShoppingCart size={13} aria-hidden="true" />
@@ -499,8 +516,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                 <button
                   type="button"
                   onClick={handleCloseShop}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:opacity-70 hover:scale-105 active:scale-95 border"
-                  style={{ borderColor: 'var(--foreground-pink)', color: 'var(--foreground-pink)' }}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnOutline}`}
                   aria-label="Close shop"
                 >
                   <FaTimes size={12} />
@@ -515,10 +531,10 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
               {/* How to Order — inline banner, dismissible */}
               {showHowToOrder && (
                 <div
-                  className="mx-5 md:mx-8 mt-4 mb-0 rounded-xl border p-3.5 flex items-start justify-between gap-3 bg-white"
-                  style={{ borderColor: 'rgba(100,93,171,0.35)' }}
+                  className="mx-5 md:mx-8 mt-4 mb-0 rounded-xl border p-3.5 flex items-start justify-between gap-3"
+                  style={{ borderColor: 'var(--hi-border)', backgroundColor: 'var(--hi-surface)', borderLeft: '3px solid var(--hi-accent)' }}
                 >
-                  <p className="rubik-light text-sm leading-relaxed" style={{ color: 'var(--foreground-purple)' }}>
+                  <p className="rubik-light text-sm leading-relaxed" style={{ color: 'var(--hi-body)' }}>
                     <strong className="rubik-medium">How to Order:</strong> Select quantities for any
                     products you want, then tap{' '}
                     <strong className="rubik-medium">Cart</strong> in the header above to review your
@@ -527,8 +543,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                   <button
                     type="button"
                     onClick={() => setShowHowToOrder(false)}
-                    className="flex-shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full border transition-all hover:opacity-70 mt-0.5"
-                    style={{ borderColor: 'var(--foreground-purple)', color: 'var(--foreground-purple)' }}
+                    className={`flex-shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full transition-all hover:opacity-70 mt-0.5 ${styles.btnQuiet}`}
                     aria-label="Dismiss how to order tip"
                   >
                     <FaTimes size={9} />
@@ -536,25 +551,26 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                 </div>
               )}
 
-              <ProductSearch
-                searchTerm={searchTerm}
-                onSearchChange={setSearchTerm}
-                backgroundColor="var(--background-pink)"
-                accentColor="var(--foreground-pink)"
-                containerPaddingClass="pt-4 pb-6 md:pt-5 md:pb-8"
-              />
+              <div id="products-search-wrap">
+                <ProductSearch
+                  searchTerm={searchTerm}
+                  onSearchChange={setSearchTerm}
+                  backgroundColor="var(--hi-bg-alt)"
+                  accentColor="var(--hi-primary)"
+                  containerPaddingClass="pt-4 pb-6 md:pt-5 md:pb-8"
+                />
+              </div>
               <ProductGrid groupedProducts={groupedProducts} onAddToCart={addToCart} />
 
               {/* Footer inside scroll area */}
               <div
                 className="text-center py-6 px-4"
-                style={{ borderTop: '1px solid rgba(196,115,90,0.15)' }}
+                style={{ borderTop: '1px solid var(--hi-border)' }}
               >
                 <button
                   type="button"
                   onClick={handleCloseShop}
-                  className="inline-flex items-center gap-2 rubik-regular text-sm uppercase tracking-widest px-8 py-3 rounded-full border transition-all duration-300 hover:opacity-70 hover:scale-105 active:scale-95"
-                  style={{ borderColor: 'var(--foreground-pink)', color: 'var(--foreground-pink)' }}
+                  className={`inline-flex items-center gap-2 rubik-regular text-sm uppercase tracking-widest px-8 py-3 rounded-full transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnOutline}`}
                 >
                   <FaTimes size={11} />
                   Close Shop
@@ -569,12 +585,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       <button
         type="button"
         onClick={() => setIsCartOpen(true)}
-        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 shadow-lg rubik-bold uppercase tracking-wide text-sm md:text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-        style={{
-          backgroundColor: 'var(--foreground-white)',
-          color: 'var(--foreground-purple)',
-          borderColor: 'var(--foreground-purple)',
-        }}
+        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full rubik-bold uppercase tracking-wide text-sm md:text-base transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
         aria-label="Open cart"
       >
         <FaShoppingCart aria-hidden="true" />
@@ -586,7 +597,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true">
           <button
             type="button"
-            className="absolute inset-0 bg-black/45"
+            className={`absolute inset-0 ${styles.overlayLight}`}
             aria-label="Close cart"
             onClick={() => setIsCartOpen(false)}
           />
@@ -594,14 +605,14 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
           <div
             className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl p-5 md:p-6 border"
             style={{
-              backgroundColor: 'var(--foreground-white)',
-              borderColor: 'var(--foreground-purple)',
+              backgroundColor: 'var(--hi-surface)',
+              borderColor: 'var(--hi-border)',
+              boxShadow: 'var(--hi-shadow-lg)',
             }}
           >
             <div className="flex items-center justify-between mb-4">
               <h3
-                className="afacad-regular text-3xl md:text-4xl uppercase inline-flex items-center gap-2"
-                style={{ color: 'var(--foreground-purple)' }}
+                className={`afacad-regular text-3xl md:text-4xl uppercase inline-flex items-center gap-2 ${styles.heading}`}
               >
                 <FaShoppingCart aria-hidden="true" />
                 Your Cart
@@ -609,28 +620,26 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-                style={{ color: 'var(--foreground-purple)', borderColor: 'var(--foreground-purple)' }}
+                className={`inline-flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 ${styles.btnQuiet}`}
                 aria-label="Close cart"
               >
                 <FaTimes aria-hidden="true" />
               </button>
             </div>
 
-            <p className="rubik-regular text-sm md:text-base mb-4" style={{ color: 'var(--foreground-purple)' }}>
+            <p className="rubik-regular text-sm md:text-base mb-4" style={{ color: 'var(--hi-body)' }}>
               Orders can be picked up at Haritachala in Tiruvannamalai, or shipped to your address.
             </p>
 
             {cartItems.length === 0 ? (
               <div className="text-center py-6">
-                <p className="rubik-regular text-base md:text-lg mb-6" style={{ color: 'var(--foreground-purple)' }}>
+                <p className="rubik-regular text-base md:text-lg mb-6" style={{ color: 'var(--hi-body)' }}>
                   Your cart is empty.
                 </p>
                 <button
                   type="button"
                   onClick={handleShopNow}
-                  className="inline-flex items-center gap-3 px-8 py-3 rounded-full rubik-regular uppercase tracking-widest text-white text-sm transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-md"
-                  style={{ backgroundColor: 'var(--foreground-purple)' }}
+                  className={`inline-flex items-center gap-3 px-8 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
                 >
                   Shop Now
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
@@ -645,15 +654,15 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                     <article
                       key={item.id}
                       className="rounded-xl border p-4"
-                      style={{ borderColor: 'var(--foreground-purple)' }}
+                      style={{ borderColor: 'var(--hi-border)', backgroundColor: 'var(--hi-surface-alt)' }}
                     >
                       <div className="flex flex-col gap-3">
                         <div>
-                          <h4 className="rubik-medium text-base md:text-lg" style={{ color: 'var(--foreground-purple)' }}>
+                          <h4 className="rubik-medium text-base md:text-lg" style={{ color: 'var(--hi-heading)' }}>
                             {item.name}
                           </h4>
                           {item.category && (
-                            <p className="rubik-light text-sm" style={{ color: 'var(--foreground-purple)' }}>
+                            <p className="rubik-light text-sm" style={{ color: 'var(--hi-body)' }}>
                               {item.category}
                             </p>
                           )}
@@ -664,27 +673,25 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                             const variantId = `${variant.weight}-${variant.price}`;
                             return (
                               <div key={`${item.id}-${variantId}`} className="flex items-center justify-between gap-3">
-                                <div className="rubik-regular text-sm md:text-base" style={{ color: 'var(--foreground-purple)' }}>
+                                <div className="rubik-regular text-sm md:text-base" style={{ color: 'var(--hi-body)' }}>
                                   {variant.weight} • ₹{variant.price}
                                 </div>
                                 <div className="flex items-center gap-2">
                                   <button
                                     type="button"
                                     onClick={() => updateCartVariantQuantity(item.id, variantId, variant.quantity - 1)}
-                                    className="w-8 h-8 rounded-full border text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-                                    style={{ borderColor: 'var(--foreground-purple)', color: 'var(--foreground-purple)' }}
+                                    className={`w-8 h-8 rounded-full text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 ${styles.btnQuiet}`}
                                     aria-label={`Decrease ${variant.weight} quantity for ${item.name}`}
                                   >
                                     −
                                   </button>
-                                  <span className="rubik-bold text-sm min-w-6 text-center" style={{ color: 'var(--foreground-purple)' }}>
+                                  <span className="rubik-bold text-sm min-w-6 text-center" style={{ color: 'var(--hi-body)' }}>
                                     {variant.quantity}
                                   </span>
                                   <button
                                     type="button"
                                     onClick={() => updateCartVariantQuantity(item.id, variantId, variant.quantity + 1)}
-                                    className="w-8 h-8 rounded-full border text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-                                    style={{ borderColor: 'var(--foreground-purple)', color: 'var(--foreground-purple)' }}
+                                    className={`w-8 h-8 rounded-full text-base transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 ${styles.btnQuiet}`}
                                     aria-label={`Increase ${variant.weight} quantity for ${item.name}`}
                                   >
                                     +
@@ -697,8 +704,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                             <button
                               type="button"
                               onClick={() => removeFromCart(item.id)}
-                              className="rubik-medium text-sm uppercase px-3 py-2 rounded border transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95"
-                              style={{ borderColor: 'var(--foreground-purple)', color: 'var(--foreground-purple)' }}
+                              className={`rubik-medium text-sm uppercase px-3 py-2 rounded transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 ${styles.btnQuiet}`}
                               aria-label={`Remove ${item.name}`}
                             >
                               Remove
@@ -712,15 +718,15 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
 
                 <div className="mt-5 md:mt-6 space-y-5">
                   <div>
-                    <p className="rubik-bold text-base md:text-lg" style={{ color: 'var(--foreground-purple)' }}>
+                    <p className="rubik-bold text-base md:text-lg" style={{ color: 'var(--hi-heading)' }}>
                       Total Items: {totalCartItems}
                     </p>
-                    <p className="rubik-bold text-base md:text-lg" style={{ color: 'var(--foreground-purple)' }}>
+                    <p className="rubik-bold text-base md:text-lg" style={{ color: 'var(--hi-heading)' }}>
                       Product Total: ₹{totalCartAmount}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--foreground-purple)' }}>
+                  <div className="rounded-xl border p-4 space-y-4" style={{ borderColor: 'var(--hi-border)', backgroundColor: 'var(--hi-surface-alt)' }}>
                     <label className="flex items-center gap-3 cursor-pointer select-none">
                       <input
                         type="checkbox"
@@ -733,9 +739,9 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                             setShippingAcknowledged(false);
                           }
                         }}
-                        className="w-4 h-4 accent-[#645DAB] cursor-pointer"
+                        className={`w-4 h-4 cursor-pointer ${styles.checkbox}`}
                       />
-                      <span className="rubik-medium text-sm md:text-base" style={{ color: 'var(--foreground-purple)' }}>
+                      <span className="rubik-medium text-sm md:text-base" style={{ color: 'var(--hi-body)' }}>
                         Ship to me
                       </span>
                     </label>
@@ -746,7 +752,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                           <label
                             htmlFor="shipping-address"
                             className="rubik-medium text-sm md:text-base mb-1 block"
-                            style={{ color: 'var(--foreground-purple)' }}
+                            style={{ color: 'var(--hi-body)' }}
                           >
                             Shipping Address (required)
                           </label>
@@ -760,18 +766,11 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                               setShippingAddress(e.target.value);
                               if (e.target.value.trim()) setShippingAddressError('');
                             }}
-                            className={`w-full rounded-lg border px-3 py-2 rubik-regular text-sm md:text-base transition-colors duration-200 resize-none ${
-                              isShippingAddressFocused ? 'placeholder:text-white/80' : 'placeholder:text-[var(--foreground-purple)]'
-                            }`}
-                            style={{
-                              borderColor: 'var(--foreground-purple)',
-                              backgroundColor: isShippingAddressFocused ? 'var(--foreground-purple)' : 'var(--foreground-white)',
-                              color: isShippingAddressFocused ? 'var(--foreground-white)' : 'var(--foreground-purple)',
-                            }}
+                            className={`w-full rounded-lg border px-3 py-2 rubik-regular text-sm md:text-base transition-colors duration-200 resize-none ${styles.field} ${isShippingAddressFocused ? 'is-focused' : ''}`}
                             placeholder="Street, city, state, PIN code"
                           />
                           {shippingAddressError && (
-                            <p className="rubik-regular text-xs md:text-sm mt-1" style={{ color: 'var(--foreground-purple)' }}>
+                            <p className="rubik-regular text-xs md:text-sm mt-1" style={{ color: 'var(--hi-body)' }}>
                               {shippingAddressError}
                             </p>
                           )}
@@ -782,9 +781,9 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                             type="checkbox"
                             checked={shippingAcknowledged}
                             onChange={(e) => setShippingAcknowledged(e.target.checked)}
-                            className="mt-0.5 w-4 h-4 accent-[#645DAB] cursor-pointer flex-shrink-0"
+                            className={`mt-0.5 w-4 h-4 cursor-pointer flex-shrink-0 ${styles.checkbox}`}
                           />
-                          <span className="rubik-light text-xs md:text-sm leading-relaxed" style={{ color: 'var(--foreground-purple)' }}>
+                          <span className="rubik-light text-xs md:text-sm leading-relaxed" style={{ color: 'var(--hi-body)' }}>
                             I understand that shipping costs vary by destination and will be confirmed separately before fulfillment. The shipping charge will be added to my product total.
                           </span>
                         </label>
@@ -796,7 +795,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                     <label
                       htmlFor="customer-name"
                       className="rubik-medium text-sm md:text-base mb-2 block"
-                      style={{ color: 'var(--foreground-purple)' }}
+                      style={{ color: 'var(--hi-body)' }}
                     >
                       Your Name (required)
                     </label>
@@ -810,18 +809,11 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                         setCustomerName(event.target.value);
                         if (event.target.value.trim()) setCustomerNameError('');
                       }}
-                      className={`w-full rounded-lg border px-3 py-2 rubik-regular text-sm md:text-base transition-colors duration-200 ${
-                        isCustomerNameFocused ? 'placeholder:text-white/80' : 'placeholder:text-[var(--foreground-purple)]'
-                      }`}
-                      style={{
-                        borderColor: 'var(--foreground-purple)',
-                        backgroundColor: isCustomerNameFocused ? 'var(--foreground-purple)' : 'var(--foreground-white)',
-                        color: isCustomerNameFocused ? 'var(--foreground-white)' : 'var(--foreground-purple)',
-                      }}
+                      className={`w-full rounded-lg border px-3 py-2 rubik-regular text-sm md:text-base transition-colors duration-200 ${styles.field} ${isCustomerNameFocused ? 'is-focused' : ''}`}
                       placeholder="Enter your full name"
                     />
                     {customerNameError && (
-                      <p className="rubik-regular text-xs md:text-sm mt-1" style={{ color: 'var(--foreground-purple)' }}>
+                      <p className="rubik-regular text-xs md:text-sm mt-1" style={{ color: 'var(--hi-body)' }}>
                         {customerNameError}
                       </p>
                     )}
@@ -829,11 +821,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                     <button
                       type="button"
                       onClick={handleBuyNow}
-                      className="mt-3 w-full inline-flex items-center justify-center gap-2 rubik-bold uppercase tracking-wide text-sm md:text-base px-5 py-3 rounded-lg border-2 transition-all duration-300 hover:opacity-80 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-                      style={{
-                        borderColor: 'var(--foreground-purple)',
-                        color: 'var(--foreground-purple)',
-                      }}
+                      className={`mt-3 w-full inline-flex items-center justify-center gap-2 rubik-bold uppercase tracking-wide text-sm md:text-base px-5 py-3 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 ${styles.btnPrimary}`}
                       disabled={
                         !customerName.trim() ||
                         (wantsShipping && (!shippingAddress.trim() || !shippingAcknowledged))

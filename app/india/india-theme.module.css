@@ -1,0 +1,400 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Haritachala Organics — /india page THEME
+ * ─────────────────────────────────────────────────────────────────────────────
+ *
+ *  This file is the single source of colour for the /india page.
+ *
+ *  1. PALETTE  — the raw brand colours. Defined here only; components never
+ *                reference these names directly.
+ *  2. ROLES    — what each colour is *for* (heading, body, primary button,
+ *                footer…). Components use ONLY these `--hi-*` role tokens or
+ *                the classes below. To re-colour the page, change a role here.
+ *  3. CLASSES  — reusable surface / button / field treatments built on roles.
+ *
+ *  Scope: everything hangs off the hashed `.theme` class that wraps
+ *  app/india/page.tsx, so none of it can reach any other route.
+ */
+
+.theme {
+  /* ── 1. PALETTE ─────────────────────────────────────────────────────────── */
+  /* Fresh greens on light cream and white, with a terracotta accent
+     (direction: simplyorganic.com greens, ancientindia.com layout;
+     terracotta #C4735A is also the main Haritachala site's accent). */
+
+  /* Light creams + whites */
+  --palette-white: #FFFFFF;
+  --palette-cream: #FFFCF5;        /* main page background */
+  --palette-cream-deep: #F8F3E8;   /* alternating sections */
+  --palette-sand: #EDE5D5;         /* borders */
+  --palette-sand-deep: #D9CDB6;    /* stronger borders, inputs */
+
+  /* Vibrant greens */
+  --palette-forest: #0B4D3C;       /* deep green: headings, primary buttons, shop section */
+  --palette-forest-deep: #073528;  /* hover, footer */
+  --palette-green: #1F8A63;        /* vibrant mid green */
+  --palette-leaf: #3DB389;         /* bright leaf accent */
+  --palette-mint: #E5F2EA;         /* pale green tint */
+
+  /* Terracotta accent */
+  --palette-terracotta: #C4735A;       /* accent: labels, rules, secondary buttons */
+  --palette-terracotta-deep: #A85A43;  /* hover */
+  --palette-terracotta-light: #F0B49E; /* terracotta on dark green */
+
+  /* Ink */
+  --palette-ink: #1D2622;          /* near-black (green-tinted) */
+  --palette-text: #3B3F3A;         /* body copy */
+  --palette-muted: #857D6E;        /* placeholders, disabled */
+
+  /* Translucent variants */
+  --palette-ink-rgb: 13, 30, 24;
+  --palette-white-rgb: 255, 255, 255;
+  --palette-green-rgb: 31, 138, 99;
+
+  /* ── 2. ROLES ───────────────────────────────────────────────────────────── */
+
+  /* Page + sections */
+  --hi-bg: var(--palette-cream);               /* main background */
+  --hi-bg-alt: var(--palette-cream-deep);      /* alternating sections */
+  --hi-media-bg: var(--palette-ink);           /* behind videos */
+
+  /* Text */
+  --hi-heading: var(--palette-forest);
+  --hi-body: var(--palette-text);
+  --hi-muted: var(--palette-muted);            /* placeholders, disabled */
+  --hi-eyebrow: var(--palette-terracotta);        /* small labels above headings */
+  --hi-link-underline: var(--palette-terracotta);
+  --hi-link-hover: var(--palette-green);
+
+  /* Surfaces (cards, panels, modals) */
+  --hi-surface: var(--palette-white);
+  --hi-surface-alt: var(--palette-cream-deep);
+  --hi-image-placeholder: var(--palette-cream-deep);
+
+  /* Lines */
+  --hi-border: var(--palette-sand);
+  --hi-border-strong: var(--palette-sand-deep);  /* inputs, small round buttons */
+
+  /* Buttons */
+  --hi-primary: var(--palette-forest);
+  --hi-primary-hover: var(--palette-forest-deep);
+  --hi-on-primary: var(--palette-white);
+  --hi-secondary: var(--palette-terracotta);
+  --hi-secondary-hover: var(--palette-terracotta-deep);
+  --hi-on-secondary: var(--palette-white);
+
+  /* Decorative accents */
+  --hi-accent: var(--palette-terracotta);         /* top rules on cards, ornament lines */
+  --hi-accent-alt: var(--palette-green);       /* alternating card accents */
+  --hi-leaf: var(--palette-green);             /* ornament leaves */
+  --hi-icon: var(--palette-green);
+
+  /* Badges / toggles */
+  --hi-badge-in-bg: var(--palette-mint);
+  --hi-badge-in-text: var(--palette-forest);
+  --hi-badge-out-bg: var(--palette-cream-deep);
+  --hi-badge-out-text: var(--palette-muted);
+  --hi-toggle-dot-on: var(--palette-leaf);
+  --hi-toggle-dot-off: var(--palette-sand-deep);
+
+  /* Navigation */
+  --hi-nav-bg: rgba(var(--palette-white-rgb), 0.97);
+  --hi-nav-text: var(--palette-ink);
+  --hi-nav-hover: var(--palette-green);
+  --hi-nav-underline: var(--palette-terracotta);
+  --hi-nav-border: var(--palette-sand);
+  --hi-nav-shadow: none;
+  --hi-nav-logo-leaf: var(--palette-forest);
+  --hi-nav-logo-leaf-alt: var(--palette-leaf);
+  --hi-menu-bg: var(--palette-cream);
+  --hi-menu-art: var(--palette-forest);
+
+  /* Hero (text sits on video) */
+  --hi-hero-text: var(--palette-white);
+  --hi-hero-overlay: linear-gradient(to right,
+      rgba(var(--palette-ink-rgb), 0.7),
+      rgba(var(--palette-ink-rgb), 0.3) 50%,
+      transparent);
+  --hi-hero-overlay-bottom: linear-gradient(to top,
+      rgba(var(--palette-ink-rgb), 0.45),
+      transparent);
+
+  /* Feature section ("Products Available in India", the main section) */
+  --hi-feature-bg: var(--palette-forest);
+  --hi-feature-text: var(--palette-white);
+  --hi-feature-muted: var(--palette-terracotta-light);
+  --hi-feature-leaf: var(--palette-leaf);
+  --hi-feature-card-shadow: none;
+
+  /* Footer */
+  --hi-footer-bg: var(--palette-forest-deep);
+  --hi-footer-text: var(--palette-white);
+  --hi-footer-muted: var(--palette-terracotta-light);
+  --hi-footer-line: rgba(var(--palette-white-rgb), 0.35);
+  --hi-footer-icon-hover-bg: var(--palette-white);
+  --hi-footer-icon-hover-text: var(--palette-forest);
+
+  /* Overlays behind modals */
+  --hi-overlay: rgba(var(--palette-ink-rgb), 0.55);
+  --hi-overlay-light: rgba(var(--palette-ink-rgb), 0.45);
+  --hi-overlay-strong: rgba(var(--palette-ink-rgb), 0.8);
+  --hi-overlay-text: var(--palette-sand);
+  --hi-overlay-text-hover: var(--palette-white);
+
+  /* Focus + selection */
+  --hi-focus-ring: 0 0 0 3px rgba(var(--palette-green-rgb), 0.2);
+  --hi-selection-bg: var(--palette-mint);
+  --hi-selection-text: var(--palette-forest);
+
+  /* Shadows: none. The page uses flat surfaces with borders, no drop shadows. */
+  --hi-shadow: none;
+  --hi-shadow-lg: none;
+
+  background-color: var(--hi-bg);
+  color: var(--hi-body);
+}
+
+/* ── 3. CLASSES ───────────────────────────────────────────────────────────── */
+
+/* Section backgrounds */
+.section {
+  background-color: var(--hi-bg);
+}
+.sectionAlt {
+  background-color: var(--hi-bg-alt);
+}
+
+/* Grain texture: off (clean, flat surfaces). Kept as a hook for sections. */
+.grain {
+  background-image: none;
+}
+
+/* Cards */
+.card {
+  background-color: var(--hi-surface);
+  border: 1px solid var(--hi-border);
+  box-shadow: var(--hi-shadow);
+}
+.cardAlt {
+  background-color: var(--hi-surface-alt);
+  border: 1px solid var(--hi-border);
+  box-shadow: var(--hi-shadow);
+}
+.cardHover {
+  transition: box-shadow 0.3s ease;
+}
+.cardHover:hover {
+  box-shadow: var(--hi-shadow-lg);
+}
+
+/* Framed photo / video tiles */
+.media {
+  border: 1px solid var(--hi-border);
+  box-shadow: var(--hi-shadow);
+  transition: box-shadow 0.3s ease;
+}
+.mediaHover:hover {
+  box-shadow: var(--hi-shadow-lg);
+}
+.mediaLg {
+  border: 1px solid var(--hi-border);
+  box-shadow: var(--hi-shadow-lg);
+}
+
+/* Text roles */
+.heading {
+  color: var(--hi-heading);
+}
+.body {
+  color: var(--hi-body);
+}
+.eyebrow {
+  color: var(--hi-eyebrow);
+  letter-spacing: 0.3em;
+}
+.link {
+  text-decoration-color: var(--hi-link-underline);
+}
+.link:hover {
+  color: var(--hi-link-hover);
+}
+
+/* Buttons */
+.btnPrimary {
+  background-color: var(--hi-primary);
+  color: var(--hi-on-primary);
+  border: 1px solid var(--hi-primary);
+}
+.btnPrimary:hover {
+  background-color: var(--hi-primary-hover);
+  border-color: var(--hi-primary-hover);
+}
+
+.btnSecondary {
+  background-color: var(--hi-secondary);
+  color: var(--hi-on-secondary);
+  border: 1px solid var(--hi-secondary);
+}
+.btnSecondary:hover {
+  background-color: var(--hi-secondary-hover);
+  border-color: var(--hi-secondary-hover);
+}
+
+.btnOutline {
+  background-color: transparent;
+  color: var(--hi-primary);
+  border: 1px solid var(--hi-primary);
+}
+.btnOutline:hover {
+  background-color: var(--hi-primary);
+  color: var(--hi-on-primary);
+}
+
+/* Small round / quiet buttons (quantity +/-, dismiss, remove, category pills) */
+.btnQuiet {
+  color: var(--hi-body);
+  border: 1px solid var(--hi-border-strong);
+}
+
+/* Disabled / unavailable pill */
+.btnDisabled {
+  color: var(--hi-muted);
+  border: 1px solid var(--hi-border-strong);
+  background-color: var(--hi-surface-alt);
+}
+
+/* Form fields */
+.field {
+  background-color: var(--hi-surface);
+  color: var(--hi-heading);
+  border: 1px solid var(--hi-border-strong);
+}
+.field::placeholder {
+  color: var(--hi-muted);
+  opacity: 1;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--hi-primary);
+  box-shadow: var(--hi-focus-ring);
+}
+.checkbox {
+  accent-color: var(--hi-primary);
+}
+
+/* Modal backdrops */
+.overlay {
+  background-color: var(--hi-overlay);
+}
+.overlayLight {
+  background-color: var(--hi-overlay-light);
+}
+.overlayStrong {
+  background-color: var(--hi-overlay-strong);
+}
+.overlayText {
+  color: var(--hi-overlay-text);
+}
+.overlayText:hover {
+  color: var(--hi-overlay-text-hover);
+}
+
+/* Hero */
+.heroOverlay {
+  background-image: var(--hi-hero-overlay);
+}
+.heroOverlayBottom {
+  background-image: var(--hi-hero-overlay-bottom);
+}
+.heroText {
+  color: var(--hi-hero-text);
+}
+
+/* Navigation */
+.nav {
+  background-color: var(--hi-nav-bg);
+  border-bottom: 1px solid var(--hi-nav-border);
+  box-shadow: var(--hi-nav-shadow);
+}
+.navText {
+  color: var(--hi-nav-text);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.navText:hover {
+  color: var(--hi-nav-hover);
+}
+.navLink {
+  border-bottom: 1px solid transparent;
+}
+.navLink:hover {
+  border-bottom-color: var(--hi-nav-underline);
+}
+.menu {
+  background-color: var(--hi-menu-bg);
+}
+
+/* Feature section (dark green, main shop section) */
+.feature {
+  background-color: var(--hi-feature-bg);
+  color: var(--hi-feature-text);
+}
+.featureGrain {
+  background-image: none;
+}
+.featureText {
+  color: var(--hi-feature-text);
+}
+.featureMuted {
+  color: var(--hi-feature-muted);
+  letter-spacing: 0.3em;
+}
+.featureCard {
+  box-shadow: var(--hi-feature-card-shadow);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--hi-footer-bg);
+  color: var(--hi-footer-text);
+}
+.footerText {
+  color: var(--hi-footer-text);
+}
+.footerMuted {
+  color: var(--hi-footer-muted);
+}
+.footerIcon {
+  color: var(--hi-footer-text);
+  border: 1px solid var(--hi-footer-line);
+}
+.footerIcon:hover {
+  background-color: var(--hi-footer-icon-hover-bg);
+  border-color: var(--hi-footer-icon-hover-bg);
+  color: var(--hi-footer-icon-hover-text);
+}
+
+/* Line-art images recoloured from the theme (image used as a mask) */
+.lineArt {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Shared components used on this page (e.g. ScrollButton) carry their own
+   drop shadow; switch it off here only. */
+.theme :global(.shadow-lg) {
+  box-shadow: none;
+}
+
+/* The shared ProductSearch input is white by default; warm it here only */
+.theme :global(#products-search-wrap) input {
+  background-color: var(--hi-surface);
+}
+
+.theme ::selection {
+  background-color: var(--hi-selection-bg);
+  color: var(--hi-selection-text);
+}

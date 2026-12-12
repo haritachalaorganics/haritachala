@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import IndiaOrnament from './IndiaOrnament';
+import styles from './india-theme.module.css';
+import SectionWave from './SectionWave';
 
 const productImagesTop = [
   { src: '/images/pages/india/general_images/products_1.JPG', alt: 'Haritachala organic products' },
@@ -35,18 +38,18 @@ function SectionHeader() {
   return (
     <div
       ref={ref}
-      className="w-full py-10 md:py-20 text-center"
-      style={{ backgroundColor: 'var(--foreground-blue)' }}
+      className={`w-full pt-14 md:pt-24 pb-4 md:pb-6 text-center ${styles.section} ${styles.grain}`}
     >
       <p
-        className="rubik-regular font-bold text-[10px] tracking-[0.3em] uppercase mb-3 text-white/70"
+        className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
         style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.6s ease-out' }}
       >
         WHAT WE OFFER
       </p>
       <h2
-        className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase text-white"
+        className="afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase mb-5"
         style={{
+          color: 'var(--hi-heading)',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(22px)',
           transition: 'opacity 0.7s ease-out 0.1s, transform 0.7s ease-out 0.1s',
@@ -54,9 +57,11 @@ function SectionHeader() {
       >
         Our Products
       </h2>
+      <IndiaOrnament />
       <p
-        className="rubik-light text-base md:text-lg mt-5 max-w-xl mx-auto text-white/80"
+        className="rubik-light text-base md:text-lg mt-5 max-w-xl mx-auto px-4"
         style={{
+          color: 'var(--hi-body)',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(22px)',
           transition: 'opacity 0.7s ease-out 0.22s, transform 0.7s ease-out 0.22s',
@@ -91,8 +96,7 @@ export default function OurProductsSection() {
 
       <section
         ref={sectionRef}
-        style={{ backgroundColor: 'var(--background-blue)' }}
-        className="w-full py-10 md:py-20 lg:py-24"
+        className={`relative w-full pt-8 pb-20 md:pt-12 md:pb-28 lg:pb-32 ${styles.section} ${styles.grain}`}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -101,7 +105,7 @@ export default function OurProductsSection() {
             {productImagesTop.map((img, i) => (
               <div
                 key={img.src}
-                className="relative overflow-hidden rounded-xl shadow-md h-[120px] md:h-[200px]"
+                className={`relative overflow-hidden rounded-xl h-[120px] md:h-[200px] ${styles.media}`}
                 style={{
                   opacity: visible ? 1 : 0,
                   transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
@@ -121,7 +125,7 @@ export default function OurProductsSection() {
 
           {/* White card */}
           <div
-            className="bg-white rounded-2xl shadow-md px-5 py-6 md:px-10 md:py-10 mb-6 md:mb-12"
+            className={`rounded-2xl px-5 py-6 md:px-10 md:py-10 mb-6 md:mb-12 ${styles.cardAlt}`}
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(24px)',
@@ -130,15 +134,15 @@ export default function OurProductsSection() {
           >
             <p
               className="rubik-light text-base md:text-lg leading-relaxed"
-              style={{ color: 'var(--foreground-blue)' }}
+              style={{ color: 'var(--hi-body)' }}
             >
               Haritachala Organics offers prepared{' '}
-              <strong className="rubik-medium">wellness products</strong>,{' '}
-              <strong className="rubik-medium">herbal powders</strong>,{' '}
-              <strong className="rubik-medium">seasonal fruits and vegetables</strong>,{' '}
-              <strong className="rubik-medium">wild foraged greens</strong>,{' '}
-              <strong className="rubik-medium">fresh herbs</strong>, and{' '}
-              <strong className="rubik-medium">herbal teas</strong>. Our products are grown, harvested,
+              <strong className="rubik-medium" style={{ color: 'var(--hi-heading)' }}>wellness products</strong>,{' '}
+              <strong className="rubik-medium" style={{ color: 'var(--hi-heading)' }}>herbal powders</strong>,{' '}
+              <strong className="rubik-medium" style={{ color: 'var(--hi-heading)' }}>seasonal fruits and vegetables</strong>,{' '}
+              <strong className="rubik-medium" style={{ color: 'var(--hi-heading)' }}>wild foraged greens</strong>,{' '}
+              <strong className="rubik-medium" style={{ color: 'var(--hi-heading)' }}>fresh herbs</strong>, and{' '}
+              <strong className="rubik-medium" style={{ color: 'var(--hi-heading)' }}>herbal teas</strong>. Our products are grown, harvested,
               and prepared with care using organic and regenerative practices, with an emphasis on
               preserving natural potency and working in harmony with the land. From small-batch Amla
               Candy and Prana Elixir to sun-dried herbal powders, fresh-cut herbs, and seasonal
@@ -152,7 +156,7 @@ export default function OurProductsSection() {
             {productImagesBottom.map((img, i) => (
               <div
                 key={img.src}
-                className="relative overflow-hidden rounded-xl shadow-md h-[120px] md:h-[200px]"
+                className={`relative overflow-hidden rounded-xl h-[120px] md:h-[200px] ${styles.media}`}
                 style={{
                   opacity: visible ? 1 : 0,
                   transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
@@ -171,6 +175,7 @@ export default function OurProductsSection() {
           </div>
 
         </div>
+        <SectionWave color="var(--hi-bg-alt)" />
       </section>
     </>
   );

@@ -51,12 +51,15 @@
     "name": "Prana Daily Elixir Malt Powder",
     "tamil": null,
     "telugu": null,
-    "category": "PREPARED PRODUCTS",
     "bestSeller": true,
     "variants": [
       {
         "weight": "1kg",
         "price": 1300
+      },
+      {
+        "weight": "500g",
+        "price": 650
       }
     ],
     "ingredients": [
@@ -75,6 +78,9 @@
       "/images/pages/india/product_images/prana_daily_elixir_malt_powder/NYR04351.JPG",
       "/images/pages/india/product_images/prana_daily_elixir_malt_powder/NYR04428.JPG",
       "/images/pages/india/product_images/prana_daily_elixir_malt_powder/NYR04228.JPG"
+    ],
+    "categories": [
+      "PREPARED PRODUCTS"
     ]
   },
   {

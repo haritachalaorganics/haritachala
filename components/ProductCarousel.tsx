@@ -128,7 +128,7 @@ export default function ProductCarousel({
             key={index}
             name={product.name}
             tagline={product.description || product.tagline || product.name}
-            image={product.images[0] || '/images/placeholder.jpg'}
+            image={product.images[0] || '/images/pages/india/general_images/product_placeholder.png'}
             slug={createSlug(product.name)}
             buttonColor={cardButtonColor}
             textColor={cardTextColor}
