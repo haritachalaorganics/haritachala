@@ -70,7 +70,7 @@ export default function WelcomeSection() {
               poster="/images/pages/india/general_images/products_1_poster.jpg"
               className="block w-full h-auto rounded-xl"
             >
-              <source src="/images/pages/india/welcomeToHaritachala.mp4" type="video/mp4" />
+              <source src="/images/pages/india/HaritachalaOrganicsIntro.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

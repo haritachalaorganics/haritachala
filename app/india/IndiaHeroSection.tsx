@@ -36,7 +36,7 @@ export default function IndiaHeroSection() {
   }, []);
 
   return (
-    <section id="india-home" className="relative w-full h-screen overflow-hidden bg-[var(--hi-media-bg)]">
+    <section id="india-home" className="relative w-full h-[100svh] md:h-screen overflow-hidden bg-[var(--hi-media-bg)]">
       <video
         ref={videoRef}
         autoPlay
@@ -55,30 +55,30 @@ export default function IndiaHeroSection() {
       <div className={`absolute inset-x-0 bottom-0 h-40 ${styles.heroOverlayBottom}`} />
 
 
-      {/* Mobile — centered, near top */}
-      <div className="relative z-20 h-full flex items-start pt-36 justify-center px-4 md:hidden">
-        <Stagger className="text-center max-w-4xl">
+      {/* Mobile — heading and buttons centered at the bottom */}
+      <div className="relative z-20 h-full pt-24 pb-16 px-4 md:hidden">
+        <Stagger className="flex flex-col justify-end h-full">
           <StaggerItem>
             <h1 className={`alegreya-regular text-4xl ${styles.heroText} mb-2 text-center`}>
               cultivating <span className="alegreya-italic">connection,</span>
             </h1>
           </StaggerItem>
           <StaggerItem>
-            <h2 className={`alegreya-regular text-4xl ${styles.heroText} mb-8 text-center`}>
+            <h2 className={`alegreya-regular text-4xl ${styles.heroText} mb-6 text-center`}>
               <span className="alegreya-italic">one offering</span> at a time
             </h2>
           </StaggerItem>
           <StaggerItem>
-            <div className="flex flex-col gap-4 items-center">
+            <div className="flex justify-center gap-3">
               <a
                 href="#products-india"
-                className={`rubik-regular w-44 px-6 py-2.5 ${styles.btnPrimary} uppercase text-base transition-all inline-block text-center rounded-full `}
+                className={`rubik-regular w-[8.5rem] py-2.5 whitespace-nowrap ${styles.btnPrimary} uppercase text-base transition-all text-center rounded-full`}
               >
                 Order Now
               </a>
               <a
                 href="#we-are-haritachala"
-                className={`rubik-regular w-44 px-6 py-2.5 ${styles.btnSecondary} uppercase text-base transition-all inline-block text-center rounded-full `}
+                className={`rubik-regular w-[8.5rem] py-2.5 whitespace-nowrap ${styles.btnSecondary} uppercase text-base transition-all text-center rounded-full`}
               >
                 About Us
               </a>

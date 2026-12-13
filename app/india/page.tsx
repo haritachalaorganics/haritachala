@@ -57,7 +57,7 @@ export default async function IndiaPage() {
   }));
 
   return (
-    <div className={`relative ${styles.theme}`}>
+    <div className={`relative overflow-x-clip ${styles.theme}`}>
       <div className="absolute top-0 left-0 right-0 z-30">
         <IndiaNavBar />
       </div>
