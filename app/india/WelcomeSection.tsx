@@ -28,6 +28,25 @@ export default function WelcomeSection() {
               className="rubik-light text-base md:text-lg text-center lg:text-left"
               style={{ color: 'var(--hi-body)' }}
             >
+              Haritachala Organics was born from a shared vision - to come together to nurture both
+              people and nature as a sincere offering of love, devotion, and gratitude to our Gurus,
+              Sri Shirdi Sai Baba and Sri Sainathuni Sarath Babuji.
+            </p>
+
+            <p
+              className="rubik-light text-base md:text-lg text-center lg:text-left mt-4"
+              style={{ color: 'var(--hi-body)' }}
+            >
+              We belong to Saipatham (the path of Sai), as shown by our beloved Guruji, Sri Babuji.
+              Located on Girivalam Road at the sacred foothills of Arunachala in Tiruvannamalai,
+              India, Haritachala is more than just a farm - it&apos;s a living expression of
+              spirituality, community living, sustainability and empowerment.
+            </p>
+
+            <p
+              className="rubik-light text-base md:text-lg text-center lg:text-left mt-4"
+              style={{ color: 'var(--hi-body)' }}
+            >
               100% of proceeds directly support Haritachala, our Sai Baba temple, spiritual retreats,
               our biodiverse organic farm, and the livelihoods of rural women.
             </p>
