@@ -1,20 +1,50 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Stagger from '@/components/animations/Stagger';
 import StaggerItem from '@/components/animations/StaggerItem';
 import styles from './india-theme.module.css';
 import SectionWave from './SectionWave';
 
 export default function IndiaHeroSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Mobile browsers can ignore the autoPlay attribute, so also start playback from JS.
+  // If that is refused (e.g. iOS Low Power Mode), retry on the visitor's first tap.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const events = ['touchend', 'click'] as const;
+    const play = () => {
+      video.play().catch(() => {});
+    };
+    const stopRetrying = () => {
+      events.forEach((e) => document.removeEventListener(e, play));
+    };
+
+    video.muted = true;
+    events.forEach((e) => document.addEventListener(e, play));
+    video.addEventListener('playing', stopRetrying, { once: true });
+    if (video.paused) play();
+    else stopRetrying();
+
+    return () => {
+      stopRetrying();
+      video.removeEventListener('playing', stopRetrying);
+    };
+  }, []);
+
   return (
     <section id="india-home" className="relative w-full h-screen overflow-hidden bg-[var(--hi-media-bg)]">
       <video
+        ref={videoRef}
         autoPlay
         loop
         muted
         playsInline
-        preload="none"
-        poster="/images/pages/india/general_images/products_1.JPG"
+        preload="auto"
+        poster="/images/pages/india/general_images/products_1_poster.jpg"
         className="absolute inset-0 w-full h-full object-cover object-top"
       >
         <source src="/images/pages/india/hero_section_india_slideshow.mp4" type="video/mp4" />
