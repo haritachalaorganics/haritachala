@@ -69,6 +69,19 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isShopOpen, setIsShopOpen] = useState(false);
 
+  // The floating cart button stays hidden while the hero is on screen
+  const [isPastHero, setIsPastHero] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById('india-home');
+    if (!hero) return;
+    const obs = new IntersectionObserver(
+      ([e]) => setIsPastHero(!e.isIntersecting),
+      { rootMargin: '-80px 0px 0px 0px' } // the fixed nav bar covers the top 80px
+    );
+    obs.observe(hero);
+    return () => obs.disconnect();
+  }, []);
+
   // Popup: shows "How to Order" after shop is opened
   const [showHowToOrder, setShowHowToOrder] = useState(false);
 
@@ -584,7 +597,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       <button
         type="button"
         onClick={() => setIsCartOpen(true)}
-        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full rubik-bold uppercase tracking-wide text-sm md:text-base transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
+        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full rubik-bold uppercase tracking-wide text-sm md:text-base transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary} ${isPastHero ? '' : 'invisible opacity-0'}`}
         aria-label="Open cart"
       >
         <FaShoppingCart aria-hidden="true" />
