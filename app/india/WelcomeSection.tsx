@@ -67,7 +67,7 @@ export default function WelcomeSection() {
               muted
               playsInline
               preload="none"
-              poster="/images/pages/india/general_images/products_1.JPG"
+              poster="/images/pages/india/general_images/products_1_poster.jpg"
               className="block w-full h-auto rounded-xl"
             >
               <source src="/images/pages/india/welcomeToHaritachala.mp4" type="video/mp4" />
