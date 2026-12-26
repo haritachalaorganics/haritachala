@@ -59,6 +59,60 @@ interface IndiaProductsSectionProps {
   products: OrganicProduct[];
 }
 
+// Plays a montage video while it is on screen and pauses it when it is not.
+// Phones can refuse play() (iOS Low Power Mode, Data Saver, no data yet), so a refused
+// play is retried on the visitor's next touch/scroll/click; the poster stays visible meanwhile.
+function useScrollPlayback(
+  ref: React.RefObject<HTMLVideoElement | null>,
+  startAt = 0
+) {
+  useEffect(() => {
+    const vid = ref.current;
+    if (!vid) return;
+
+    let visible = false;
+    const retryEvents = ['touchend', 'click', 'scroll'] as const;
+
+    const clearRetry = () =>
+      retryEvents.forEach((e) => window.removeEventListener(e, tryPlay));
+
+    function tryPlay() {
+      if (!visible) return;
+      vid!.play().then(clearRetry).catch(() => {
+        retryEvents.forEach((e) => window.addEventListener(e, tryPlay, { passive: true }));
+      });
+    }
+
+    // Seeking before metadata has loaded is ignored on some phones, so wait for it.
+    const seekToStart = () => {
+      if (startAt > 0 && vid!.currentTime < startAt) vid!.currentTime = startAt;
+    };
+    if (vid.readyState >= 1) seekToStart();
+    else vid.addEventListener('loadedmetadata', seekToStart, { once: true });
+
+    vid.muted = true; // autoplay on phones requires muted to be set on the element itself
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible) {
+          tryPlay();
+        } else {
+          clearRetry();
+          vid.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(vid);
+    return () => {
+      obs.disconnect();
+      clearRetry();
+      vid.removeEventListener('loadedmetadata', seekToStart);
+      vid.pause();
+    };
+  }, [ref, startAt]);
+}
+
 export default function IndiaProductsSection({ products }: IndiaProductsSectionProps) {
   const isPreparedCategory = (category?: string) =>
     (category || '').trim().toLowerCase() === 'prepared products';
@@ -236,35 +290,9 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
   }, [isCartOpen, isShopOpen]);
 
   // First video (products_intro.mp4)
-  useEffect(() => {
-    const vid = firstVideoRef.current;
-    if (!vid) return;
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); },
-      { threshold: 0.35 }
-    );
-    obs.observe(vid);
-    return () => { obs.disconnect(); vid.pause(); };
-  }, []);
-
-  // Second video (hero_section_india_slideshow.mp4) — seeks past slow intro
-  useEffect(() => {
-    const vid = secondVideoRef.current;
-    if (!vid) return;
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          if (vid.currentTime < 6) vid.currentTime = 6;
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      },
-      { threshold: 0.35 }
-    );
-    obs.observe(vid);
-    return () => { obs.disconnect(); vid.pause(); };
-  }, []);
+  useScrollPlayback(firstVideoRef);
+  // Second video (hero_section_india_slideshow.mp4) — starts past its slow intro
+  useScrollPlayback(secondVideoRef, 6);
 
   const isTeaCollection = (p: OrganicProduct) =>
     getProductCategories(p).some((c) => c.trim().toLowerCase() === 'tea collection');
@@ -343,6 +371,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
           playsInline
           className="block w-full h-[45vh] md:h-[70vh] object-cover"
           preload="metadata"
+          poster="/images/pages/india/products_intro_poster.jpg"
         >
           <source src="/images/pages/india/products_intro.mp4" type="video/mp4" />
         </video>
@@ -355,17 +384,17 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-10">
-            <p className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.featureMuted}`}>
+            <p className={`${styles.eyebrowType} mb-3 ${styles.featureMuted}`}>
               Shop the Harvest
             </p>
             <h2
-              className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase mb-4 ${styles.featureText}`}
+              className={`afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase mb-4 ${styles.featureText}`}
             >
               Products Available in India
             </h2>
             <IndiaOrnament tone="feature" className="mb-4" />
             <p
-              className={`alegreya-italic text-lg md:text-xl lg:text-2xl ${styles.featureText}`}
+              className={`${styles.tagline} ${styles.featureText}`}
             >
               Organically Grown, Sun-dried, and Handpicked with Love
             </p>
@@ -389,14 +418,14 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
               products available
             </p>
             <p
-              className="rubik-light text-base md:text-lg mb-4 leading-relaxed max-w-xl mx-auto"
+              className={`${styles.bodyText} mb-4 max-w-xl mx-auto`}
               style={{ color: 'var(--hi-body)' }}
             >
               From herbal powders and dried flowers to seasonal fruits and prepared wellness
               products, everything is organically grown and picked by hand.
             </p>
             <p
-              className="rubik-light text-base md:text-lg mb-6 leading-relaxed max-w-xl mx-auto"
+              className={`${styles.bodyText} mb-6 max-w-xl mx-auto`}
               style={{ color: 'var(--hi-body)' }}
             >
               We ship across India, straight from our farm to your door.
@@ -446,6 +475,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
           playsInline
           className="block w-full h-[45vh] md:h-[70vh] object-cover"
           preload="metadata"
+          poster="/images/pages/india/slideshow_poster.jpg"
         >
           <source src="/images/pages/india/hero_section_india_slideshow.mp4" type="video/mp4" />
         </video>
@@ -477,7 +507,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
           >
             {/* Sticky header */}
             <div
-              className="flex-shrink-0 flex items-center justify-between px-5 py-4 md:px-8 md:py-5"
+              className="flex-shrink-0 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left px-5 py-4 md:px-8 md:py-5"
               style={{ borderBottom: '1px solid var(--hi-border)', backgroundColor: 'var(--hi-surface)' }}
             >
               <div>
@@ -486,7 +516,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                 >
                   Products Available in India
                 </h2>
-                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                <div className="flex items-center justify-center md:justify-start gap-2 mt-0.5 flex-wrap">
                   <p
                     className="rubik-regular text-xs"
                     style={{ color: 'var(--hi-body)', opacity: 0.8 }}
@@ -546,7 +576,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
                   className="mx-5 md:mx-8 mt-4 mb-0 rounded-xl border p-3.5 flex items-start justify-between gap-3"
                   style={{ borderColor: 'var(--hi-border)', backgroundColor: 'var(--hi-surface)', borderLeft: '3px solid var(--hi-accent)' }}
                 >
-                  <p className="rubik-light text-sm leading-relaxed" style={{ color: 'var(--hi-body)' }}>
+                  <p className="rubik-light text-sm leading-relaxed text-center md:text-left flex-1" style={{ color: 'var(--hi-body)' }}>
                     <strong className="rubik-medium">How to Order:</strong> Select quantities for any
                     products you want, then tap{' '}
                     <strong className="rubik-medium">Cart</strong> in the header above to review your

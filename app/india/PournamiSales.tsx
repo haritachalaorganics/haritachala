@@ -55,7 +55,7 @@ export default function PournamiSales() {
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
           <p
-            className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
+            className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}
             style={{
               opacity: visible ? 1 : 0,
               transition: 'opacity 0.6s ease-out',
@@ -76,7 +76,7 @@ export default function PournamiSales() {
           </h2>
           <IndiaOrnament className="mb-4" />
           <p
-            className="alegreya-italic text-xl md:text-2xl"
+            className={styles.tagline}
             style={{
               color: 'var(--hi-body)',
               opacity: visible ? 1 : 0,
@@ -129,7 +129,7 @@ export default function PournamiSales() {
               style={{ borderTop: '3px solid var(--hi-accent)' }}
             >
               <p
-                className="rubik-light text-base md:text-lg leading-relaxed mb-4"
+                className={`${styles.bodyText} mb-4`}
                 style={{ color: 'var(--hi-body)' }}
               >
                 Each month on the night of Pournami, Full Moon Night, the mandir remains open all
@@ -139,7 +139,7 @@ export default function PournamiSales() {
                 snacks, and herbal botanicals and powders to nourish you along the way.
               </p>
               <p
-                className="rubik-light text-base md:text-lg leading-relaxed mb-6"
+                className={`${styles.bodyText} mb-6`}
                 style={{ color: 'var(--hi-body)' }}
               >
                 100% of proceeds from our Full Moon Sales directly support Haritachala, our Sai
@@ -147,7 +147,7 @@ export default function PournamiSales() {
                 of rural women.
               </p>
               <p
-                className="rubik-light text-base md:text-lg leading-relaxed mb-6"
+                className={`${styles.bodyText} mb-6`}
                 style={{ color: 'var(--hi-body)' }}
               >
                 Watch clips from our Full Moon nights by clicking the button below.

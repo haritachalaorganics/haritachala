@@ -10,12 +10,14 @@ const productImagesTop = [
   { src: '/images/pages/india/general_images/products_1.JPG', alt: 'Haritachala organic products' },
   { src: '/images/pages/india/general_images/products_2.JPG', alt: 'Haritachala herbal products' },
   { src: '/images/pages/india/general_images/products_3.JPG', alt: 'Haritachala fresh produce' },
+  { src: '/images/pages/india/general_images/products_7.JPG', alt: 'Haritachala organic harvest' },
 ];
 
 const productImagesBottom = [
   { src: '/images/pages/india/general_images/products_4.JPG', alt: 'Haritachala farm products' },
   { src: '/images/pages/india/general_images/products_5.JPG', alt: 'Haritachala wild greens' },
   { src: '/images/pages/india/general_images/products_6.JPG', alt: 'Haritachala seasonal harvest' },
+  { src: '/images/pages/india/general_images/products_8.JPG', alt: 'Haritachala farm offerings' },
 ];
 
 function SectionHeader() {
@@ -41,7 +43,7 @@ function SectionHeader() {
       className={`w-full pt-14 md:pt-24 pb-4 md:pb-6 text-center ${styles.section} ${styles.grain}`}
     >
       <p
-        className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
+        className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}
         style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.6s ease-out' }}
       >
         WHAT WE OFFER
@@ -59,7 +61,7 @@ function SectionHeader() {
       </h2>
       <IndiaOrnament />
       <p
-        className="rubik-light text-base md:text-lg mt-5 max-w-xl mx-auto px-4"
+        className={`${styles.subText} mt-5 max-w-xl mx-auto px-4`}
         style={{
           color: 'var(--hi-body)',
           opacity: visible ? 1 : 0,
@@ -101,11 +103,11 @@ export default function OurProductsSection() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Top image strip */}
-          <div className="grid grid-cols-3 gap-3 md:gap-4 mb-6 md:mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-12">
             {productImagesTop.map((img, i) => (
               <div
                 key={img.src}
-                className={`relative overflow-hidden rounded-xl h-[120px] md:h-[200px] ${styles.media}`}
+                className={`relative overflow-hidden rounded-xl h-[150px] md:h-[200px] ${styles.media}`}
                 style={{
                   opacity: visible ? 1 : 0,
                   transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
@@ -117,7 +119,7 @@ export default function OurProductsSection() {
                   alt={img.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 33vw, 28vw"
+                  sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </div>
             ))}
@@ -133,7 +135,7 @@ export default function OurProductsSection() {
             }}
           >
             <p
-              className="rubik-light text-base md:text-lg leading-relaxed"
+              className={`${styles.bodyText} text-center md:text-left`}
               style={{ color: 'var(--hi-body)' }}
             >
               Haritachala Organics offers prepared{' '}
@@ -152,11 +154,11 @@ export default function OurProductsSection() {
           </div>
 
           {/* Bottom image strip */}
-          <div className="grid grid-cols-3 gap-3 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {productImagesBottom.map((img, i) => (
               <div
                 key={img.src}
-                className={`relative overflow-hidden rounded-xl h-[120px] md:h-[200px] ${styles.media}`}
+                className={`relative overflow-hidden rounded-xl h-[150px] md:h-[200px] ${styles.media}`}
                 style={{
                   opacity: visible ? 1 : 0,
                   transform: visible ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
@@ -168,7 +170,7 @@ export default function OurProductsSection() {
                   alt={img.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 33vw, 28vw"
+                  sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </div>
             ))}

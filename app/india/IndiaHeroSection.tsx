@@ -71,16 +71,16 @@ export default function IndiaHeroSection() {
           <StaggerItem>
             <div className="flex justify-center gap-3">
               <a
-                href="#products-india"
-                className={`rubik-regular w-[8.5rem] py-2.5 whitespace-nowrap ${styles.btnPrimary} uppercase text-base transition-all text-center rounded-full`}
-              >
-                Order Now
-              </a>
-              <a
                 href="#we-are-haritachala"
                 className={`rubik-regular w-[8.5rem] py-2.5 whitespace-nowrap ${styles.btnSecondary} uppercase text-base transition-all text-center rounded-full`}
               >
                 About Us
+              </a>
+              <a
+                href="#products-india"
+                className={`rubik-regular w-[8.5rem] py-2.5 whitespace-nowrap ${styles.btnPrimary} uppercase text-base transition-all text-center rounded-full`}
+              >
+                Order Now
               </a>
             </div>
           </StaggerItem>
@@ -104,16 +104,16 @@ export default function IndiaHeroSection() {
             <StaggerItem>
               <div className="flex gap-4 md:gap-6 justify-center lg:justify-start">
                 <a
-                  href="#products-india"
-                  className={`rubik-regular w-44 md:w-52 px-6 md:px-8 py-2.5 md:py-3 ${styles.btnPrimary} uppercase text-base md:text-lg transition-all inline-block text-center rounded-full `}
-                >
-                  Order Now
-                </a>
-                <a
                   href="#we-are-haritachala"
                   className={`rubik-regular w-44 md:w-52 px-6 md:px-8 py-2.5 md:py-3 ${styles.btnSecondary} uppercase text-base md:text-lg transition-all inline-block text-center rounded-full `}
                 >
                   About Us
+                </a>
+                <a
+                  href="#products-india"
+                  className={`rubik-regular w-44 md:w-52 px-6 md:px-8 py-2.5 md:py-3 ${styles.btnPrimary} uppercase text-base md:text-lg transition-all inline-block text-center rounded-full `}
+                >
+                  Order Now
                 </a>
               </div>
             </StaggerItem>

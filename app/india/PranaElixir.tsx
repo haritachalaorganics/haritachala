@@ -40,7 +40,7 @@ export default function PranaElixir() {
         {/* Header */}
         <div className="text-center mb-8 md:mb-16">
           <p
-            className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
+            className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}
             style={{
               opacity: visible ? 1 : 0,
               transition: 'opacity 0.6s ease-out',
@@ -88,17 +88,17 @@ export default function PranaElixir() {
           {/* Text card */}
           <div className="w-full lg:w-1/2 flex">
             <div
-              className={`w-full rounded-2xl p-6 md:p-8 flex flex-col justify-center ${styles.card}`}
+              className={`w-full rounded-2xl p-6 md:p-8 flex flex-col justify-center text-center md:text-left ${styles.card}`}
               style={{ borderTop: '3px solid var(--hi-accent)' }}
             >
               <p
-                className="rubik-regular text-[10px] tracking-[0.28em] uppercase mb-4 font-bold"
+                className={`${styles.eyebrowType} mb-4`}
                 style={{ color: 'var(--hi-eyebrow)' }}
               >
                 ABOUT THE MALT
               </p>
               <p
-                className="rubik-light text-sm md:text-base leading-relaxed mb-5"
+                className={`${styles.bodyText} mb-5`}
                 style={{ color: 'var(--hi-body)' }}
               >
                 Rooted in a family recipe passed down through generations, Prana Elixir was first prepared as
@@ -107,13 +107,13 @@ export default function PranaElixir() {
                 guidance from a Siddha doctor and nutritionist.
               </p>
               <p
-                className="rubik-regular text-[10px] tracking-[0.28em] uppercase mb-3 font-bold"
+                className={`${styles.eyebrowType} mb-3`}
                 style={{ color: 'var(--hi-eyebrow)' }}
               >
                 HOW TO PREPARE
               </p>
               <p
-                className="rubik-light text-sm md:text-base leading-relaxed mb-5"
+                className={`${styles.bodyText} mb-5`}
                 style={{ color: 'var(--hi-body)' }}
               >
                 Boil 200 ml of water. Mix 1 tablespoon of Prana Elixir with a little water until smooth,
@@ -121,7 +121,7 @@ export default function PranaElixir() {
                 for infusion. Sweeten as desired, or use the malt to make soft dosas or banana pancakes.
               </p>
               <p
-                className="alegreya-italic text-base md:text-lg"
+                className={`${styles.bodyText} italic`}
                 style={{ color: 'var(--hi-body)', opacity: 0.8 }}
               >
                 Made with intention, shared with love.

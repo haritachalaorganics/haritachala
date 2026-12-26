@@ -87,7 +87,7 @@ export default function TeaCollection({ products }: Props) {
         {/* Header */}
         <div className="text-center mb-8 md:mb-16">
           <p
-            className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
+            className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}
             style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.6s ease-out' }}
           >
             BREW WITH OUR BOTANICALS
@@ -105,7 +105,7 @@ export default function TeaCollection({ products }: Props) {
           </h2>
           <IndiaOrnament className="mb-5" />
           <p
-            className="rubik-light text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
+            className={`${styles.subText} max-w-2xl mx-auto`}
             style={{
               color: 'var(--hi-body)',
               opacity: visible ? 1 : 0,
@@ -156,14 +156,14 @@ export default function TeaCollection({ products }: Props) {
                     </div>
                   )}
 
-                  <span
-                    className="afacad-regular absolute bottom-0 right-4 select-none pointer-events-none leading-none"
-                    style={{ fontSize: '7rem', color: accent, opacity: 0.12 }}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-
-                  <div className="relative z-10 p-5 md:p-6">
+                  <div className="relative z-10 p-5 md:p-6 text-center md:text-left">
+                    <span
+                      className="afacad-regular block text-xl leading-none mb-2 select-none"
+                      style={{ color: accent, opacity: 0.6 }}
+                      aria-hidden="true"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     <h3
                       className="afacad-regular text-2xl md:text-3xl leading-tight mb-2"
                       style={{ color: 'var(--hi-heading)' }}
@@ -172,7 +172,7 @@ export default function TeaCollection({ products }: Props) {
                     </h3>
                     {tea.description && (
                       <p
-                        className="rubik-light text-sm md:text-base leading-relaxed"
+                        className={styles.bodyText}
                         style={{ color: 'var(--hi-body)' }}
                       >
                         {tea.description}

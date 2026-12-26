@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { HiMenuAlt3 } from 'react-icons/hi';
 import { IoClose } from 'react-icons/io5';
+import NavMountainLine from './NavMountainLine';
 import FadeIn from './animations/FadeIn';
 import Stagger from './animations/Stagger';
 import StaggerItem from './animations/StaggerItem';
@@ -88,21 +89,14 @@ export default function IndiaNavBar() {
               href="#india-home"
               className={`afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl whitespace-nowrap inline-flex items-center gap-2 ${styles.navText}`}
             >
-              {/* Arunachala line art (same image as the mobile menu), recoloured via mask */}
-              <span
-                aria-hidden="true"
-                className={`shrink-0 w-10 md:w-12 aspect-[2/1] ${styles.lineArt}`}
-                style={{
-                  backgroundColor: 'var(--hi-menu-art)',
-                  WebkitMaskImage: 'url(/images/pages/menu/arunachala_lineart.png)',
-                  maskImage: 'url(/images/pages/menu/arunachala_lineart.png)',
-                }}
-              />
               Haritachala Organics
             </a>
 
+            {/* One continuous line: logo text ~~~ mountain ~~~ menu */}
+            <NavMountainLine />
+
             {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex flex-wrap items-center justify-end gap-x-5 gap-y-2 flex-1">
+            <div className="hidden xl:flex flex-wrap items-center justify-start gap-x-5 gap-y-2 min-w-0">
               {sectionLinks.map((link) => (
                 <a
                   key={link.name}
@@ -124,7 +118,7 @@ export default function IndiaNavBar() {
             {/* Mobile/Tablet Menu Button */}
             <button
               onClick={toggleMenu}
-              className={`lg:hidden p-2 ${styles.navText}`}
+              className={`xl:hidden p-2 ${styles.navText}`}
               aria-label="Toggle menu"
             >
               <HiMenuAlt3 className="w-8 h-8" />
@@ -135,7 +129,7 @@ export default function IndiaNavBar() {
 
       {/* Mobile/Tablet Menu Overlay */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           {/* Background Overlay */}
           <div
             className={`absolute inset-0 overflow-y-auto ${styles.menu}`}
