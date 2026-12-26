@@ -355,6 +355,34 @@
   color: var(--hi-hero-text);
 }
 
+/* Header line: drawn on from left to right once, when the page first loads.
+   The path is normalised to length 1 (pathLength) so the dash maths is the same at any width.
+   The dash is only set while the animation runs, so the finished line is a plain solid stroke. */
+.navLineDraw {
+  stroke-dasharray: 1;
+  animation: navLineDraw 2.2s cubic-bezier(0.45, 0.05, 0.3, 1) 0.45s both;
+}
+@keyframes navLineDraw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navLineDraw {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
 /* Navigation */
 .nav {
   background-color: var(--hi-nav-bg);
