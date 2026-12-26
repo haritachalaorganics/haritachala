@@ -2,7 +2,12 @@
 
 import { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { upload } from '@vercel/blob/client';
 import { OrganicProduct, ProductVariant } from '@/lib/products';
+
+// Max size per product image. Must match MAX_FILE_SIZE in app/api/admin/upload/route.ts.
+const MAX_IMAGE_MB = 2;
+const MAX_IMAGE_BYTES = MAX_IMAGE_MB * 1024 * 1024;
 
 const CATEGORIES = [
   'HERBAL POWDERS',
@@ -54,6 +59,7 @@ export default function ProductManager({ initialProducts }: Props) {
   const [ingredientInput, setIngredientInput] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState('');
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   // ── Filtered view ──────────────────────────────────────────────────────────
@@ -137,28 +143,89 @@ export default function ProductManager({ initialProducts }: Props) {
 
   // ── Image helpers ─────────────────────────────────────────────────────────
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
-    if (!files.length) return;
-    setUploading(true);
+    const input = e.target;
+    const picked = Array.from(input.files ?? []);
+    if (!picked.length) return;
     setUploadError(null);
 
-    const data = new FormData();
-    data.append('productName', form.name.trim() || 'unnamed');
-    files.forEach((f) => data.append('files', f));
+    // Enforce the size limit up front, with a message that says exactly what to do.
+    const files: File[] = [];
+    const rejected: string[] = [];
+    for (const f of picked) {
+      if (!f.type.startsWith('image/')) {
+        rejected.push(`"${f.name}" is not an image file.`);
+      } else if (f.size > MAX_IMAGE_BYTES) {
+        rejected.push(
+          `"${f.name}" is ${(f.size / 1024 / 1024).toFixed(1)} MB. Images must be under ${MAX_IMAGE_MB} MB — please resize it (about 2000 px wide is plenty) and upload it again.`,
+        );
+      } else {
+        files.push(f);
+      }
+    }
+    if (!files.length) {
+      setUploadError(rejected.join(' '));
+      input.value = '';
+      return;
+    }
+    setUploading(true);
+
+    const productName = form.name.trim() || 'unnamed';
+    const slug = productName.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '') || 'unnamed';
+    const uploaded: string[] = [];
+    const failures: string[] = [...rejected];
 
     try {
-      const res = await fetch('/api/admin/upload', { method: 'POST', body: data });
-      const json = await res.json();
-      if (!res.ok) {
-        setUploadError(json.error ?? 'Upload failed');
-      } else {
-        setForm((f) => ({ ...f, images: [...(f.images ?? []), ...(json.paths as string[])] }));
+      // Which strategy does the server support? (blob in production, local disk in dev)
+      let mode: 'blob' | 'local' = 'blob';
+      try {
+        const res = await fetch('/api/admin/upload');
+        if (res.status === 401) throw new Error('Your session expired. Please log in again.');
+        if (res.ok) mode = (await res.json()).mode;
+      } catch (err) {
+        if (err instanceof Error && err.message.startsWith('Your session')) throw err;
       }
-    } catch {
-      setUploadError('Network error during upload');
+
+      if (mode === 'local') {
+        // Local dev only: files are written to /public by the API route.
+        const data = new FormData();
+        data.append('productName', productName);
+        files.forEach((f) => data.append('files', f));
+        const res = await fetch('/api/admin/upload', { method: 'POST', body: data });
+        const json = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(json?.error ?? `Upload failed (${res.status})`);
+        uploaded.push(...(json.paths as string[]));
+      } else {
+        // Production: send each file straight to Vercel Blob. This bypasses Vercel's
+        // 4.5 MB serverless request-body limit that broke large photo uploads.
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const label = files.length > 1 ? `${i + 1}/${files.length}` : '';
+          try {
+            const blob = await upload(`product_images/${slug}/${safeName}`, file, {
+              access: 'public',
+              handleUploadUrl: '/api/admin/upload',
+              contentType: file.type || undefined,
+              multipart: file.size > 8 * 1024 * 1024,
+              onUploadProgress: ({ percentage }) =>
+                setUploadProgress(`${label} ${Math.round(percentage)}%`.trim()),
+            });
+            uploaded.push(blob.url);
+          } catch (err) {
+            failures.push(`${file.name}: ${err instanceof Error ? err.message : 'upload failed'}`);
+          }
+        }
+      }
+    } catch (err) {
+      failures.push(err instanceof Error ? err.message : 'Upload failed');
     } finally {
+      if (uploaded.length) {
+        setForm((f) => ({ ...f, images: [...(f.images ?? []), ...uploaded] }));
+      }
+      if (failures.length) setUploadError(failures.join(' '));
+      setUploadProgress('');
       setUploading(false);
-      e.target.value = '';
+      input.value = '';
     }
   }
 
@@ -669,7 +736,7 @@ export default function ProductManager({ initialProducts }: Props) {
                   }`}
                 >
                   <span className="text-sm text-stone-500">
-                    {uploading ? 'Uploading…' : 'Click to upload images'}
+                    {uploading ? `Uploading… ${uploadProgress}` : 'Click to upload images'}
                   </span>
                   <input
                     type="file"
@@ -681,6 +748,9 @@ export default function ProductManager({ initialProducts }: Props) {
                   />
                 </label>
 
+                <p className="text-xs text-stone-400 mt-1">
+                  Max {MAX_IMAGE_MB} MB per image. Resize large photos first (about 2000 px wide is plenty).
+                </p>
                 {uploadError && (
                   <p className="text-xs text-red-500 mt-1">{uploadError}</p>
                 )}
