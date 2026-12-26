@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * The header's mountain: one continuous, naturally flowing line that leaves the end of the logo text,
+ * The header's mountain: one continuous, naturally flowing line (drawn on from left to right when
+ * the page first loads) that leaves the end of the logo text,
  * draws the Arunachala mountain in the middle, and runs on to the menu (the menu button on phones and tablets,
  * the first menu item on desktop).
  *
@@ -12,12 +13,16 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import { buildMountainLine, mountainWidthFor } from './navMountainPath';
+import styles from '@/app/india/india-theme.module.css';
 
 const MIN_DRAWABLE_WIDTH = 56; // below this there is no room to draw anything
 
 export default function NavMountainLine() {
   const slotRef = useRef<HTMLDivElement>(null);
   const [line, setLine] = useState<{ d: string; w: number; h: number } | null>(null);
+  // The line draws itself on once, the first time it appears. Resizing the window later only
+  // reshapes it and never replays the animation.
+  const [drawn, setDrawn] = useState(false);
 
   useLayoutEffect(() => {
     const slot = slotRef.current;
@@ -77,6 +82,9 @@ export default function NavMountainLine() {
             strokeWidth={1.25}
             strokeLinecap="round"
             strokeLinejoin="round"
+            pathLength={1}
+            className={drawn ? undefined : styles.navLineDraw}
+            onAnimationEnd={() => setDrawn(true)}
           />
         </svg>
       )}
