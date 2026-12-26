@@ -11,21 +11,21 @@ export default function WelcomeSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-          <div>
+          <div className="min-w-0">
             <h2
               className={`afacad-regular text-3xl md:text-4xl lg:text-5xl uppercase text-center lg:text-left mb-3 ${styles.heading}`}
             >
-              We are <span className="whitespace-nowrap">Haritachala Organics</span>
+              We are <span className="sm:whitespace-nowrap">Haritachala Organics</span>
             </h2>
             <p
-              className={`rubik-regular font-bold text-[10px] uppercase mb-5 text-center lg:text-left ${styles.eyebrow}`}
+              className={`${styles.eyebrowType} mb-5 text-center lg:text-left ${styles.eyebrow}`}
             >
               Farm to Table · Tiruvannamalai
             </p>
             <IndiaOrnament className="mb-7 lg:justify-start" />
 
             <p
-              className="rubik-light text-base md:text-lg text-center lg:text-left"
+              className={`${styles.bodyText} text-center lg:text-left`}
               style={{ color: 'var(--hi-body)' }}
             >
               Haritachala Organics was born from a shared vision - to come together to nurture both
@@ -34,7 +34,7 @@ export default function WelcomeSection() {
             </p>
 
             <p
-              className="rubik-light text-base md:text-lg text-center lg:text-left mt-4"
+              className={`${styles.bodyText} text-center lg:text-left mt-4`}
               style={{ color: 'var(--hi-body)' }}
             >
               We belong to Saipatham (the path of Sai), as shown by our beloved Guruji, Sri Babuji.
@@ -44,7 +44,7 @@ export default function WelcomeSection() {
             </p>
 
             <p
-              className="rubik-light text-base md:text-lg text-center lg:text-left mt-4"
+              className={`${styles.bodyText} text-center lg:text-left mt-4`}
               style={{ color: 'var(--hi-body)' }}
             >
               100% of proceeds directly support Haritachala, our Sai Baba temple, spiritual retreats,
@@ -52,7 +52,7 @@ export default function WelcomeSection() {
             </p>
 
             <p
-              className="rubik-light text-base md:text-lg text-center lg:text-left mt-4"
+              className={`${styles.bodyText} text-center lg:text-left mt-4`}
               style={{ color: 'var(--hi-body)' }}
             >
               This page lists Haritachala Organics products currently available in Tiruvannamalai for
@@ -60,13 +60,13 @@ export default function WelcomeSection() {
             </p>
 
             <p
-              className="alegreya-italic text-base md:text-lg text-center lg:text-left mt-4"
+              className={`${styles.bodyText} italic text-center lg:text-left mt-4`}
               style={{ color: 'var(--hi-body)' }}
             >
               For purchase inquiries, please contact us on WhatsApp at{' '}
               <a
                 href="https://wa.me/916369728545"
-                className={`underline underline-offset-4 transition-colors ${styles.link}`}
+                className={`rubik-regular not-italic whitespace-nowrap text-[1.3em] underline underline-offset-4 transition-colors ${styles.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

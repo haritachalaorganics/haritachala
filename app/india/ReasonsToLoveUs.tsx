@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { FaLeaf, FaShieldAlt, FaHandPaper, FaSun, FaFemale } from 'react-icons/fa';
+import {
+  OrganicIcon,
+  ChemicalFreeIcon,
+  HandPickedIcon,
+  SunDriedIcon,
+  WomenEmpoweredIcon,
+} from './IndiaIcons';
 import IndiaOrnament from './IndiaOrnament';
 import styles from './india-theme.module.css';
 import SectionWave from './SectionWave';
@@ -257,21 +263,17 @@ function Panel({
         className={`w-full rounded-3xl overflow-hidden relative ${styles.card}`}
         style={{ borderTop: `3px solid ${panel.cardAccentColor}` }}
       >
-        {/* watermark number */}
-        <span
-          className="afacad-regular absolute top-0 right-4 select-none pointer-events-none leading-none"
-          style={{
-            fontSize: '9rem',
-            color: panel.cardAccentColor,
-            opacity: 0.12,
-          }}
-        >
-          {panel.number}
-        </span>
-
         <div className={`relative z-10 p-6 md:p-10 lg:p-12 ${isReversed ? 'text-center lg:text-right' : 'text-center lg:text-left'}`}>
+          {/* number sits in the text flow, above the label, so it can never overlap */}
+          <span
+            className="afacad-regular block text-5xl md:text-6xl leading-none mb-3 select-none"
+            style={{ color: panel.cardAccentColor, opacity: 0.45 }}
+            aria-hidden="true"
+          >
+            {panel.number}
+          </span>
           <p
-            className="rubik-regular text-[10px] tracking-[0.28em] uppercase mb-4 font-bold"
+            className={`${styles.eyebrowType} mb-4`}
             style={{ color: panel.labelColor }}
           >
             {panel.label}
@@ -283,7 +285,7 @@ function Panel({
             {panel.title}
           </h3>
           <p
-            className="rubik-light text-base md:text-lg leading-relaxed mb-8"
+            className={`${styles.bodyText} mb-8`}
             style={{ color: 'var(--hi-body)' }}
           >
             {panel.description}
@@ -325,11 +327,11 @@ function Panel({
 
 /* ─── Section header ────────────────────────────────────────────────────── */
 const headerFeatures = [
-  { Icon: FaLeaf, label: 'Organic' },
-  { Icon: FaShieldAlt, label: 'Chemical Free' },
-  { Icon: FaHandPaper, label: 'Hand Picked' },
-  { Icon: FaSun, label: 'Sun-Dried' },
-  { Icon: FaFemale, label: 'Women Empowered' },
+  { Icon: OrganicIcon, label: 'Organic' },
+  { Icon: ChemicalFreeIcon, label: 'Chemical Free' },
+  { Icon: HandPickedIcon, label: 'Hand Picked' },
+  { Icon: SunDriedIcon, label: 'Sun-Dried' },
+  { Icon: WomenEmpoweredIcon, label: 'Women Empowered' },
 ];
 
 function SectionHeader() {
@@ -359,7 +361,7 @@ function SectionHeader() {
       className={`relative w-full pt-14 md:pt-20 pb-20 md:pb-28 text-center ${styles.section} ${styles.grain}`}
     >
       <p
-        className={`rubik-regular font-bold text-[10px] uppercase mb-3 ${styles.eyebrow}`}
+        className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}
         style={{
           opacity: visible ? 1 : 0,
           transition: 'opacity 0.6s ease-out',
@@ -380,7 +382,7 @@ function SectionHeader() {
       </h2>
       <IndiaOrnament />
       <p
-        className="rubik-light text-base md:text-lg mt-5 max-w-xl mx-auto px-4"
+        className={`${styles.subText} mt-5 max-w-xl mx-auto px-4`}
         style={{
           color: 'var(--hi-body)',
           opacity: visible ? 1 : 0,
@@ -406,10 +408,7 @@ function SectionHeader() {
               className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-3"
               style={{ backgroundColor: 'var(--hi-surface-alt)', border: '1px solid var(--hi-border)', boxShadow: 'var(--hi-shadow)' }}
             >
-              <Icon
-                className="text-base sm:text-2xl md:text-3xl"
-                style={{ color: 'var(--hi-icon)' }}
-              />
+              <Icon className="w-[30px] h-[30px] sm:w-10 sm:h-10 md:w-[52px] md:h-[52px]" />
             </div>
             <p className="rubik-regular text-[8px] sm:text-xs md:text-sm text-center leading-tight" style={{ color: 'var(--hi-body)' }}>
               {label}

@@ -212,6 +212,51 @@
   color: var(--hi-eyebrow);
   letter-spacing: 0.3em;
 }
+/* ── Typography scale ──────────────────────────────────────────────────────
+   One source of truth for text on this page. Components use these classes
+   instead of picking their own font / size / line height.
+     bodyText    Rubik Light, 1rem / 1.625 (1.125rem from md up). All paragraphs.
+     subText     Body copy at 1.125rem on every screen: the line under a title.
+     tagline     Alegreya Italic 1.5rem: a short phrase under a title.
+     eyebrowType Small uppercase label: 13px on phones, 10px from md up.     */
+.bodyText {
+  font-family: var(--font-rubik), sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--hi-body);
+}
+.subText {
+  font-family: var(--font-rubik), sans-serif;
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: var(--hi-body);
+}
+.tagline {
+  font-family: var(--font-alegreya), serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+.eyebrowType {
+  font-family: var(--font-rubik), sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .bodyText {
+    font-size: 1.125rem;
+  }
+  .eyebrowType {
+    font-size: 0.625rem;
+  }
+}
+
 .link {
   text-decoration-color: var(--hi-link-underline);
 }
@@ -371,6 +416,42 @@
   background-color: var(--hi-footer-icon-hover-bg);
   border-color: var(--hi-footer-icon-hover-bg);
   color: var(--hi-footer-icon-hover-text);
+}
+
+/* Line-art icons (IndiaIcons.tsx). Outline = heading green, details = accent,
+   knock-out / paint = the circle behind the icon. */
+.icon {
+  --icon-bg: var(--hi-surface-alt);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.icon :global(.l) {
+  stroke: var(--hi-heading);
+  stroke-width: 0.8;
+}
+.icon :global(.a) {
+  stroke: var(--hi-accent);
+  stroke-width: 0.8;
+}
+.icon :global(.thin) {
+  stroke-width: 0.5;
+}
+.icon :global(.p) {
+  fill: var(--icon-bg);
+}
+.icon :global(.k) {
+  stroke: var(--icon-bg);
+  stroke-width: 2.8;
+}
+.icon :global(.h) {
+  fill: var(--hi-heading);
+  stroke: none;
+}
+.icon :global(.dot) {
+  fill: var(--hi-accent);
+  stroke: none;
 }
 
 /* Line-art images recoloured from the theme (image used as a mask) */

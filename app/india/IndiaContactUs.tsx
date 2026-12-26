@@ -51,7 +51,7 @@ export default function IndiaContactUs({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SlideUp>
           <p
-            className={`rubik-regular text-[10px] uppercase text-center mb-3 font-bold ${styles.footerMuted}`}
+            className={`${styles.eyebrowType} text-center mb-3 ${styles.footerMuted}`}
             style={{ letterSpacing: '0.3em' }}
           >
             Come Visit Us
@@ -95,7 +95,7 @@ export default function IndiaContactUs({
                 <MdLocationOn className="w-6 h-6" style={{ color: 'var(--hi-icon)' }} aria-hidden="true" />
               </div>
               <p
-                className={`rubik-light text-base md:text-lg text-center mb-5 leading-relaxed ${styles.body}`}
+                className={`${styles.bodyText} text-center mb-5`}
               >
                 {address}
               </p>
@@ -105,10 +105,13 @@ export default function IndiaContactUs({
               <div className="flex justify-center mb-2">
                 <FaPhoneAlt className="w-4 h-4" style={{ color: 'var(--hi-icon)' }} aria-hidden="true" />
               </div>
-              <p className={`rubik-light text-base md:text-lg text-center mb-1 ${styles.body}`}>
+              <p
+                className={`${styles.bodyText} rubik-regular text-center mb-1 whitespace-nowrap`}
+                style={{ fontSize: 'clamp(1.25rem, 6.5vw, 1.875rem)', lineHeight: 1.3, fontWeight: 400 }}
+              >
                 {phoneNumber}
               </p>
-              <p className={`rubik-light text-base md:text-lg text-center ${styles.body}`}>
+              <p className={`${styles.bodyText} text-center`}>
                 {phoneSubtext}
               </p>
             </div>

@@ -68,7 +68,7 @@ export default async function IndiaPage() {
         <IndiaContactUs
           bottomImage="/images/pages/faq/faq.contactUs.namaste.png"
           locationTitle="India"
-          address="Sri Sainathuni Dhyana Mandiram, Girivalam Rd, Tiruvannamalai, Tamil Nadu"
+          address="Sri Sainathuni Dhyana Mandiram, Haritachala, Girivalam Rd, Tiruvannamalai, Tamil Nadu"
           phoneNumber="+91 63697 28545"
           socialPhoneHref="tel:+916369728545"
         />
