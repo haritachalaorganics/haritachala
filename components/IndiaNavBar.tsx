@@ -94,11 +94,11 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`flex justify-between items-center h-16 md:h-20 ${action ? 'gap-0 xl:gap-4' : 'gap-4'}`}>
+          <div className={`flex justify-between items-center h-16 md:h-20 ${action ? 'gap-0 lg:gap-4' : 'gap-4'}`}>
             {/* Logo */}
             <Link
               href={linkTo('#india-home')}
-              className={`afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl whitespace-nowrap inline-flex items-center gap-2 ${styles.navText}`}
+              className={`afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl whitespace-nowrap inline-flex items-center gap-2 ${styles.navText}`}
             >
               Haritachala Organics
             </Link>
@@ -107,7 +107,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
             <NavMountainLine endsAtButton={!!action} />
 
             {/* Desktop Navigation Links */}
-            <div className="hidden xl:flex flex-wrap items-center justify-start gap-x-5 gap-y-2 min-w-0">
+            <div className="hidden lg:flex flex-wrap items-center justify-start gap-x-5 gap-y-2 min-w-0">
               {sectionLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -133,7 +133,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
               {/* Mobile/Tablet Menu Button */}
               <button
                 onClick={toggleMenu}
-                className={`xl:hidden p-2 ${styles.navText}`}
+                className={`lg:hidden p-2 ${styles.navText}`}
                 aria-label="Toggle menu"
               >
                 <HiMenuAlt3 className="w-8 h-8" />
@@ -145,7 +145,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
 
       {/* Mobile/Tablet Menu Overlay */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           {/* Background Overlay */}
           <div
             className={`absolute inset-0 overflow-y-auto ${styles.menu}`}

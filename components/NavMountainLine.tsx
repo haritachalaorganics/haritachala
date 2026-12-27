@@ -71,7 +71,7 @@ export default function NavMountainLine({ endsAtButton = false }: NavMountainLin
       // Starts 6px after the logo text. On phones and tablets it ends at the menu icon (the negative
       // right margin cancels the gap plus the button's padding), or 6px short of the cart button when
       // there is one. On desktop it ends 12px before the first menu item.
-      className={`relative self-stretch flex-1 xl:ml-[-10px] xl:mr-[-4px] pointer-events-none ${
+      className={`relative self-stretch flex-1 lg:ml-[-10px] lg:mr-[-4px] pointer-events-none ${
         endsAtButton ? 'min-w-0 mx-1.5' : 'min-w-[64px] ml-[-10px] mr-[-24px]'
       }`}
     >
