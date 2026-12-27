@@ -1,8 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { FaShoppingCart } from 'react-icons/fa';
 import WelcomeSection from './WelcomeSection';
 import OurProductsSection from './OurProductsSection';
 import ReasonsToLoveUs from './ReasonsToLoveUs';
@@ -10,9 +9,7 @@ import TeaCollection from './TeaCollection';
 import PranaElixir from './PranaElixir';
 import PournamiSales from './PournamiSales';
 import IndiaOrnament from './IndiaOrnament';
-import CartDrawer from './CartDrawer';
-import { countCart, isTeaCollection, type OrganicProduct } from './cartLogic';
-import { cartActions, useCart } from './cartStore';
+import { isTeaCollection, type OrganicProduct } from './cartLogic';
 import styles from './india-theme.module.css';
 import SectionWave from './SectionWave';
 
@@ -75,25 +72,6 @@ function useScrollPlayback(
 }
 
 export default function IndiaProductsSection({ products }: IndiaProductsSectionProps) {
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const closeCart = useCallback(() => setIsCartOpen(false), []);
-  const totalCartItems = countCart(useCart().items);
-
-  useEffect(() => cartActions.reconcile(products), [products]);
-
-  // The floating cart button stays hidden while the hero is on screen
-  const [isPastHero, setIsPastHero] = useState(false);
-  useEffect(() => {
-    const hero = document.getElementById('india-home');
-    if (!hero) return;
-    const obs = new IntersectionObserver(
-      ([e]) => setIsPastHero(!e.isIntersecting),
-      { rootMargin: '-80px 0px 0px 0px' } // the fixed nav bar covers the top 80px
-    );
-    obs.observe(hero);
-    return () => obs.disconnect();
-  }, []);
-
   // Position 2 (after We are Haritachala): products_intro.mp4
   const firstVideoRef = useRef<HTMLVideoElement>(null);
   // Position 5 (after Our Products): hero_section_india_slideshow.mp4
@@ -231,19 +209,6 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
 
       {/* 9. Reasons to Love Us — each panel has a Shop Now link */}
       <ReasonsToLoveUs />
-
-      {/* ── Floating cart button ── */}
-      <button
-        type="button"
-        onClick={() => setIsCartOpen(true)}
-        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full rubik-bold uppercase tracking-wide text-sm md:text-base transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary} ${isPastHero ? '' : 'invisible opacity-0'}`}
-        aria-label="Open cart"
-      >
-        <FaShoppingCart aria-hidden="true" />
-        Cart ({totalCartItems})
-      </button>
-
-      {isCartOpen && <CartDrawer products={products} onClose={closeCart} shopHref="/india/shop" />}
     </>
   );
 }

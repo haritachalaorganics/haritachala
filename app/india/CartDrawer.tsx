@@ -21,7 +21,7 @@ export const PLACEHOLDER_IMAGE = '/images/pages/india/general_images/product_pla
 interface CartDrawerProps {
   products: OrganicProduct[];
   onClose: () => void;
-  /** Where the empty cart's button goes. Without it the button just closes the cart. */
+  /** Set on pages other than the shop: "Continue shopping" then links there instead of only closing. */
   shopHref?: string;
 }
 
@@ -118,8 +118,8 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                 Your cart is empty.
               </p>
               {shopHref ? (
-                <Link href={shopHref} className={pillButton}>
-                  Shop Now
+                <Link href={shopHref} onClick={onClose} className={pillButton}>
+                  Continue shopping
                 </Link>
               ) : (
                 <button type="button" onClick={onClose} className={pillButton}>
@@ -287,6 +287,15 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                   <FaShoppingCart aria-hidden="true" />
                   Buy Now
                 </button>
+                {shopHref && (
+                  <Link
+                    href={shopHref}
+                    onClick={onClose}
+                    className={`mt-3 w-full inline-flex items-center justify-center rubik-regular uppercase tracking-widest text-sm px-5 py-3 rounded-full ${styles.btnOutline}`}
+                  >
+                    Continue shopping
+                  </Link>
+                )}
               </div>
             </>
           )}

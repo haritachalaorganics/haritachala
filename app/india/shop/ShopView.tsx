@@ -8,6 +8,7 @@ import { IoSearch } from 'react-icons/io5';
 import IndiaNavBar from '@/components/IndiaNavBar';
 import { countCart, getProductId, isTeaCollection, totalCart, type OrganicProduct } from '../cartLogic';
 import { cartActions, useCart } from '../cartStore';
+import CartButton from '../CartButton';
 import CartDrawer from '../CartDrawer';
 import CartNotices from '../CartNotices';
 import ShopCard from './ShopCard';
@@ -81,25 +82,7 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
     <>
       <IndiaNavBar
         keepVisible
-        action={
-          <button
-            type="button"
-            onClick={() => setIsCartOpen(true)}
-            className={`relative inline-flex items-center gap-2 h-11 min-w-11 justify-center sm:px-4 rounded-full rubik-regular uppercase tracking-widest text-sm ${styles.btnOutline}`}
-            aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}
-          >
-            <FaShoppingCart aria-hidden="true" />
-            <span className="hidden sm:inline">Cart ({count})</span>
-            {count > 0 && (
-              <span
-                className="sm:hidden absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full rubik-medium text-[11px] leading-5 text-center"
-                style={{ backgroundColor: 'var(--hi-secondary)', color: 'var(--hi-on-secondary)' }}
-              >
-                {count}
-              </span>
-            )}
-          </button>
-        }
+        action={<CartButton onClick={() => setIsCartOpen(true)} />}
       />
 
       <main className="pt-16 md:pt-20">
