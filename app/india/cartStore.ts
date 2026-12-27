@@ -85,8 +85,8 @@ function subscribe(listener: () => void) {
 }
 
 export const cartActions = {
-  add(product: OrganicProduct, variant: ProductVariant) {
-    setItems(addVariant(getCart().items, product, variant));
+  add(product: OrganicProduct, variant: ProductVariant, quantity: number) {
+    setItems(addVariant(getCart().items, product, variant, quantity));
   },
   setQuantity(itemId: string, key: string, quantity: number) {
     setItems(setVariantQuantity(getCart().items, itemId, key, quantity));

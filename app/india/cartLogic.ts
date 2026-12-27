@@ -49,13 +49,14 @@ export const totalCart = (items: CartItem[]) =>
 export function addVariant(
   items: CartItem[],
   product: OrganicProduct,
-  variant: ProductVariant
+  variant: ProductVariant,
+  quantity = 1
 ): CartItem[] {
   if (!canBuy(product)) return items;
 
   const id = getProductId(product);
   const key = variantKey(variant);
-  const line = { weight: variant.weight, price: variant.price, quantity: 1 };
+  const line = { weight: variant.weight, price: variant.price, quantity };
   const existing = items.find((item) => item.id === id);
 
   if (!existing) {
@@ -64,7 +65,7 @@ export function addVariant(
 
   const selectedVariants = existing.selectedVariants.some((v) => variantKey(v) === key)
     ? existing.selectedVariants.map((v) =>
-        variantKey(v) === key ? { ...v, quantity: v.quantity + 1 } : v
+        variantKey(v) === key ? { ...v, quantity: v.quantity + quantity } : v
       )
     : [...existing.selectedVariants, line];
 

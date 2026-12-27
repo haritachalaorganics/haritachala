@@ -5,7 +5,6 @@ import Image from 'next/image';
 import {
   canBuy,
   getProductCategories,
-  getProductId,
   variantKey,
   type CartItem,
   type OrganicProduct,
@@ -27,14 +26,14 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
   const [selected, setSelected] = useState(() =>
     variants.reduce((best, v, i) => (v.price < variants[best].price ? i : best), 0)
   );
+  const [quantity, setQuantity] = useState(1);
   const [hasImageError, setHasImageError] = useState(false);
 
   const variant = variants[selected] ?? variants[0];
   const isBuyable = canBuy(product);
-  const id = getProductId(product);
   const quantityOf = (key: string) =>
     cartItem?.selectedVariants.find((v) => variantKey(v) === key)?.quantity ?? 0;
-  const quantity = variant ? quantityOf(variantKey(variant)) : 0;
+  const inCart = variant ? quantityOf(variantKey(variant)) : 0;
 
   const image = (!hasImageError && product.images?.[0]) || PLACEHOLDER_IMAGE;
   const ingredients = Array.isArray(product.ingredients)
@@ -45,11 +44,20 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
   const nameSize = hasLongWord ? 'text-[15px] min-[390px]:text-base md:text-xl' : 'text-lg md:text-2xl';
   const label = variant ? `${product.name} (${variant.weight})` : product.name;
 
+  const selectSize = (index: number) => {
+    setSelected(index);
+    setQuantity(1); // a count chosen for one pack size should not carry over to another
+  };
+
   const add = () => {
     if (!variant) return;
-    cartActions.add(product, variant);
-    onAdded(label);
+    cartActions.add(product, variant, quantity);
+    onAdded(`${quantity} × ${label}`);
+    setQuantity(1);
   };
+
+  const fieldLabel = 'rubik-medium text-[11px] md:text-xs uppercase tracking-wide';
+  const stepButton = 'w-10 md:w-12 h-full text-xl disabled:opacity-30 disabled:cursor-not-allowed';
 
   return (
     <article className={`flex flex-col rounded-xl overflow-hidden ${styles.card}`}>
@@ -90,28 +98,33 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
         )}
 
         {variants.length > 0 && (
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Pack size for ${product.name}`}>
-            {variants.map((v, i) => {
-              const isSelected = i === selected;
-              const inCart = quantityOf(variantKey(v));
-              return (
-                <button
-                  key={`${variantKey(v)}-${i}`}
-                  type="button"
-                  onClick={() => setSelected(i)}
-                  aria-pressed={isSelected}
-                  className="rubik-regular text-xs md:text-sm h-8 px-2.5 rounded-lg border"
-                  style={{
-                    borderColor: isSelected ? 'var(--hi-primary)' : 'var(--hi-border-strong)',
-                    backgroundColor: isSelected ? 'var(--hi-badge-in-bg)' : 'var(--hi-surface)',
-                    color: isSelected ? 'var(--hi-primary)' : 'var(--hi-body)',
-                  }}
-                >
-                  {v.weight}
-                  {!isSelected && inCart > 0 && <span className="rubik-medium"> · {inCart}</span>}
-                </button>
-              );
-            })}
+          <div>
+            <p className={`${fieldLabel} mb-1`} style={{ color: 'var(--hi-body)' }}>
+              Pack size
+            </p>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Pack size for ${product.name}`}>
+              {variants.map((v, i) => {
+                const isSelected = i === selected;
+                const sizeInCart = quantityOf(variantKey(v));
+                return (
+                  <button
+                    key={`${variantKey(v)}-${i}`}
+                    type="button"
+                    onClick={() => selectSize(i)}
+                    aria-pressed={isSelected}
+                    className="rubik-regular text-xs md:text-sm h-8 px-2.5 rounded-lg border"
+                    style={{
+                      borderColor: isSelected ? 'var(--hi-primary)' : 'var(--hi-border-strong)',
+                      backgroundColor: isSelected ? 'var(--hi-badge-in-bg)' : 'var(--hi-surface)',
+                      color: isSelected ? 'var(--hi-primary)' : 'var(--hi-body)',
+                    }}
+                  >
+                    {v.weight}
+                    {!isSelected && sizeInCart > 0 && <span className="rubik-medium"> · {sizeInCart}</span>}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -132,34 +145,57 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
             >
               {product.stock === false ? 'Out of Stock' : 'Not Available in Cart'}
             </span>
-          ) : quantity === 0 ? (
-            <button
-              type="button"
-              onClick={add}
-              className={`w-full h-11 rubik-bold uppercase tracking-wide text-xs md:text-sm rounded-full ${styles.btnPrimary}`}
-              aria-label={`Add ${label} to cart`}
-            >
-              Add to cart
-            </button>
           ) : (
-            <div
-              className="flex items-center justify-between h-11 rounded-full border"
-              style={{ borderColor: 'var(--hi-primary)', backgroundColor: 'var(--hi-badge-in-bg)', color: 'var(--hi-primary)' }}
-            >
+            <div className="flex flex-col gap-2">
+              <div>
+                <p className={`${fieldLabel} mb-1`} style={{ color: 'var(--hi-body)' }}>
+                  Quantity
+                </p>
+                <div
+                  role="group"
+                  aria-label={`Quantity of ${label}`}
+                  className="flex items-center justify-between h-11 rounded-lg border"
+                  style={{ borderColor: 'var(--hi-border-strong)', backgroundColor: 'var(--hi-surface)', color: 'var(--hi-heading)' }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    disabled={quantity === 1}
+                    className={stepButton}
+                    style={{ borderRight: '1px solid var(--hi-border)' }}
+                    aria-label={`Decrease quantity of ${label}`}
+                  >
+                    −
+                  </button>
+                  <span className="rubik-bold text-base" aria-live="polite">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                    disabled={quantity === 99}
+                    className={stepButton}
+                    style={{ borderLeft: '1px solid var(--hi-border)' }}
+                    aria-label={`Increase quantity of ${label}`}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
               <button
                 type="button"
-                onClick={() => cartActions.setQuantity(id, variantKey(variant), quantity - 1)}
-                className="w-11 h-full text-xl rounded-full"
-                aria-label={`Remove one ${label}`}
+                onClick={add}
+                className={`w-full h-11 rubik-bold uppercase tracking-wide text-xs md:text-sm rounded-full ${styles.btnPrimary}`}
+                aria-label={`Add ${label} to cart`}
               >
-                −
+                Add to cart
               </button>
-              <span className="rubik-bold text-sm" aria-live="polite">
-                {quantity}
-              </span>
-              <button type="button" onClick={add} className="w-11 h-full text-xl rounded-full" aria-label={`Add one more ${label}`}>
-                +
-              </button>
+
+              {/* Always takes its line, so the buttons don't jump when something is added */}
+              <p className="rubik-medium text-xs text-center h-4" style={{ color: 'var(--hi-primary)' }}>
+                {inCart > 0 && `✓ ${inCart} in your cart`}
+              </p>
             </div>
           )}
         </div>
