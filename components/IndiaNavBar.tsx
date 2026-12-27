@@ -95,7 +95,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`flex justify-between items-center h-16 md:h-20 ${action ? "gap-1 min-[360px]:gap-4" : "gap-4"}`}>
+          <div className={`flex justify-between items-center h-16 md:h-20 ${action ? 'gap-0 xl:gap-4' : 'gap-4'}`}>
             {/* Logo */}
             <Link
               href={linkTo('#india-home')}
@@ -105,7 +105,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
             </Link>
 
             {/* One continuous line: logo text ~~~ mountain ~~~ menu */}
-            <NavMountainLine />
+            <NavMountainLine endsAtButton={!!action} />
 
             {/* Desktop Navigation Links */}
             <div className="hidden xl:flex flex-wrap items-center justify-start gap-x-5 gap-y-2 min-w-0">
