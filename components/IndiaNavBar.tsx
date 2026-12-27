@@ -14,7 +14,6 @@ import styles from '@/app/india/india-theme.module.css';
 const sectionLinks = [
   { name: 'About Us', href: '#we-are-haritachala' },
   { name: 'Shop', href: '/india/shop' },
-  { name: 'Prana Elixir', href: '#prana-elixir' },
   { name: 'Reasons to Love Us', href: '#reasons-to-love-us' },
 ];
 
