@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import IndiaNavBar from '@/components/IndiaNavBar';
+import IndiaHeader from './IndiaHeader';
 import IndiaHeroSection from './IndiaHeroSection';
 import IndiaProductsSection from './IndiaProductsSection';
 import IndiaContactUs from './IndiaContactUs';
@@ -58,9 +58,7 @@ export default async function IndiaPage() {
 
   return (
     <div className={`relative overflow-x-clip ${styles.theme}`}>
-      <div className="absolute top-0 left-0 right-0 z-30">
-        <IndiaNavBar />
-      </div>
+      <IndiaHeader products={products} />
 
       <IndiaHeroSection />
       <IndiaProductsSection products={products} />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { HiMenuAlt3 } from 'react-icons/hi';
 import { IoClose } from 'react-icons/io5';
 import NavMountainLine from './NavMountainLine';
@@ -12,15 +13,20 @@ import styles from '@/app/india/india-theme.module.css';
 
 const sectionLinks = [
   { name: 'About Us', href: '#we-are-haritachala' },
-  { name: 'Shop', href: '#products-india' },
-  { name: 'Pournami Sales', href: '#pournami-sales' },
-  { name: 'Prana Elixir', href: '#prana-elixir' },
+  { name: 'Shop', href: '/india/shop' },
   { name: 'Reasons to Love Us', href: '#reasons-to-love-us' },
 ];
 
 const usaLink = { name: 'Haritachala Organics USA', href: '/' };
 
-export default function IndiaNavBar() {
+interface IndiaNavBarProps {
+  /** Keep the bar on screen while scrolling (the shop pins its filters below it). */
+  keepVisible?: boolean;
+  /** Extra control shown in the bar at every screen size, e.g. the cart button. */
+  action?: React.ReactNode;
+}
+
+export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   // Hide the bar while scrolling down; bring it back as soon as the user scrolls up
@@ -63,7 +69,12 @@ export default function IndiaNavBar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isShown = isVisible && (!isHiddenOnScroll || isMenuOpen);
+  const isShown = isVisible && (keepVisible || !isHiddenOnScroll || isMenuOpen);
+
+  const pathname = usePathname();
+  // "#section" links only work on /india itself; elsewhere they have to go there first
+  const linkTo = (href: string) => (href.startsWith('#') && pathname !== '/india' ? `/india${href}` : href);
+  const current = (href: string) => (pathname === href ? ('page' as const) : undefined);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -83,28 +94,29 @@ export default function IndiaNavBar() {
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 md:h-20 gap-4">
+          <div className={`flex justify-between items-center h-16 md:h-20 ${action ? 'gap-0 xl:gap-4' : 'gap-4'}`}>
             {/* Logo */}
-            <a
-              href="#india-home"
+            <Link
+              href={linkTo('#india-home')}
               className={`afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl whitespace-nowrap inline-flex items-center gap-2 ${styles.navText}`}
             >
               Haritachala Organics
-            </a>
+            </Link>
 
             {/* One continuous line: logo text ~~~ mountain ~~~ menu */}
-            <NavMountainLine />
+            <NavMountainLine endsAtButton={!!action} />
 
             {/* Desktop Navigation Links */}
             <div className="hidden xl:flex flex-wrap items-center justify-start gap-x-5 gap-y-2 min-w-0">
               {sectionLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
+                  href={linkTo(link.href)}
+                  aria-current={current(link.href)}
                   className={`afacad-bold text-base lg:text-lg whitespace-nowrap pb-0.5 ${styles.navText} ${styles.navLink}`}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
 
               <Link
@@ -115,14 +127,18 @@ export default function IndiaNavBar() {
               </Link>
             </div>
 
-            {/* Mobile/Tablet Menu Button */}
-            <button
-              onClick={toggleMenu}
-              className={`xl:hidden p-2 ${styles.navText}`}
-              aria-label="Toggle menu"
-            >
-              <HiMenuAlt3 className="w-8 h-8" />
-            </button>
+            <div className="flex items-center gap-1 sm:gap-2">
+              {action}
+
+              {/* Mobile/Tablet Menu Button */}
+              <button
+                onClick={toggleMenu}
+                className={`xl:hidden p-2 ${styles.navText}`}
+                aria-label="Toggle menu"
+              >
+                <HiMenuAlt3 className="w-8 h-8" />
+              </button>
+            </div>
           </div>
         </div>
       </nav>
@@ -171,13 +187,14 @@ export default function IndiaNavBar() {
               <nav className="flex flex-col items-center gap-5 md:gap-6">
                 {sectionLinks.map((link) => (
                   <StaggerItem key={link.name}>
-                    <a
-                      href={link.href}
+                    <Link
+                      href={linkTo(link.href)}
                       onClick={toggleMenu}
+                      aria-current={current(link.href)}
                       className={`afacad-bold text-xl md:text-2xl ${styles.navText}`}
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </StaggerItem>
                 ))}
                 <StaggerItem>
