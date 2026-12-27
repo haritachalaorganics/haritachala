@@ -40,6 +40,9 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
   const ingredients = Array.isArray(product.ingredients)
     ? product.ingredients.join(', ')
     : product.ingredients;
+  // Very long one-word names (e.g. Hanumanthaphalam) need smaller type to stay whole on phones
+  const hasLongWord = product.name.split(/\s+/).some((word) => word.length > 14);
+  const nameSize = hasLongWord ? 'text-[15px] min-[390px]:text-base md:text-xl' : 'text-lg md:text-2xl';
   const label = variant ? `${product.name} (${variant.weight})` : product.name;
 
   const add = () => {
@@ -71,7 +74,7 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
 
       <div className="flex flex-col gap-2 p-3 md:p-4 flex-1">
         <div>
-          <h2 className={`afacad-regular text-lg md:text-2xl leading-tight break-words ${styles.heading}`}>
+          <h2 className={`afacad-regular ${nameSize} leading-tight break-words ${styles.heading}`}>
             {product.name}
           </h2>
           <p className="rubik-light text-xs" style={{ color: 'var(--hi-body)' }}>
