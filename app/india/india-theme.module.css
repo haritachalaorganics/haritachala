@@ -399,7 +399,8 @@
 .navLink {
   border-bottom: 1px solid transparent;
 }
-.navLink:hover {
+.navLink:hover,
+.navLink[aria-current='page'] {
   border-bottom-color: var(--hi-nav-underline);
 }
 .menu {
@@ -496,11 +497,6 @@
    drop shadow; switch it off here only. */
 .theme :global(.shadow-lg) {
   box-shadow: none;
-}
-
-/* The shared ProductSearch input is white by default; warm it here only */
-.theme :global(#products-search-wrap) input {
-  background-color: var(--hi-surface);
 }
 
 .theme ::selection {

@@ -1,0 +1,166 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import {
+  canBuy,
+  getProductCategories,
+  getProductId,
+  variantKey,
+  type CartItem,
+  type OrganicProduct,
+} from '../cartLogic';
+import { cartActions } from '../cartStore';
+import { PLACEHOLDER_IMAGE } from '../CartDrawer';
+import { toTitleCase } from './shopCatalog';
+import styles from '../india-theme.module.css';
+
+interface ShopCardProps {
+  product: OrganicProduct;
+  cartItem?: CartItem;
+  onAdded: (label: string) => void;
+}
+
+export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) {
+  const variants = product.variants || [];
+  // Start on the smallest price, so the first tap is the small pack
+  const [selected, setSelected] = useState(() =>
+    variants.reduce((best, v, i) => (v.price < variants[best].price ? i : best), 0)
+  );
+  const [hasImageError, setHasImageError] = useState(false);
+
+  const variant = variants[selected] ?? variants[0];
+  const isBuyable = canBuy(product);
+  const id = getProductId(product);
+  const quantityOf = (key: string) =>
+    cartItem?.selectedVariants.find((v) => variantKey(v) === key)?.quantity ?? 0;
+  const quantity = variant ? quantityOf(variantKey(variant)) : 0;
+
+  const image = (!hasImageError && product.images?.[0]) || PLACEHOLDER_IMAGE;
+  const ingredients = Array.isArray(product.ingredients)
+    ? product.ingredients.join(', ')
+    : product.ingredients;
+  const label = variant ? `${product.name} (${variant.weight})` : product.name;
+
+  const add = () => {
+    if (!variant) return;
+    cartActions.add(product, variant);
+    onAdded(label);
+  };
+
+  return (
+    <article className={`flex flex-col rounded-xl overflow-hidden ${styles.card}`}>
+      <div className="relative w-full aspect-square bg-[var(--hi-image-placeholder)]">
+        <Image
+          src={image}
+          alt={product.name}
+          fill
+          className="object-cover"
+          sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 300px"
+          onError={() => setHasImageError(true)}
+        />
+        {product.bestSeller && (
+          <span
+            className="absolute top-2 left-2 rubik-medium text-[10px] md:text-xs uppercase tracking-wide px-2 py-0.5 rounded-full"
+            style={{ backgroundColor: 'var(--hi-badge-in-bg)', color: 'var(--hi-badge-in-text)' }}
+          >
+            Best seller
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-2 p-3 md:p-4 flex-1">
+        <div>
+          <h2 className={`afacad-regular text-lg md:text-2xl leading-tight break-words ${styles.heading}`}>
+            {product.name}
+          </h2>
+          <p className="rubik-light text-xs" style={{ color: 'var(--hi-body)' }}>
+            {getProductCategories(product).map(toTitleCase).join(', ')}
+          </p>
+        </div>
+
+        {ingredients && (
+          <p className="rubik-light text-xs break-words" style={{ color: 'var(--hi-body)' }}>
+            <span className="rubik-medium">Ingredients: </span>
+            {ingredients}
+          </p>
+        )}
+
+        {variants.length > 0 && (
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Pack size for ${product.name}`}>
+            {variants.map((v, i) => {
+              const isSelected = i === selected;
+              const inCart = quantityOf(variantKey(v));
+              return (
+                <button
+                  key={`${variantKey(v)}-${i}`}
+                  type="button"
+                  onClick={() => setSelected(i)}
+                  aria-pressed={isSelected}
+                  className="rubik-regular text-xs md:text-sm h-8 px-2.5 rounded-lg border"
+                  style={{
+                    borderColor: isSelected ? 'var(--hi-primary)' : 'var(--hi-border-strong)',
+                    backgroundColor: isSelected ? 'var(--hi-badge-in-bg)' : 'var(--hi-surface)',
+                    color: isSelected ? 'var(--hi-primary)' : 'var(--hi-body)',
+                  }}
+                >
+                  {v.weight}
+                  {!isSelected && inCart > 0 && <span className="rubik-medium"> · {inCart}</span>}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {variant && (
+          <p className="rubik-medium text-base" style={{ color: 'var(--hi-heading)' }}>
+            ₹{variant.price}
+            <span className="rubik-light text-xs" style={{ color: 'var(--hi-body)' }}>
+              {' '}
+              · {variant.weight}
+            </span>
+          </p>
+        )}
+
+        <div className="mt-auto">
+          {!isBuyable || !variant ? (
+            <span
+              className={`flex w-full min-h-11 items-center justify-center text-center rubik-bold uppercase tracking-wide text-[11px] md:text-sm px-2 rounded-full ${styles.btnDisabled}`}
+            >
+              {product.stock === false ? 'Out of Stock' : 'Not Available in Cart'}
+            </span>
+          ) : quantity === 0 ? (
+            <button
+              type="button"
+              onClick={add}
+              className={`w-full h-11 rubik-bold uppercase tracking-wide text-xs md:text-sm rounded-full ${styles.btnPrimary}`}
+              aria-label={`Add ${label} to cart`}
+            >
+              Add to cart
+            </button>
+          ) : (
+            <div
+              className="flex items-center justify-between h-11 rounded-full border"
+              style={{ borderColor: 'var(--hi-primary)', backgroundColor: 'var(--hi-badge-in-bg)', color: 'var(--hi-primary)' }}
+            >
+              <button
+                type="button"
+                onClick={() => cartActions.setQuantity(id, variantKey(variant), quantity - 1)}
+                className="w-11 h-full text-xl rounded-full"
+                aria-label={`Remove one ${label}`}
+              >
+                −
+              </button>
+              <span className="rubik-bold text-sm" aria-live="polite">
+                {quantity}
+              </span>
+              <button type="button" onClick={add} className="w-11 h-full text-xl rounded-full" aria-label={`Add one more ${label}`}>
+                +
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

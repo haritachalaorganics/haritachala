@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   OrganicIcon,
   ChemicalFreeIcon,
@@ -176,13 +177,11 @@ function Panel({
   panel,
   index,
   nextBg,
-  onShopNow,
 }: {
   panel: PanelConfig;
   index: number;
   /** Background of whatever follows this panel (next panel, or the footer) */
   nextBg: string;
-  onShopNow?: () => void;
 }) {
   const [isVisible, setIsVisible] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
@@ -290,20 +289,17 @@ function Panel({
           >
             {panel.description}
           </p>
-          {onShopNow && (
-            <div className={`flex ${isReversed ? 'justify-center lg:justify-end' : 'justify-center lg:justify-start'}`}>
-              <button
-                type="button"
-                onClick={onShopNow}
-                className={`inline-flex items-center gap-2.5 px-8 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
-              >
-                Shop Now
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </button>
-            </div>
-          )}
+          <div className={`flex ${isReversed ? 'justify-center lg:justify-end' : 'justify-center lg:justify-start'}`}>
+            <Link
+              href="/india/shop"
+              className={`inline-flex items-center gap-2.5 px-8 py-3 rounded-full rubik-regular uppercase tracking-widest text-sm transition-all duration-300 hover:scale-105 active:scale-95 ${styles.btnPrimary}`}
+            >
+              Shop Now
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -422,7 +418,7 @@ function SectionHeader() {
 }
 
 /* ─── Root export ───────────────────────────────────────────────────────── */
-export default function ReasonsToLoveUs({ onShopNow }: { onShopNow?: () => void }) {
+export default function ReasonsToLoveUs() {
   return (
     <>
       <SectionHeader />
@@ -432,7 +428,6 @@ export default function ReasonsToLoveUs({ onShopNow }: { onShopNow?: () => void 
           panel={panel}
           index={index}
           nextBg={panels[index + 1]?.sectionBg ?? 'var(--hi-footer-bg)'}
-          onShopNow={onShopNow}
         />
       ))}
     </>
