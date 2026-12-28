@@ -19,7 +19,6 @@ import styles from '../india-theme.module.css';
 export default function ShopView({ products }: { products: OrganicProduct[] }) {
   const requestedTab = useSearchParams().get('cat') ?? ALL;
   const [search, setSearch] = useState('');
-  const [inStockOnly, setInStockOnly] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [showHowToOrder, setShowHowToOrder] = useState(true);
   const [added, setAdded] = useState('');
@@ -36,8 +35,8 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
     () =>
       products
         .map((product, i) => ({ product, key: `${getProductId(product)}-${i}` }))
-        .filter(({ product }) => !isTeaCollection(product) && (!inStockOnly || product.stock !== false)),
-    [products, inStockOnly]
+        .filter(({ product }) => !isTeaCollection(product) && product.stock !== false),
+    [products]
   );
   const tabs = useMemo(() => buildTabs(entries), [entries]);
   const activeTab = tabs.find((t) => t.id === requestedTab) ?? tabs[0];
@@ -143,29 +142,10 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-28 md:pb-16">
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <p className="rubik-regular text-sm" style={{ color: 'var(--hi-body)' }} aria-live="polite">
-              {visible.length} {visible.length === 1 ? 'product' : 'products'} ·{' '}
-              {activeTab.id === ALL ? 'All categories' : activeTab.label}
-            </p>
-            <button
-              type="button"
-              onClick={() => setInStockOnly((previous) => !previous)}
-              aria-pressed={inStockOnly}
-              className="inline-flex flex-shrink-0 items-center gap-1.5 h-9 px-3 rounded-full rubik-regular text-xs border"
-              style={{
-                borderColor: inStockOnly ? 'var(--hi-primary)' : 'var(--hi-border-strong)',
-                backgroundColor: inStockOnly ? 'var(--hi-primary)' : 'transparent',
-                color: inStockOnly ? 'var(--hi-on-primary)' : 'var(--hi-body)',
-              }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ backgroundColor: inStockOnly ? 'var(--hi-toggle-dot-on)' : 'var(--hi-toggle-dot-off)' }}
-              />
-              In Stock Only
-            </button>
-          </div>
+          <p className="rubik-regular text-sm mb-3" style={{ color: 'var(--hi-body)' }} aria-live="polite">
+            {visible.length} {visible.length === 1 ? 'product' : 'products'} ·{' '}
+            {activeTab.id === ALL ? 'All categories' : activeTab.label}
+          </p>
 
           <div className="mb-3 empty:hidden">
             <CartNotices />

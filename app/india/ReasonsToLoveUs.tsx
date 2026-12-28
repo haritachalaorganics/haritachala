@@ -389,11 +389,11 @@ function SectionHeader() {
         Everything we create is rooted in love, nature, and community.
       </p>
 
-      <div className="flex flex-nowrap justify-center gap-2 sm:gap-6 md:gap-10 mt-8 px-2 sm:px-6">
+      <div className="flex flex-wrap justify-center gap-x-2 gap-y-5 sm:gap-6 md:gap-10 mt-8 px-2 sm:px-6">
         {headerFeatures.map(({ Icon, label }, i) => (
           <div
             key={label}
-            className="flex flex-col items-center w-[52px] sm:w-auto"
+            className="flex flex-col items-center w-24 sm:w-auto"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(20px)',
@@ -401,12 +401,12 @@ function SectionHeader() {
             }}
           >
             <div
-              className="w-10 h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-3"
+              className="w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center mb-2 sm:mb-3"
               style={{ backgroundColor: 'var(--hi-surface-alt)', border: '1px solid var(--hi-border)', boxShadow: 'var(--hi-shadow)' }}
             >
-              <Icon className="w-[30px] h-[30px] sm:w-10 sm:h-10 md:w-[52px] md:h-[52px]" />
+              <Icon className="w-10 h-10 md:w-[52px] md:h-[52px]" />
             </div>
-            <p className="rubik-regular text-[8px] sm:text-xs md:text-sm text-center leading-tight" style={{ color: 'var(--hi-body)' }}>
+            <p className="rubik-regular text-sm text-center leading-tight" style={{ color: 'var(--hi-body)' }}>
               {label}
             </p>
           </div>

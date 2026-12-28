@@ -82,7 +82,9 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
   // Second video (hero_section_india_slideshow.mp4) — starts past its slow intro
   useScrollPlayback(secondVideoRef, 6);
 
-  const totalProductCount = products.filter((p) => !isTeaCollection(p)).length;
+  const totalProductCount = products.filter(
+    (p) => !isTeaCollection(p) && p.stock !== false
+  ).length;
 
   return (
     <>
@@ -184,7 +186,7 @@ export default function IndiaProductsSection({ products }: IndiaProductsSectionP
       </div>
 
       {/* 5. Pournami Sales */}
-      <PournamiSales />
+      <PournamiSales products={products} />
 
       {/* 6. Tea Collection */}
       <TeaCollection products={products} />
