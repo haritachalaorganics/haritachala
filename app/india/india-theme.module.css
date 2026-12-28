@@ -301,6 +301,14 @@
   border: 1px solid var(--hi-border-strong);
 }
 
+/* Unselected choice in the shop category menu */
+.menuOption {
+  color: var(--hi-body);
+}
+.menuOption:hover {
+  background-color: var(--hi-surface-alt);
+}
+
 /* Disabled / unavailable pill */
 .btnDisabled {
   color: var(--hi-muted);
