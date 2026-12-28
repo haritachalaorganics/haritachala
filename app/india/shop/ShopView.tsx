@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { FaShoppingCart, FaTimes } from 'react-icons/fa';
+import { FaArrowLeft, FaShoppingCart, FaTimes } from 'react-icons/fa';
 import { IoSearch } from 'react-icons/io5';
 import IndiaNavBar from '@/components/IndiaNavBar';
 import { countCart, getProductId, isTeaCollection, totalCart, type OrganicProduct } from '../cartLogic';
@@ -11,6 +11,7 @@ import { cartActions, useCart } from '../cartStore';
 import CartButton from '../CartButton';
 import CartDrawer from '../CartDrawer';
 import CartNotices from '../CartNotices';
+import CategoryMenu from './CategoryMenu';
 import ShopCard from './ShopCard';
 import { ALL, buildTabs, isInTab, matchesSearch, sortByCategory } from './shopCatalog';
 import styles from '../india-theme.module.css';
@@ -26,7 +27,6 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
 
   const resultsStartRef = useRef<HTMLDivElement>(null);
   const tabBarRef = useRef<HTMLDivElement>(null);
-  const tabRowRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => cartActions.reconcile(products), [products]);
@@ -48,14 +48,6 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
       ),
     [entries, tabs, activeTab.id, search]
   );
-
-  // On phones the tabs scroll sideways: keep the chosen one in view
-  useEffect(() => {
-    const row = tabRowRef.current;
-    const tab = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!row || !tab) return;
-    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2 });
-  }, [activeTab.id]);
 
   const pickTab = (id: string) => {
     // pushState keeps the filter in the address bar (shareable, back button works)
@@ -87,10 +79,14 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
 
       <main className="pt-16 md:pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-8 pb-4">
-          <Link href="/india" className={`rubik-regular text-sm inline-block py-2 underline ${styles.link}`}>
-            ← Back to India page
+          <Link
+            href="/india"
+            className={`inline-flex items-center gap-2 h-10 px-4 rounded-full rubik-regular text-sm transition-colors ${styles.btnOutline}`}
+          >
+            <FaArrowLeft size={12} aria-hidden="true" />
+            Back to India page
           </Link>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mt-2">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mt-4">
             <div>
               <p className={`${styles.eyebrowType} mb-2 ${styles.eyebrow}`}>Shop the Harvest</p>
               <h1 className={`afacad-regular text-3xl md:text-5xl uppercase leading-none ${styles.heading}`}>
@@ -143,31 +139,7 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
           className="sticky top-16 md:top-20 z-20"
           style={{ backgroundColor: 'var(--hi-bg)', borderBottom: '1px solid var(--hi-border)' }}
         >
-          <div
-            ref={tabRowRef}
-            role="group"
-            aria-label="Filter by category"
-            className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex gap-2 overflow-x-auto md:flex-wrap"
-            style={{ scrollbarWidth: 'none' }}
-          >
-            {tabs.map((tab) => {
-              const isActive = tab.id === activeTab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => pickTab(tab.id)}
-                  aria-pressed={isActive}
-                  className={`flex-shrink-0 h-10 px-4 rounded-full rubik-regular text-sm whitespace-nowrap ${
-                    isActive ? styles.btnPrimary : styles.btnQuiet
-                  }`}
-                  style={isActive ? undefined : { backgroundColor: 'var(--hi-surface)' }}
-                >
-                  {tab.label} <span className="text-xs opacity-75">{tab.count}</span>
-                </button>
-              );
-            })}
-          </div>
+          <CategoryMenu tabs={tabs} activeTab={activeTab} onPick={pickTab} />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-28 md:pb-16">
