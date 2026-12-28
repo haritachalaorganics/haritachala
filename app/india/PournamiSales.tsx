@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { FaTimes } from 'react-icons/fa';
 import IndiaOrnament from './IndiaOrnament';
+import { getProductCategories, type OrganicProduct } from './cartLogic';
 import styles from './india-theme.module.css';
 
 const photos = [
@@ -11,7 +12,11 @@ const photos = [
   { src: '/images/pages/india/pournami_2.jpeg',         alt: 'Full moon stall at Haritachala' },
 ];
 
-export default function PournamiSales() {
+export default function PournamiSales({ products }: { products: OrganicProduct[] }) {
+  // Sold only at the full moon stall, so these are listed even though the shop marks them out of stock
+  const teas = products.filter((p) =>
+    getProductCategories(p).some((c) => c.trim().toLowerCase() === 'pournami special')
+  );
   const [visible, setVisible] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -114,6 +119,48 @@ export default function PournamiSales() {
               </div>
             ))}
           </div>
+
+          {/* Teas served at the stall */}
+          {teas.length > 0 && (
+            <div
+              className={`w-full rounded-3xl p-5 md:p-10 ${styles.card}`}
+              style={{ borderTop: '3px solid var(--hi-accent)' }}
+            >
+              <div className="text-center mb-6 md:mb-8">
+                <p className={`${styles.eyebrowType} mb-2 ${styles.eyebrow}`}>Pournami Special</p>
+                <h3 className={`afacad-regular text-2xl md:text-4xl uppercase mb-3 ${styles.heading}`}>
+                  Teas at the Full Moon Stall
+                </h3>
+                <p className={styles.bodyText}>
+                  Freshly brewed and served at Haritachala during Pournami Sales.
+                </p>
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {teas.map((tea) => (
+                  <li key={tea.name} className="text-center">
+                    {tea.images?.[0] && (
+                      <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl mb-4 ${styles.media}`}>
+                        <Image
+                          src={tea.images[0]}
+                          alt={tea.name}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 26rem"
+                        />
+                      </div>
+                    )}
+                    <h4 className={`afacad-regular text-2xl leading-tight mb-1 ${styles.heading}`}>{tea.name}</h4>
+                    {tea.variants?.map((v) => (
+                      <p key={v.weight} className="rubik-regular text-sm mb-2" style={{ color: 'var(--hi-eyebrow)' }}>
+                        ₹{v.price} · {v.weight}
+                      </p>
+                    ))}
+                    {tea.description && <p className={styles.bodyText}>{tea.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Text card */}
           <div

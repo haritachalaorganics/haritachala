@@ -321,7 +321,7 @@
         "price": 10
       }
     ],
-    "stock": true,
+    "stock": false,
     "ingredients": [],
     "images": [
       "/images/pages/india/product_images/blue_pea_tea/NYR04642.JPG"
@@ -339,7 +339,7 @@
         "price": 10
       }
     ],
-    "stock": true,
+    "stock": false,
     "ingredients": [],
     "images": [
       "/images/pages/india/product_images/lemongrass_tea/NYR05017.JPG"
@@ -646,7 +646,7 @@
         "price": 10
       }
     ],
-    "stock": true,
+    "stock": false,
     "ingredients": [],
     "images": [
       "/images/pages/india/product_images/punarnava_tea/NYR05075.JPG"
