@@ -151,11 +151,10 @@ export default function PournamiSales({ products }: { products: OrganicProduct[]
                     )}
                     <h4 className={`afacad-regular text-2xl leading-tight mb-1 ${styles.heading}`}>{tea.name}</h4>
                     {tea.variants?.map((v) => (
-                      <p key={v.weight} className="rubik-regular text-sm mb-2" style={{ color: 'var(--hi-eyebrow)' }}>
+                      <p key={v.weight} className="rubik-regular text-sm" style={{ color: 'var(--hi-eyebrow)' }}>
                         ₹{v.price} · {v.weight}
                       </p>
                     ))}
-                    {tea.description && <p className={styles.bodyText}>{tea.description}</p>}
                   </li>
                 ))}
               </ul>
