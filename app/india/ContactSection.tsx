@@ -1,4 +1,4 @@
-import { FaPhoneAlt } from 'react-icons/fa';
+import { FaWhatsapp } from 'react-icons/fa';
 import { MdLocationOn } from 'react-icons/md';
 
 export default function ContactSection() {
@@ -23,13 +23,15 @@ export default function ContactSection() {
           </div>
 
           <div className="flex items-start gap-3">
-            <FaPhoneAlt className="w-5 h-5 mt-1 shrink-0" style={{ color: 'var(--foreground-blue)' }} />
+            <FaWhatsapp className="w-5 h-5 mt-1 shrink-0" style={{ color: 'var(--foreground-blue)' }} />
             <div>
               <p className="rubik-regular text-base md:text-lg mb-1" style={{ color: 'var(--foreground-blue)' }}>
                 Phone
               </p>
               <a
-                href="tel:+916369728545"
+                href="https://wa.me/916369728545"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rubik-light text-base md:text-lg hover:opacity-75 transition-opacity"
                 style={{ color: 'var(--foreground-blue)' }}
               >

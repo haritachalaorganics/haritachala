@@ -66,7 +66,7 @@ export default function WelcomeSection() {
               For purchase inquiries, please contact us on WhatsApp at{' '}
               <a
                 href="https://wa.me/916369728545"
-                className={`rubik-regular not-italic whitespace-nowrap text-[1.3em] underline underline-offset-4 transition-colors ${styles.link}`}
+                className={`rubik-regular not-italic whitespace-nowrap underline underline-offset-4 transition-colors ${styles.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

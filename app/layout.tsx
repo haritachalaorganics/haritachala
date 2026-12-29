@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Haritachala Organics" }],
   creator: "Haritachala Organics",
   publisher: "Haritachala Organics",
+  formatDetection: { telephone: false },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://haritachala.com'),
   openGraph: {
     type: "website",

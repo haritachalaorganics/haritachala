@@ -6,6 +6,7 @@ import SlideUp from '@/components/animations/SlideUp';
 import Stagger from '@/components/animations/Stagger';
 import StaggerItem from '@/components/animations/StaggerItem';
 import FadeIn from '@/components/animations/FadeIn';
+import { whatsappLink } from '@/lib/whatsapp';
 
 interface FAQItem {
   question: string;
@@ -15,6 +16,9 @@ interface FAQItem {
 interface FAQAccordionProps {
   faqs: FAQItem[];
 }
+
+// A number written with its country code, e.g. +1 (945) 289-0980. The capture group keeps it in split().
+const PHONE_NUMBER = /(\+\d[\d\s().-]{8,}\d)/;
 
 export default function FAQAccordion({ faqs }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -75,7 +79,24 @@ export default function FAQAccordion({ faqs }: FAQAccordionProps) {
                       .split(/\r?\n\s*\r?\n/) // split on blank lines
                       .map((para, i, arr) => (
                         <div key={i} className="m-0">
-                          <p className="m-0">{para.trim()}</p>
+                          <p className="m-0">
+                            {para.trim().split(PHONE_NUMBER).map((part, j) =>
+                              j % 2 ? (
+                                <a
+                                  key={j}
+                                  href={whatsappLink(part)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={openIndex === index ? undefined : -1}
+                                  className="whitespace-nowrap underline underline-offset-4 hover:opacity-70"
+                                >
+                                  {part}
+                                </a>
+                              ) : (
+                                part
+                              )
+                            )}
+                          </p>
                           {i < arr.length - 1 && <br />}
                         </div>
                       ))}
