@@ -1,4 +1,5 @@
 // Which products the shop shows, and the category tabs built from them.
+import { CATEGORIES } from '@/lib/categories';
 import { getProductCategories, type OrganicProduct } from '../cartLogic';
 
 export const ALL = 'all';
@@ -32,7 +33,11 @@ export const isInTab = (p: OrganicProduct, tabId: string) => {
   return categoriesOf(p).some((c) => toSlug(c) === tabId);
 };
 
-/** Tabs in the order categories appear in the catalog, with prepared products first. */
+// Prepared products stay first; the rest follow the order of the category list.
+const MENU_ORDER = ['PREPARED PRODUCTS', ...CATEGORIES.filter((c) => c !== 'PREPARED PRODUCTS')].map(toSlug);
+const menuRank = (id: string) => (MENU_ORDER.includes(id) ? MENU_ORDER.indexOf(id) : MENU_ORDER.length);
+
+/** One tab for each category that has products, in menu order. */
 export function buildTabs(entries: ShopEntry[]): ShopTab[] {
   const categories = new Map<string, ShopTab>();
   entries.forEach(({ product }) => {
@@ -44,9 +49,7 @@ export function buildTabs(entries: ShopEntry[]): ShopTab[] {
     });
   });
 
-  const sorted = Array.from(categories.values()).sort(
-    (a, b) => Number(b.id === 'prepared-products') - Number(a.id === 'prepared-products')
-  );
+  const sorted = Array.from(categories.values()).sort((a, b) => menuRank(a.id) - menuRank(b.id));
   const bestCount = entries.filter((e) => e.product.bestSeller).length;
 
   return [

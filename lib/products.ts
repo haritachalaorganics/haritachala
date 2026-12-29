@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
+import { upgradeCategories } from './categories';
 
 export interface ProductVariant {
   weight: string;
@@ -31,6 +32,10 @@ const LOCAL_FILE = join(process.cwd(), 'data', 'organics_products.json');
 const BLOB_PATHNAME = 'organics-products.json';
 
 export async function getProducts(): Promise<OrganicProduct[]> {
+  return upgradeCategories(await readProducts());
+}
+
+async function readProducts(): Promise<OrganicProduct[]> {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
       const { list } = await import('@vercel/blob');

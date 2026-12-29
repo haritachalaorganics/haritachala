@@ -4,23 +4,11 @@ import { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { upload } from '@vercel/blob/client';
 import { OrganicProduct, ProductVariant } from '@/lib/products';
+import { CATEGORIES } from '@/lib/categories';
 
 // Max size per product image. Must match MAX_FILE_SIZE in app/api/admin/upload/route.ts.
 const MAX_IMAGE_MB = 2;
 const MAX_IMAGE_BYTES = MAX_IMAGE_MB * 1024 * 1024;
-
-const CATEGORIES = [
-  'HERBAL POWDERS',
-  'PREPARED PRODUCTS',
-  'TEA COLLECTION',
-  'FRUITS',
-  'VEGETABLES',
-  'WILD FORAGED GREENS',
-  'GREENS BUNCHES',
-  'HERBS FRESH',
-  'POURNAMI SPECIAL',
-  'OTHER',
-];
 
 function getProductCategories(p: OrganicProduct): string[] {
   if (p.categories && p.categories.length > 0) return p.categories;
