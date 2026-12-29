@@ -19,7 +19,7 @@ export default function CartButton({ onClick }: { onClick: () => void }) {
       <FaShoppingCart className="w-6 h-6" aria-hidden="true" />
       {count > 0 && (
         <span
-          className="absolute top-0.5 right-0.5 min-w-5 h-5 px-1 rounded-full rubik-medium text-[11px] leading-5 text-center"
+          className="absolute top-0.5 right-0.5 min-w-5 h-5 px-1 rounded-full rubik-regular text-[11px] leading-5 text-center"
           style={{ backgroundColor: 'var(--hi-secondary)', color: 'var(--hi-on-secondary)' }}
         >
           {count}

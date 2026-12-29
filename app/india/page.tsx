@@ -63,13 +63,7 @@ export default async function IndiaPage() {
       <IndiaHeroSection />
       <IndiaProductsSection products={products} />
       <div id="contact-india">
-        <IndiaContactUs
-          bottomImage="/images/pages/faq/faq.contactUs.namaste.png"
-          imageSize="xlarge"
-          locationTitle="India"
-          address="Sri Sainathuni Dhyana Mandiram, Haritachala, Girivalam Rd, Tiruvannamalai, Tamil Nadu"
-          phoneNumber="+91 63697 28545"
-        />
+        <IndiaContactUs />
       </div>
     </div>
   );

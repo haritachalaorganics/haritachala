@@ -3,7 +3,8 @@
 /**
  * India-only variant of components/ContactUs.
  * Same content and links, styled as the page footer (Deep Moss with ivory text).
- * The shared ContactUs component is left untouched for every other page.
+ * Used at the bottom of /india and /india/shop: the India details are the defaults below,
+ * so change them here and both pages follow.
  */
 
 import { FaInstagram, FaYoutube, FaFacebookF, FaWhatsapp } from 'react-icons/fa';
@@ -30,11 +31,11 @@ interface SocialLink {
 }
 
 export default function IndiaContactUs({
-  bottomImage,
-  imageSize = 'medium',
+  bottomImage = '/images/pages/faq/faq.contactUs.namaste.png',
+  imageSize = 'xlarge',
   locationTitle = 'India',
-  address = '',
-  phoneNumber = '',
+  address = 'Sri Sainathuni Dhyana Mandiram, Haritachala, Girivalam Rd, Tiruvannamalai, Tamil Nadu',
+  phoneNumber = '+91 63697 28545',
   phoneSubtext = 'Call or Message us on WhatsApp',
 }: IndiaContactUsProps) {
   const whatsappHref = whatsappLink(phoneNumber);

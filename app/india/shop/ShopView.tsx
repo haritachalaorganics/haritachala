@@ -77,7 +77,7 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
       />
 
       <main className="pt-16 md:pt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-8 pb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-10 pb-6 md:pb-8">
           <Link
             href="/india"
             className={`inline-flex items-center gap-2 h-10 px-4 rounded-full rubik-regular text-sm transition-colors ${styles.btnOutline}`}
@@ -85,38 +85,21 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
             <FaArrowLeft size={12} aria-hidden="true" />
             Back to India page
           </Link>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mt-4">
-            <div>
-              <p className={`${styles.eyebrowType} mb-2 ${styles.eyebrow}`}>Shop the Harvest</p>
-              <h1 className={`afacad-regular text-3xl md:text-5xl uppercase leading-none ${styles.heading}`}>
-                Products Available in India
-              </h1>
-            </div>
-            <div className="relative w-full md:w-96 flex-shrink-0">
-              <IoSearch
-                className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5"
-                style={{ color: 'var(--hi-primary)' }}
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search products, e.g. amla, mango"
-                aria-label="Search products"
-                className={`w-full h-12 pl-11 pr-4 rounded-full rubik-regular text-base ${styles.field}`}
-              />
-            </div>
+          <div className="mt-7 md:mt-8">
+            <p className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}>Shop the Harvest</p>
+            <h1 className={`afacad-regular text-3xl md:text-5xl uppercase leading-none ${styles.heading}`}>
+              Products Available in India
+            </h1>
           </div>
 
           {showHowToOrder && (
             <div
-              className={`mt-4 rounded-xl p-3 flex items-start justify-between gap-3 ${styles.card}`}
+              className={`mt-6 rounded-xl p-4 md:p-5 flex items-start justify-between gap-3 ${styles.card}`}
               style={{ borderLeft: '3px solid var(--hi-accent)' }}
             >
               <p className="rubik-light text-sm leading-relaxed" style={{ color: 'var(--hi-body)' }}>
-                <strong className="rubik-medium">How to Order:</strong> Add any products you want, then open your{' '}
-                <strong className="rubik-medium">Cart</strong> to review your order and send it via WhatsApp. We ship
+                <strong className="rubik-regular">How to Order:</strong> Add any products you want, then open your{' '}
+                <strong className="rubik-regular">Cart</strong> to review your order and send it via WhatsApp. We ship
                 across India, or you can pick up at Haritachala.
               </p>
               <button
@@ -129,6 +112,22 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
               </button>
             </div>
           )}
+
+          <div className="relative w-full md:w-96 mt-5">
+            <IoSearch
+              className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5"
+              style={{ color: 'var(--hi-primary)' }}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search products, e.g. amla, mango"
+              aria-label="Search products"
+              className={`w-full h-12 pl-11 pr-4 rounded-full rubik-regular text-base ${styles.field}`}
+            />
+          </div>
         </div>
 
         <div ref={resultsStartRef} />
@@ -141,18 +140,18 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
           <CategoryMenu tabs={tabs} activeTab={activeTab} onPick={pickTab} />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-28 md:pb-16">
-          <p className="rubik-regular text-sm mb-3" style={{ color: 'var(--hi-body)' }} aria-live="polite">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 pb-14 md:pb-20">
+          <p className="rubik-regular text-sm mb-5" style={{ color: 'var(--hi-body)' }} aria-live="polite">
             {visible.length} {visible.length === 1 ? 'product' : 'products'} ·{' '}
             {activeTab.id === ALL ? 'All categories' : activeTab.label}
           </p>
 
-          <div className="mb-3 empty:hidden">
+          <div className="mb-5 empty:hidden">
             <CartNotices />
           </div>
 
           {visible.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 md:gap-x-6 md:gap-y-8">
               {visible.map(({ product, key }) => (
                 <ShopCard
                   key={key}
@@ -196,7 +195,7 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
-          className={`md:hidden fixed z-40 left-4 right-4 bottom-4 h-14 px-5 rounded-full flex items-center justify-between rubik-bold uppercase tracking-wide text-sm ${styles.btnPrimary}`}
+          className={`md:hidden fixed z-40 left-4 right-4 bottom-4 h-14 px-5 rounded-full flex items-center justify-between rubik-regular uppercase tracking-wide text-sm ${styles.btnPrimary}`}
         >
           <span className="inline-flex items-center gap-2">
             <FaShoppingCart aria-hidden="true" />
