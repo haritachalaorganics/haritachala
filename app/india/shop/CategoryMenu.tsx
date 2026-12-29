@@ -55,8 +55,8 @@ export default function CategoryMenu({ tabs, activeTab, onPick }: CategoryMenuPr
   };
 
   return (
-    <div ref={rootRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-      <p id="shop-category-label" className={`rubik-medium text-base mb-1.5 ${styles.heading}`}>
+    <div ref={rootRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <p id="shop-category-label" className={`rubik-regular text-base mb-2 ${styles.heading}`}>
         Select a Category
       </p>
       <button

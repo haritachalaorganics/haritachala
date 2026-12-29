@@ -1,19 +1,19 @@
 'use client';
 
 import Image from 'next/image';
-import { FaInstagram, FaYoutube, FaPhone, FaTiktok, FaFacebookF } from 'react-icons/fa';
+import { FaInstagram, FaYoutube, FaWhatsapp, FaTiktok, FaFacebookF } from 'react-icons/fa';
 import { MdEmail } from 'react-icons/md';
 import SlideUp from './animations/SlideUp';
 import FadeIn from './animations/FadeIn';
+import { whatsappLink } from '@/lib/whatsapp';
 
 interface ContactUsProps {
   bottomImage?: string;
-  imageSize?: 'small' | 'medium' | 'large';
+  imageSize?: 'small' | 'medium' | 'large' | 'xlarge';
   locationTitle?: string;
   address?: string;
   phoneNumber?: string;
   phoneSubtext?: string;
-  socialPhoneHref?: string;
 }
 
 interface SocialLink {
@@ -28,9 +28,9 @@ export default function ContactUs({
   locationTitle = 'United States',
   address = 'Dallas, Texas, United States',
   phoneNumber = '+1 945 289 0980',
-  phoneSubtext = 'Call or Message us on WhatsApp',
-  socialPhoneHref = 'tel:+19452890980'
+  phoneSubtext = 'Call or Message us on WhatsApp'
 }: ContactUsProps) {
+  const whatsappHref = whatsappLink(phoneNumber);
   const socialLinks: SocialLink[] = [
     {
       icon: FaInstagram,
@@ -58,9 +58,9 @@ export default function ContactUs({
       label: 'Facebook'
     },
     {
-      icon: FaPhone,
-      href: socialPhoneHref,
-      label: 'Phone'
+      icon: FaWhatsapp,
+      href: whatsappHref,
+      label: 'WhatsApp'
     }
   ];
 
@@ -120,20 +120,29 @@ export default function ContactUs({
                 {address}
               </p>
               
-              {/* Phone Icon */}
+              {/* WhatsApp Icon */}
               <div className="flex justify-center mb-3">
-                <Image
-                  src="/images/icons/contactUsPhone.png"
-                  alt="Phone"
-                  width={20}
-                  height={20}
-                  className="w-5 h-5"
-                />
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0D4F78] hover:opacity-70"
+                  aria-label="Chat on WhatsApp"
+                >
+                  <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
+                </a>
               </div>
-              
+
               {/* Phone Number */}
-              <p className="rubik-light text-base md:text-lg text-[#0D4F78] text-center mb-1">
-                {phoneNumber}
+              <p className="rubik-light text-sm md:text-base text-[#0D4F78] text-center mb-1">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap hover:opacity-70"
+                >
+                  {phoneNumber}
+                </a>
               </p>
               <p className="rubik-light text-base md:text-lg text-[#0D4F78] text-center">
                 {phoneSubtext}
@@ -147,6 +156,7 @@ export default function ContactUs({
           <FadeIn delay={0.6}>
             <div className="flex justify-center">
               <div className={
+                imageSize === 'xlarge' ? 'relative w-72 h-56 md:w-96 md:h-72' :
                 imageSize === 'small' ? 'relative w-32 h-32 md:w-40 md:h-40' :
                 imageSize === 'large' ? 'relative w-48 h-48 md:w-60 md:h-60' :
                 'relative w-36 h-36 md:w-44 md:h-44'
@@ -156,6 +166,7 @@ export default function ContactUs({
                   alt="Decorative element"
                   fill
                   sizes={
+                    imageSize === 'xlarge' ? '(max-width: 768px) 288px, 384px' :
                     imageSize === 'small' ? '(max-width: 768px) 128px, 160px' :
                     imageSize === 'large' ? '(max-width: 768px) 192px, 240px' :
                     '(max-width: 768px) 144px, 176px'

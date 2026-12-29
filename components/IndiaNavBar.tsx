@@ -103,7 +103,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
               Haritachala Organics
             </Link>
 
-            {/* One continuous line: logo text ~~~ mountain ~~~ menu */}
+            {/* The mountain, centred between the logo and the menu */}
             <NavMountainLine endsAtButton={!!action} />
 
             {/* Desktop Navigation Links */}

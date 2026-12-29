@@ -1,24 +1,25 @@
 'use client';
 
 /**
- * The header's mountain: one continuous, naturally flowing line (drawn on from left to right when
- * the page first loads) that leaves the end of the logo text,
- * draws the Arunachala mountain in the middle, and runs on to the menu (the menu button on phones and tablets,
- * the first menu item on desktop).
+ * The header's mountain: one continuous line (drawn on from left to right when the page first
+ * loads) made of the Arunachala mountain and a short tail off each foot, centred in the space
+ * between the logo and the menu.
  *
- * It fills the space between the logo and the menu and is drawn as a single <path> in pixels,
- * rebuilt whenever that space changes size. The mountain is scaled evenly (see navMountainPath.ts),
- * so it is never stretched.
+ * It is drawn as a single <path> in pixels, rebuilt whenever that space changes size. The mountain
+ * is scaled evenly (see navMountainPath.ts), so it is never stretched.
  */
 
 import { useLayoutEffect, useRef, useState } from 'react';
-import { buildMountainLine, mountainWidthFor } from './navMountainPath';
+import { buildMountainLine, mountainWidthFor, MOUNTAIN_ASPECT } from './navMountainPath';
 import styles from '@/app/india/india-theme.module.css';
 
 const MIN_DRAWABLE_WIDTH = 44; // below this there is no room to draw anything
+// The line used to fill the whole space, and each tail is a tenth of that former length. From 640px
+// up it was measured beside a "Cart (n)" pill that was this much wider than the cart icon.
+const FORMER_CART_PILL_EXTRA = 80;
 
 interface NavMountainLineProps {
-  /** A button (the cart) follows on phones and tablets: stop short of it instead of running up to the menu icon. */
+  /** A button (the cart) follows on phones and tablets, instead of the menu icon. */
   endsAtButton?: boolean;
 }
 
@@ -40,19 +41,16 @@ export default function NavMountainLine({ endsAtButton = false }: NavMountainLin
         setLine(null);
         return;
       }
-      // line up with the logo text that sits just before this element
-      const logo = slot.previousElementSibling as HTMLElement | null;
-      const fontSize = logo ? parseFloat(getComputedStyle(logo).fontSize) || 20 : 20;
-      // The line leaves the middle of the lowercase letters, drifts gently, crosses the mountain
-      // (feet a touch lower, at the baseline side) and arrives at the middle of the menu.
-      const mid = h / 2;
-      const { d } = buildMountainLine({
-        width: w,
-        startY: mid + fontSize * 0.08,
-        lineY: mid + fontSize * 0.12,
-        endY: mid,
-        mountainWidth: mountainWidthFor(w, h),
-        wave: Math.min(fontSize * 0.28, 6),
+      const mountainWidth = mountainWidthFor(w, h);
+      const pillExtra = endsAtButton && window.matchMedia('(min-width: 640px)').matches ? FORMER_CART_PILL_EXTRA : 0;
+      // The space either side looks uneven by this much: the cart icon sits inside a wider tap
+      // target, and on desktop the gap before the first menu item is wider than after the logo.
+      const nudge = !endsAtButton ? 0 : window.matchMedia('(min-width: 1024px)').matches ? 3 : 5;
+      const d = buildMountainLine({
+        centerX: w / 2 + nudge,
+        footY: h / 2 + (mountainWidth * MOUNTAIN_ASPECT) / 2, // centred top to bottom in the bar
+        mountainWidth,
+        tail: Math.max(0, (w - pillExtra - mountainWidth) / 2) / 10,
       });
       setLine({ d, w, h });
     };
@@ -61,16 +59,14 @@ export default function NavMountainLine({ endsAtButton = false }: NavMountainLin
     const observer = new ResizeObserver(update);
     observer.observe(slot);
     return () => observer.disconnect();
-  }, []);
+  }, [endsAtButton]);
 
   return (
     <div
       ref={slotRef}
       aria-hidden="true"
       data-nav-mountain
-      // Starts 6px after the logo text. On phones and tablets it ends at the menu icon (the negative
-      // right margin cancels the gap plus the button's padding), or 6px short of the cart button when
-      // there is one. On desktop it ends 12px before the first menu item.
+      // Takes all the room between the logo and the menu; the drawing is centred inside it.
       className={`relative self-stretch flex-1 lg:ml-[-10px] lg:mr-[-4px] pointer-events-none ${
         endsAtButton ? 'min-w-0 mx-1.5' : 'min-w-[64px] ml-[-10px] mr-[-24px]'
       }`}

@@ -16,7 +16,7 @@ export default function CartNotices() {
       style={{ borderLeft: '3px solid var(--hi-accent)' }}
     >
       <div className="rubik-regular text-sm space-y-1" style={{ color: 'var(--hi-body)' }}>
-        <p className="rubik-medium">Your saved cart was updated</p>
+        <p className="rubik-regular">Your saved cart was updated</p>
         {notices.map((notice) => (
           <p key={notice}>{notice}</p>
         ))}

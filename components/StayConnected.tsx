@@ -1,4 +1,4 @@
-import { FaInstagram, FaYoutube, FaPhone } from 'react-icons/fa';
+import { FaInstagram, FaYoutube, FaWhatsapp } from 'react-icons/fa';
 import { MdEmail } from 'react-icons/md';
 
 interface SocialLink {
@@ -25,9 +25,9 @@ export default function StayConnected() {
       label: 'YouTube'
     },
     {
-      icon: FaPhone,
-      href: 'tel:+918522936657',
-      label: 'Phone'
+      icon: FaWhatsapp,
+      href: 'https://wa.me/918522936657',
+      label: 'WhatsApp'
     }
   ];
 

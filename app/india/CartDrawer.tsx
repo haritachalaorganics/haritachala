@@ -141,7 +141,7 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                         className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <h3 className="rubik-medium text-base" style={{ color: 'var(--hi-heading)' }}>
+                        <h3 className="rubik-regular text-base" style={{ color: 'var(--hi-heading)' }}>
                           {item.name}
                         </h3>
                         {item.category && (
@@ -153,7 +153,7 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                       <button
                         type="button"
                         onClick={() => cartActions.remove(item.id)}
-                        className={`rubik-medium text-xs uppercase px-3 py-2 rounded ${styles.btnQuiet}`}
+                        className={`rubik-regular text-xs uppercase px-3 py-2 rounded ${styles.btnQuiet}`}
                         aria-label={`Remove ${item.name}`}
                       >
                         Remove
@@ -172,18 +172,18 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                               <button
                                 type="button"
                                 onClick={() => cartActions.setQuantity(item.id, key, variant.quantity - 1)}
-                                className={`w-9 h-9 rounded-full text-base ${styles.btnQuiet}`}
+                                className={`rubik-regular w-9 h-9 rounded-full text-base ${styles.btnQuiet}`}
                                 aria-label={`Decrease ${variant.weight} quantity for ${item.name}`}
                               >
                                 −
                               </button>
-                              <span className="rubik-bold text-sm min-w-6 text-center" style={{ color: 'var(--hi-body)' }}>
+                              <span className="rubik-regular text-sm min-w-6 text-center" style={{ color: 'var(--hi-body)' }}>
                                 {variant.quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => cartActions.setQuantity(item.id, key, variant.quantity + 1)}
-                                className={`w-9 h-9 rounded-full text-base ${styles.btnQuiet}`}
+                                className={`rubik-regular w-9 h-9 rounded-full text-base ${styles.btnQuiet}`}
                                 aria-label={`Increase ${variant.weight} quantity for ${item.name}`}
                               >
                                 +
@@ -198,10 +198,10 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
               </ul>
 
               <div>
-                <p className="rubik-bold text-base" style={{ color: 'var(--hi-heading)' }}>
+                <p className="rubik-regular text-base" style={{ color: 'var(--hi-heading)' }}>
                   Total Items: {count}
                 </p>
-                <p className="rubik-bold text-base" style={{ color: 'var(--hi-heading)' }}>
+                <p className="rubik-regular text-base" style={{ color: 'var(--hi-heading)' }}>
                   Product Total: ₹{total}
                 </p>
               </div>
@@ -220,7 +220,7 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                     }
                     className={`w-4 h-4 cursor-pointer ${styles.checkbox}`}
                   />
-                  <span className="rubik-medium text-sm" style={{ color: 'var(--hi-body)' }}>
+                  <span className="rubik-regular text-sm" style={{ color: 'var(--hi-body)' }}>
                     Ship to me
                   </span>
                 </label>
@@ -230,7 +230,7 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                     <div>
                       <label
                         htmlFor="shipping-address"
-                        className="rubik-medium text-sm mb-1 block"
+                        className="rubik-regular text-sm mb-1 block"
                         style={{ color: 'var(--hi-body)' }}
                       >
                         Shipping Address (required)
@@ -264,7 +264,7 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
               <div className="pb-2">
                 <label
                   htmlFor="customer-name"
-                  className="rubik-medium text-sm mb-2 block"
+                  className="rubik-regular text-sm mb-2 block"
                   style={{ color: 'var(--hi-body)' }}
                 >
                   Your Name (required)
@@ -282,7 +282,7 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                   type="button"
                   onClick={handleBuyNow}
                   disabled={!isReady}
-                  className={`mt-3 w-full inline-flex items-center justify-center gap-2 rubik-bold uppercase tracking-wide text-base px-5 py-3 rounded-full disabled:opacity-50 disabled:cursor-not-allowed ${styles.btnPrimary}`}
+                  className={`mt-3 w-full inline-flex items-center justify-center gap-2 rubik-regular uppercase tracking-wide text-base px-5 py-3 rounded-full disabled:opacity-50 disabled:cursor-not-allowed ${styles.btnPrimary}`}
                 >
                   <FaShoppingCart aria-hidden="true" />
                   Buy Now

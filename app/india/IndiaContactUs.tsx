@@ -3,24 +3,25 @@
 /**
  * India-only variant of components/ContactUs.
  * Same content and links, styled as the page footer (Deep Moss with ivory text).
- * The shared ContactUs component is left untouched for every other page.
+ * Used at the bottom of /india and /india/shop: the India details are the defaults below,
+ * so change them here and both pages follow.
  */
 
-import { FaInstagram, FaYoutube, FaPhone, FaFacebookF, FaPhoneAlt } from 'react-icons/fa';
+import { FaInstagram, FaYoutube, FaFacebookF, FaWhatsapp } from 'react-icons/fa';
 import { MdEmail, MdLocationOn } from 'react-icons/md';
 import SlideUp from '@/components/animations/SlideUp';
 import FadeIn from '@/components/animations/FadeIn';
+import { whatsappLink } from '@/lib/whatsapp';
 import IndiaOrnament from './IndiaOrnament';
 import styles from './india-theme.module.css';
 
 interface IndiaContactUsProps {
   bottomImage?: string;
-  imageSize?: 'small' | 'medium' | 'large';
+  imageSize?: 'small' | 'medium' | 'large' | 'xlarge';
   locationTitle?: string;
   address?: string;
   phoneNumber?: string;
   phoneSubtext?: string;
-  socialPhoneHref?: string;
 }
 
 interface SocialLink {
@@ -30,20 +31,20 @@ interface SocialLink {
 }
 
 export default function IndiaContactUs({
-  bottomImage,
-  imageSize = 'medium',
+  bottomImage = '/images/pages/faq/faq.contactUs.namaste.png',
+  imageSize = 'xlarge',
   locationTitle = 'India',
-  address = '',
-  phoneNumber = '',
+  address = 'Sri Sainathuni Dhyana Mandiram, Haritachala, Girivalam Rd, Tiruvannamalai, Tamil Nadu',
+  phoneNumber = '+91 63697 28545',
   phoneSubtext = 'Call or Message us on WhatsApp',
-  socialPhoneHref = '',
 }: IndiaContactUsProps) {
+  const whatsappHref = whatsappLink(phoneNumber);
   const socialLinks: SocialLink[] = [
     { icon: FaInstagram, href: 'https://www.instagram.com/haritachalaorganics/', label: 'Instagram' },
     { icon: MdEmail, href: 'mailto:haritachalaorganics@saimail.com', label: 'Email' },
     { icon: FaYoutube, href: 'https://www.youtube.com/@HaritachalaOrganics', label: 'YouTube' },
     { icon: FaFacebookF, href: 'https://www.facebook.com/haritachalaorganicsusa', label: 'Facebook' },
-    { icon: FaPhone, href: socialPhoneHref, label: 'Phone' },
+    { icon: FaWhatsapp, href: whatsappHref, label: 'WhatsApp' },
   ];
 
   return (
@@ -103,13 +104,26 @@ export default function IndiaContactUs({
               <div className="mx-auto mb-5 h-px w-16" style={{ backgroundColor: 'var(--hi-border)' }} />
 
               <div className="flex justify-center mb-2">
-                <FaPhoneAlt className="w-4 h-4" style={{ color: 'var(--hi-icon)' }} aria-hidden="true" />
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:opacity-70"
+                  style={{ color: 'var(--hi-icon)' }}
+                  aria-label="Chat on WhatsApp"
+                >
+                  <FaWhatsapp className="w-5 h-5" aria-hidden="true" />
+                </a>
               </div>
-              <p
-                className={`${styles.bodyText} rubik-regular text-center mb-1 whitespace-nowrap`}
-                style={{ fontSize: 'clamp(1.25rem, 6.5vw, 1.875rem)', lineHeight: 1.3, fontWeight: 400 }}
-              >
-                {phoneNumber}
+              <p className="rubik-regular text-sm md:text-base text-center mb-1" style={{ color: 'var(--hi-body)' }}>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap hover:opacity-70"
+                >
+                  {phoneNumber}
+                </a>
               </p>
               <p className={`${styles.bodyText} text-center`}>
                 {phoneSubtext}
@@ -123,7 +137,9 @@ export default function IndiaContactUs({
             <div className="flex justify-center">
               <div
                 className={
-                  imageSize === 'small'
+                  imageSize === 'xlarge'
+                    ? 'relative w-72 h-56 md:w-96 md:h-72'
+                    : imageSize === 'small'
                     ? 'relative w-32 h-32 md:w-40 md:h-40'
                     : imageSize === 'large'
                     ? 'relative w-48 h-48 md:w-60 md:h-60'

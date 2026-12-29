@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getProducts } from '@/lib/products';
 import ShopView from './ShopView';
+import IndiaContactUs from '../IndiaContactUs';
 import styles from '../india-theme.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -26,6 +27,7 @@ export default async function IndiaShopPage() {
   return (
     <div className={`relative min-h-screen overflow-x-clip ${styles.theme}`}>
       <ShopView products={products} />
+      <IndiaContactUs />
     </div>
   );
 }

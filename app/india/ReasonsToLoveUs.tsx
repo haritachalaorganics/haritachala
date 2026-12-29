@@ -16,7 +16,6 @@ import SectionWave from './SectionWave';
 
 interface PanelConfig {
   id: string;
-  number: string;
   label: string;
   title: string;
   description: string;
@@ -30,7 +29,6 @@ interface PanelConfig {
 const panels: PanelConfig[] = [
   {
     id: 'organic',
-    number: '01',
     label: 'CHEMICAL FREE',
     title: '100% Organic and Sustainably Grown',
     description:
@@ -47,7 +45,6 @@ const panels: PanelConfig[] = [
   },
   {
     id: 'handpicked',
-    number: '02',
     label: 'HANDPICKED',
     title: 'Every Petal, Hand-Picked with Care',
     description:
@@ -64,7 +61,6 @@ const panels: PanelConfig[] = [
   },
   {
     id: 'sundried',
-    number: '03',
     label: 'NATURALLY PRESERVED',
     title: 'Sun-Dried the Traditional Way',
     description:
@@ -81,7 +77,6 @@ const panels: PanelConfig[] = [
   },
   {
     id: 'women',
-    number: '04',
     label: 'OUR COMMUNITY',
     title: 'Empowering Women. Rooted in Spirit.',
     description:
@@ -263,14 +258,6 @@ function Panel({
         style={{ borderTop: `3px solid ${panel.cardAccentColor}` }}
       >
         <div className={`relative z-10 p-6 md:p-10 lg:p-12 ${isReversed ? 'text-center lg:text-right' : 'text-center lg:text-left'}`}>
-          {/* number sits in the text flow, above the label, so it can never overlap */}
-          <span
-            className="afacad-regular block text-5xl md:text-6xl leading-none mb-3 select-none"
-            style={{ color: panel.cardAccentColor, opacity: 0.45 }}
-            aria-hidden="true"
-          >
-            {panel.number}
-          </span>
           <p
             className={`${styles.eyebrowType} mb-4`}
             style={{ color: panel.labelColor }}
