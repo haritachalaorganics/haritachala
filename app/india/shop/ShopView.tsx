@@ -77,43 +77,45 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
       />
 
       <main className="pt-16 md:pt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-10 pb-6 md:pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-10 pb-8">
           <Link
             href="/india"
-            className={`inline-flex items-center gap-2 h-10 px-4 rounded-full rubik-regular text-sm transition-colors ${styles.btnOutline}`}
+            className={`inline-flex items-center gap-2 h-10 px-4 rounded-full rubik-regular text-sm md:text-base transition-colors ${styles.btnOutline}`}
           >
             <FaArrowLeft size={12} aria-hidden="true" />
             Back to India page
           </Link>
-          <div className="mt-7 md:mt-8">
-            <p className={`${styles.eyebrowType} mb-3 ${styles.eyebrow}`}>Shop the Harvest</p>
-            <h1 className={`afacad-regular text-3xl md:text-5xl uppercase leading-none ${styles.heading}`}>
+          <div className="mt-10 md:mt-8">
+            <p className={`${styles.eyebrowType} mb-4 md:mb-3 ${styles.eyebrow}`}>Shop the Harvest</p>
+            <h1 className={`afacad-regular text-4xl md:text-5xl lg:text-6xl uppercase leading-tight ${styles.heading}`}>
               Products Available in India
             </h1>
           </div>
 
           {showHowToOrder && (
             <div
-              className={`mt-6 rounded-xl p-4 md:p-5 flex items-start justify-between gap-3 ${styles.card}`}
+              className={`mt-8 rounded-xl p-5 md:p-6 ${styles.card}`}
               style={{ borderLeft: '3px solid var(--hi-accent)' }}
             >
-              <p className="rubik-light text-sm leading-relaxed" style={{ color: 'var(--hi-body)' }}>
-                <strong className="rubik-regular">How to Order:</strong> Add any products you want, then open your{' '}
-                <strong className="rubik-regular">Cart</strong> to review your order and send it via WhatsApp. We ship
-                across India, or you can pick up at Haritachala.
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <h2 className={`afacad-regular text-2xl ${styles.heading}`}>How to Order</h2>
+                <button
+                  type="button"
+                  onClick={() => setShowHowToOrder(false)}
+                  className={`flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full ${styles.btnQuiet}`}
+                  aria-label="Dismiss how to order tip"
+                >
+                  <FaTimes size={10} aria-hidden="true" />
+                </button>
+              </div>
+              <p className={styles.bodyText}>
+                Welcome! Add favorites to the cart, then send the order on WhatsApp. We ship across India, or pick up
+                at Haritachala.
               </p>
-              <button
-                type="button"
-                onClick={() => setShowHowToOrder(false)}
-                className={`flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full ${styles.btnQuiet}`}
-                aria-label="Dismiss how to order tip"
-              >
-                <FaTimes size={10} aria-hidden="true" />
-              </button>
             </div>
           )}
 
-          <div className="relative w-full md:w-96 mt-5">
+          <div className="relative w-full md:w-96 mt-8 md:mt-6">
             <IoSearch
               className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5"
               style={{ color: 'var(--hi-primary)' }}
@@ -140,8 +142,8 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
           <CategoryMenu tabs={tabs} activeTab={activeTab} onPick={pickTab} />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 pb-14 md:pb-20">
-          <p className="rubik-regular text-sm mb-5" style={{ color: 'var(--hi-body)' }} aria-live="polite">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 md:pb-20">
+          <p className="rubik-regular text-base mb-6" style={{ color: 'var(--hi-body)' }} aria-live="polite">
             {visible.length} {visible.length === 1 ? 'product' : 'products'} ·{' '}
             {activeTab.id === ALL ? 'All categories' : activeTab.label}
           </p>
@@ -151,7 +153,7 @@ export default function ShopView({ products }: { products: OrganicProduct[] }) {
           </div>
 
           {visible.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 md:gap-x-6 md:gap-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-8">
               {visible.map(({ product, key }) => (
                 <ShopCard
                   key={key}

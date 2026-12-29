@@ -7,7 +7,7 @@ export default function WelcomeSection() {
   return (
     <section
       id="we-are-haritachala"
-      className={`w-full py-14 md:py-24 lg:py-28 -mt-1 relative z-10 ${styles.section} ${styles.grain}`}
+      className={`w-full scroll-mt-4 md:scroll-mt-0 py-14 md:py-24 lg:py-28 -mt-1 relative z-10 ${styles.section} ${styles.grain}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -66,7 +66,7 @@ export default function WelcomeSection() {
               For purchase inquiries, please contact us on WhatsApp at{' '}
               <a
                 href="https://wa.me/916369728545"
-                className={`rubik-regular not-italic whitespace-nowrap underline underline-offset-4 transition-colors ${styles.link}`}
+                className={`rubik-regular not-italic whitespace-nowrap transition-colors ${styles.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

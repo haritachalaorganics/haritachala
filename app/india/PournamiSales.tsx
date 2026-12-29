@@ -54,7 +54,7 @@ export default function PournamiSales({ products }: { products: OrganicProduct[]
   }, [videoOpen]);
 
   return (
-    <section id="pournami-sales" className={`relative ${styles.sectionAlt} ${styles.grain}`}>
+    <section id="pournami-sales" className={`relative scroll-mt-4 md:scroll-mt-0 ${styles.sectionAlt} ${styles.grain}`}>
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24 lg:py-28">
 
         {/* Header */}
