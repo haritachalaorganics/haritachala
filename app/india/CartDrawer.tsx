@@ -7,6 +7,7 @@ import { FaShoppingCart, FaTimes } from 'react-icons/fa';
 import {
   buildWhatsAppLink,
   countCart,
+  getProductCategories,
   getProductId,
   totalCart,
   variantKey,
@@ -69,6 +70,12 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
 
   const imageFor = (itemId: string) =>
     products.find((p) => getProductId(p) === itemId)?.images?.[0] || PLACEHOLDER_IMAGE;
+
+  // Read from the catalog, not the saved cart, so renamed categories show their current name
+  const categoriesFor = (itemId: string) => {
+    const product = products.find((p) => getProductId(p) === itemId);
+    return product ? getProductCategories(product).join(', ') : '';
+  };
 
   const pillButton = `inline-flex items-center justify-center rubik-regular uppercase tracking-widest text-sm px-8 py-3 rounded-full ${styles.btnPrimary}`;
 
@@ -144,9 +151,9 @@ export default function CartDrawer({ products, onClose, shopHref }: CartDrawerPr
                         <h3 className="rubik-regular text-base" style={{ color: 'var(--hi-heading)' }}>
                           {item.name}
                         </h3>
-                        {item.category && (
+                        {categoriesFor(item.id) && (
                           <p className="rubik-light text-xs" style={{ color: 'var(--hi-body)' }}>
-                            {item.category}
+                            {categoriesFor(item.id)}
                           </p>
                         )}
                       </div>
