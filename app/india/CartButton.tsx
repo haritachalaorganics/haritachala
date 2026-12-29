@@ -3,9 +3,8 @@
 import { FaShoppingCart } from 'react-icons/fa';
 import { countCart } from './cartLogic';
 import { useCart } from './cartStore';
-import styles from './india-theme.module.css';
 
-/** Nav bar cart button: icon with a badge on phones, "Cart (n)" on wider screens. */
+/** Nav bar cart button: the cart icon, with a count badge once something is in the cart. */
 export default function CartButton({ onClick }: { onClick: () => void }) {
   const count = countCart(useCart().items);
 
@@ -13,14 +12,14 @@ export default function CartButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className={`relative inline-flex items-center gap-2 h-11 min-w-11 justify-center sm:px-4 rounded-full rubik-regular uppercase tracking-widest text-sm ${styles.btnOutline}`}
+      className="relative inline-flex items-center justify-center w-11 h-11 rounded-full hover:opacity-70"
+      style={{ color: 'var(--hi-primary)' }}
       aria-label={`Open cart, ${count} item${count === 1 ? '' : 's'}`}
     >
-      <FaShoppingCart aria-hidden="true" />
-      <span className="hidden sm:inline">Cart ({count})</span>
+      <FaShoppingCart className="w-6 h-6" aria-hidden="true" />
       {count > 0 && (
         <span
-          className="sm:hidden absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full rubik-medium text-[11px] leading-5 text-center"
+          className="absolute top-0.5 right-0.5 min-w-5 h-5 px-1 rounded-full rubik-medium text-[11px] leading-5 text-center"
           style={{ backgroundColor: 'var(--hi-secondary)', color: 'var(--hi-on-secondary)' }}
         >
           {count}

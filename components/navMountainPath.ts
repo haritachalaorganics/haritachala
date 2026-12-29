@@ -1,6 +1,6 @@
 /**
- * Builds the single SVG path used by NavMountainLine: a naturally flowing line that runs from the
- * end of the logo text, over the Arunachala mountain (centred in the gap), and on to the menu.
+ * Builds the single SVG path used by NavMountainLine: the Arunachala mountain with a short line
+ * running off each foot.
  *
  * The mountain is traced from public/images/pages/menu/arunachala_lineart.png. It is stored in
  * unit coordinates (x runs 0 to 1 across the mountain, y is measured down from its left foot, in
@@ -55,113 +55,42 @@ const MOUNTAIN: ReadonlyArray<readonly [number, number, number, number, number, 
 ];
 
 export interface MountainLineSpec {
-  /** Width of the area the line may use, in px. */
-  width: number;
-  /** y where the line leaves the logo text (the middle of its lowercase letters). */
-  startY: number;
-  /** y of the mountain's feet. */
-  lineY: number;
-  /** y where the line arrives at the menu. */
-  endY: number;
+  /** x of the middle of the mountain. */
+  centerX: number;
+  /** y of the mountain's left foot. */
+  footY: number;
   /** Width of the mountain itself, in px. */
   mountainWidth: number;
-  /** How far the gentle waves may drift above or below the line, in px. */
-  wave: number;
-}
-
-export interface MountainLine {
-  d: string;
-  /** Left and right foot of the mountain, in px, for tests and debugging. */
-  mountain: { x0: number; x1: number; peakY: number; footY: number };
-  /** Highest and lowest y reached by the whole path (control points included), for tests. */
-  yRange: [number, number];
+  /** Length of the short line either side of the mountain, in px. */
+  tail: number;
 }
 
 const f = (n: number) => Math.round(n * 100) / 100;
 
-// Fixed wave patterns (not random, so the line looks the same on every load and never jumps).
-const LEAD_WAVE = [0.9, -0.8, 0.7, -0.9, 0.8, -0.7];
-const RUN_WAVE = [-0.8, 0.9, -0.7, 0.8, -0.9, 0.7];
-const X_JITTER = [0.0, 0.07, -0.06, 0.05, -0.04, 0.06];
-const WAVELENGTH = 78; // roughly one hill-and-valley every 2 x this many px
-
-/**
- * A smooth curve from (xA, yA) to (xB, yB) that drifts gently up and down on the way, leaving A
- * with slope slopeA and arriving at B with slope slopeB (slope = dy/dx). Returns cubic segments.
- */
-function flowingSide(
-  xA: number, yA: number, slopeA: number,
-  xB: number, yB: number, slopeB: number,
-  wave: number, pattern: number[]
-): { segs: string[]; ys: number[] } {
-  const len = xB - xA;
-  if (len < 1) return { segs: [], ys: [] };
-  const n = Math.max(1, Math.round(len / WAVELENGTH));
-  const amp = wave * Math.min(1, len / 110);
-
-  // anchor points along the way; the first and last are fixed, the ones between drift a little
-  const xs: number[] = [xA];
-  const ys: number[] = [yA];
-  for (let i = 1; i < n; i++) {
-    const t = i / n;
-    xs.push(xA + len * t + (X_JITTER[i % X_JITTER.length] * len) / n);
-    // fade the drift out near both ends so the joins stay calm
-    const fade = Math.min(1, Math.min(t, 1 - t) * 3);
-    ys.push(yA + (yB - yA) * t + amp * pattern[(i - 1) % pattern.length] * fade);
-  }
-  xs.push(xB);
-  ys.push(yB);
-
-  // slopes: ends are given, the points between use the neighbours (smooth, no kinks)
-  const m = ys.map((_, i) => {
-    if (i === 0) return slopeA;
-    if (i === ys.length - 1) return slopeB;
-    return (ys[i + 1] - ys[i - 1]) / (xs[i + 1] - xs[i - 1]);
-  });
-
-  const segs: string[] = [];
-  for (let i = 0; i < xs.length - 1; i++) {
-    const dx = (xs[i + 1] - xs[i]) / 3;
-    segs.push(
-      `C${f(xs[i] + dx)} ${f(ys[i] + m[i] * dx)} ${f(xs[i + 1] - dx)} ${f(ys[i + 1] - m[i + 1] * dx)} ${f(xs[i + 1])} ${f(ys[i + 1])}`
-    );
-  }
-  return { segs, ys };
-}
-
-export function buildMountainLine({ width, startY, lineY, endY, mountainWidth, wave }: MountainLineSpec): MountainLine {
-  const s = mountainWidth;
-  const x0 = (width - s) / 2; // left foot: the mountain is centred in the gap
+export function buildMountainLine({ centerX, footY, mountainWidth: s, tail }: MountainLineSpec): string {
   const first = MOUNTAIN[0];
   const last = MOUNTAIN[MOUNTAIN.length - 1];
+  const x0 = centerX - s / 2; // left foot
   const x1 = x0 + s * last[4]; // right foot
-  const y1 = lineY + s * last[5]; // the right foot sits a hair higher than the left
+  const y1 = footY + s * last[5]; // the right foot sits a hair higher than the left
 
-  // slopes of the mountain where the line joins it, so each join is smooth
+  // slopes of the mountain where the tails join it, so each join is smooth
   const slopeIn = first[1] / first[0];
   const slopeOut = (last[5] - last[3]) / (last[4] - last[2]);
+  const third = tail / 3;
 
-  const lead = flowingSide(0, startY, 0, x0, lineY, slopeIn, wave, LEAD_WAVE);
-  const run = flowingSide(x1, y1, slopeOut, width, endY, 0, wave, RUN_WAVE);
+  const lead = `M${f(x0 - tail)} ${f(footY)}C${f(x0 - 2 * third)} ${f(footY)} ${f(x0 - third)} ${f(footY - slopeIn * third)} ${f(x0)} ${f(footY)}`;
+  const mountain = MOUNTAIN.map(
+    (seg) =>
+      `C${f(x0 + s * seg[0])} ${f(footY + s * seg[1])} ${f(x0 + s * seg[2])} ${f(footY + s * seg[3])} ${f(x0 + s * seg[4])} ${f(footY + s * seg[5])}`
+  ).join('');
+  const run = `C${f(x1 + third)} ${f(y1 + slopeOut * third)} ${f(x1 + 2 * third)} ${f(y1)} ${f(x1 + tail)} ${f(y1)}`;
 
-  const parts: string[] = [`M0 ${f(startY)}`, ...lead.segs];
-  let peakY = lineY;
-  let minY = Math.min(startY, lineY, endY, ...lead.ys, ...run.ys);
-  const maxY = Math.max(startY, lineY, endY, ...lead.ys, ...run.ys);
-  for (const seg of MOUNTAIN) {
-    parts.push(
-      `C${f(x0 + s * seg[0])} ${f(lineY + s * seg[1])} ${f(x0 + s * seg[2])} ${f(lineY + s * seg[3])} ${f(x0 + s * seg[4])} ${f(lineY + s * seg[5])}`
-    );
-    peakY = Math.min(peakY, lineY + s * Math.min(seg[1], seg[3], seg[5]));
-  }
-  minY = Math.min(minY, peakY);
-  parts.push(...run.segs);
-
-  return { d: parts.join(''), mountain: { x0, x1, peakY, footY: lineY }, yRange: [minY, maxY] };
+  return lead + mountain + run;
 }
 
 /** Height of the mountain as a fraction of its width (from the traced outline). */
-const MOUNTAIN_ASPECT = 0.2331;
+export const MOUNTAIN_ASPECT = 0.2331;
 
 /**
  * Mountain width for a given free width. It is about 40% of the free width, but never so large
