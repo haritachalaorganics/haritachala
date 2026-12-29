@@ -41,7 +41,7 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
     : product.ingredients;
   // Very long one-word names (e.g. Hanumanthaphalam) need smaller type to stay whole on phones
   const hasLongWord = product.name.split(/\s+/).some((word) => word.length > 14);
-  const nameSize = hasLongWord ? 'text-[15px] min-[390px]:text-base md:text-xl' : 'text-lg md:text-2xl';
+  const nameSize = hasLongWord ? 'text-2xl md:text-xl lg:text-2xl' : 'text-2xl';
   const label = variant ? `${product.name} (${variant.weight})` : product.name;
 
   const selectSize = (index: number) => {
@@ -56,23 +56,24 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
     setQuantity(1);
   };
 
-  const fieldLabel = 'rubik-regular text-[11px] md:text-xs uppercase tracking-wide';
+  const fieldLabel = 'rubik-regular text-sm uppercase tracking-wide';
   const stepButton = 'rubik-regular w-10 md:w-12 h-full text-xl disabled:opacity-30 disabled:cursor-not-allowed';
 
   return (
     <article className={`flex flex-col rounded-xl overflow-hidden ${styles.card}`}>
-      <div className="relative w-full aspect-square bg-[var(--hi-image-placeholder)]">
+      {/* Shorter photo where there is one product per row, so a card still fits on a phone screen */}
+      <div className="relative w-full aspect-[4/3] sm:aspect-square bg-[var(--hi-image-placeholder)]">
         <Image
           src={image}
           alt={product.name}
           fill
           className="object-cover"
-          sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 300px"
+          sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 300px"
           onError={() => setHasImageError(true)}
         />
         {product.bestSeller && (
           <span
-            className="absolute top-2 left-2 rubik-regular text-[10px] md:text-xs uppercase tracking-wide px-2 py-0.5 rounded-full"
+            className="absolute top-3 left-3 rubik-regular text-xs uppercase tracking-wide px-2.5 py-1 rounded-full"
             style={{ backgroundColor: 'var(--hi-badge-in-bg)', color: 'var(--hi-badge-in-text)' }}
           >
             Best seller
@@ -80,18 +81,18 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
         )}
       </div>
 
-      <div className="flex flex-col gap-4 px-3 py-4 sm:p-4 md:p-5 flex-1">
+      <div className="flex flex-col gap-5 p-5 flex-1">
         <div>
           <h2 className={`afacad-regular ${nameSize} leading-tight break-words ${styles.heading}`}>
             {product.name}
           </h2>
-          <p className="rubik-light text-xs mt-1.5" style={{ color: 'var(--hi-body)' }}>
+          <p className={`${styles.bodyText} mt-1.5`}>
             {getProductCategories(product).map(toTitleCase).join(', ')}
           </p>
         </div>
 
         {ingredients && (
-          <p className="rubik-light text-xs break-words" style={{ color: 'var(--hi-body)' }}>
+          <p className={`${styles.bodyText} break-words`}>
             <span className="rubik-regular">Ingredients: </span>
             {ingredients}
           </p>
@@ -99,7 +100,7 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
 
         {/* Sits at the bottom of the card, and is the same height below the price on every card,
             so prices line up across a row whatever the name or ingredients above */}
-        <div className="mt-auto flex flex-col gap-3">
+        <div className="mt-auto flex flex-col gap-4">
           {variants.length > 0 && (
             <div>
               <p className={`${fieldLabel} mb-2`} style={{ color: 'var(--hi-body)' }}>
@@ -115,7 +116,7 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
                       type="button"
                       onClick={() => selectSize(i)}
                       aria-pressed={isSelected}
-                      className="rubik-regular text-xs md:text-sm h-8 px-2.5 rounded-lg border"
+                      className="rubik-regular text-base h-10 px-4 rounded-lg border"
                       style={{
                         borderColor: isSelected ? 'var(--hi-primary)' : 'var(--hi-border-strong)',
                         backgroundColor: isSelected ? 'var(--hi-badge-in-bg)' : 'var(--hi-surface)',
@@ -132,9 +133,9 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
           )}
 
           {variant && (
-            <p className="rubik-regular text-base" style={{ color: 'var(--hi-heading)' }}>
+            <p className="rubik-regular text-xl" style={{ color: 'var(--hi-heading)' }}>
               ₹{variant.price}
-              <span className="rubik-light text-xs" style={{ color: 'var(--hi-body)' }}>
+              <span className="rubik-light text-sm" style={{ color: 'var(--hi-body)' }}>
                 {' '}
                 · {variant.weight}
               </span>
@@ -143,7 +144,7 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
 
           {/* An unavailable product keeps the same height: its pill lies over the hidden controls */}
           <div className="grid">
-            <div className={`col-start-1 row-start-1 flex flex-col gap-3 ${isUnavailable ? 'invisible' : ''}`}>
+            <div className={`col-start-1 row-start-1 flex flex-col gap-4 ${isUnavailable ? 'invisible' : ''}`}>
               <div>
                 <p className={`${fieldLabel} mb-2`} style={{ color: 'var(--hi-body)' }}>
                   Quantity
@@ -164,7 +165,7 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
                   >
                     −
                   </button>
-                  <span className="rubik-regular text-base" aria-live="polite">
+                  <span className="rubik-regular text-lg" aria-live="polite">
                     {quantity}
                   </span>
                   <button
@@ -183,20 +184,20 @@ export default function ShopCard({ product, cartItem, onAdded }: ShopCardProps) 
               <button
                 type="button"
                 onClick={add}
-                className={`w-full h-11 rubik-regular uppercase tracking-wide text-xs md:text-sm rounded-full ${styles.btnPrimary}`}
+                className={`w-full h-12 rubik-regular uppercase tracking-wide text-sm md:text-base rounded-full ${styles.btnPrimary}`}
                 aria-label={`Add ${label} to cart`}
               >
                 Add to cart
               </button>
 
               {/* Always takes its line, so the buttons don't jump when something is added */}
-              <p className="rubik-regular text-xs text-center h-4" style={{ color: 'var(--hi-primary)' }}>
+              <p className="rubik-regular text-sm text-center h-5" style={{ color: 'var(--hi-primary)' }}>
                 {inCart > 0 && `✓ ${inCart} in your cart`}
               </p>
             </div>
             {isUnavailable && (
               <span
-                className={`col-start-1 row-start-1 self-end flex w-full min-h-11 items-center justify-center text-center rubik-regular uppercase tracking-wide text-[11px] md:text-sm px-2 rounded-full ${styles.btnDisabled}`}
+                className={`col-start-1 row-start-1 self-end flex w-full min-h-12 items-center justify-center text-center rubik-regular uppercase tracking-wide text-sm px-2 rounded-full ${styles.btnDisabled}`}
               >
                 {product.stock === false ? 'Out of Stock' : 'Not Available in Cart'}
               </span>
