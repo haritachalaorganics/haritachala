@@ -56,12 +56,12 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 md:h-20">
             {/* Logo */}
-            <Link href="/" className="afacad-italic whitespace-nowrap text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl text-white">
+            <Link href="/" className="afacad-italic whitespace-nowrap text-xl sm:text-2xl md:text-2xl xl:text-3xl text-white">
               Haritachala Organics
             </Link>
 
             {/* Desktop Navigation Links */}
-            <div className="hidden xl:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-6">
               {visibleNavLinks.map((link) => {
                 if (link.name === 'Order Now!') {
                   return (
@@ -78,7 +78,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="afacad-bold text-lg lg:text-xl xl:text-xl whitespace-nowrap text-white hover:opacity-70 transition-opacity"
+                    className="afacad-bold text-base xl:text-xl whitespace-nowrap text-white hover:opacity-70 transition-opacity"
                   >
                     {link.name}
                   </Link>
@@ -86,7 +86,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
               })}
 
               {/* Social Media Icons */}
-              <div className="flex items-center gap-4 ml-2">
+              <div className="flex items-center gap-2.5 xl:gap-4 xl:ml-2">
                 <a
                   href="https://wa.me/19452890980"
                   target="_blank"
@@ -94,7 +94,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
                   className="text-white hover:opacity-70 transition-opacity"
                   aria-label="WhatsApp"
                 >
-                  <RiWhatsappFill className="w-6 h-6 lg:w-7 lg:h-7" />
+                  <RiWhatsappFill className="w-5 h-5 xl:w-7 xl:h-7" />
                 </a>
                 <a
                   href="https://www.instagram.com/haritachalaorganics/"
@@ -103,7 +103,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
                   className="text-white hover:opacity-70 transition-opacity"
                   aria-label="Instagram"
                 >
-                  <RiInstagramFill className="w-6 h-6 lg:w-7 lg:h-7" />
+                  <RiInstagramFill className="w-5 h-5 xl:w-7 xl:h-7" />
                 </a>
                 <a
                   href="https://www.facebook.com/haritachalaorganicsusa"
@@ -112,7 +112,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
                   className="text-white hover:opacity-70 transition-opacity"
                   aria-label="Facebook"
                 >
-                  <RiFacebookFill className="w-6 h-6 lg:w-7 lg:h-7" />
+                  <RiFacebookFill className="w-5 h-5 xl:w-7 xl:h-7" />
                 </a>
                 <a
                   href="http://www.tiktok.com/@haritachalaorganics"
@@ -121,7 +121,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
                   className="text-white hover:opacity-70 transition-opacity"
                   aria-label="TikTok"
                 >
-                  <RiTiktokFill className="w-6 h-6 lg:w-7 lg:h-7" />
+                  <RiTiktokFill className="w-5 h-5 xl:w-7 xl:h-7" />
                 </a>
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
             {/* Mobile/Tablet Menu Button */}
             <button
               onClick={toggleMenu}
-              className="xl:hidden text-white p-2 hover:opacity-70 transition-opacity"
+              className="lg:hidden text-white p-2 hover:opacity-70 transition-opacity"
               aria-label="Toggle menu"
             >
               <HiMenuAlt3 className="w-8 h-8" />
@@ -140,7 +140,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
 
       {/* Mobile/Tablet Menu Overlay */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           {/* Background Overlay */}
           <div
             className="absolute inset-0 bg-[#B3B0D1]"
