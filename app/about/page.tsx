@@ -43,8 +43,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="relative">
-      {/* NavBar positioned absolutely over hero section */}
-      <div className="absolute top-0 left-0 right-0 z-30">
+      {/* NavBar sits above the hero, so it never covers it */}
+      <div className="relative z-30">
         <NavBar />
       </div>
       

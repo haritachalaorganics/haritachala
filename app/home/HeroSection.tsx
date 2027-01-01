@@ -15,7 +15,7 @@ function scrollToAbout(event: React.MouseEvent) {
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full h-[100svh] min-h-[22rem] overflow-hidden bg-white">
+    <section className="relative w-full h-[calc(100svh-4rem)] min-h-[22rem] md:h-auto md:min-h-0 md:aspect-video overflow-hidden bg-white">
       {/* Desktop/Large Tablet Hero Video */}
       <div className="hidden md:block absolute inset-0">
         <video
@@ -44,7 +44,7 @@ export default function HeroSection() {
 
 
       {/* Hero Text Content - Only visible on small screens */}
-      <div className="relative z-20 h-full flex items-start pt-36 [@media(max-height:500px)]:pt-20 justify-center px-4 md:hidden">
+      <div className="relative z-20 h-full flex items-start pt-16 [@media(max-height:500px)]:pt-4 justify-center px-4 md:hidden">
         <Stagger className="text-center max-w-4xl">
           <StaggerItem>
             <h1 className="alegreya-regular text-4xl [@media(max-height:500px)]:text-2xl text-white mb-4 [@media(max-height:500px)]:mb-1 text-center sm:text-center md:text-center">
@@ -72,7 +72,7 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Text and Buttons - Only visible on large screens */}
-      <div className="hidden md:flex relative z-20 h-full items-end pb-16 md:pb-20 lg:pb-20">
+      <div className="hidden md:flex absolute inset-x-0 top-0 h-[min(100%,calc(100svh-5rem))] z-20 items-end [@media(max-height:500px)]:items-start pb-16 md:pb-20 lg:pb-20 [@media(max-height:500px)]:pt-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <Stagger className="max-w-2xl">
             <StaggerItem>

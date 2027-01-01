@@ -7,7 +7,7 @@ import StaggerItem from '@/components/animations/StaggerItem';
 
 export default function InsideScoopHeroSection() {
   return (
-    <section className="relative w-full h-[70vh] lg:h-[85vh] overflow-hidden">
+    <section className="relative w-full aspect-video overflow-hidden">
       {/* Hero Video - All screens */}
       <div className="absolute inset-0">
         <video

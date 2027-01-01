@@ -6,7 +6,7 @@ import FadeIn from '@/components/animations/FadeIn';
 export default function OrderHeroSection() {
   return (
     <section 
-      className="relative w-full pt-24 pb-16 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24"
+      className="relative w-full py-12 md:py-16 lg:py-20"
       style={{ backgroundColor: 'var(--background-blue)' }}
     >
 

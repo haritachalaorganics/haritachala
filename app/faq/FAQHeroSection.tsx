@@ -17,9 +17,6 @@ export default function FAQHeroSection() {
         />
       </div>
 
-      {/* White Gradient Overlay for Navbar */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-white/85 via-white/50 to-transparent pointer-events-none z-10" />
-
       {/* Hero Text Content */}
       
     </section>
