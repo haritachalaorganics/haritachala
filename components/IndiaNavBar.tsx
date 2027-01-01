@@ -146,7 +146,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
           />
 
           {/* Menu Content */}
-          <div className="relative w-full h-full flex flex-col items-center justify-center overflow-y-auto py-12">
+          <div className="relative w-full h-full flex flex-col items-center overflow-y-auto py-12">
             {/* Close Button */}
             <FadeIn delay={0.1}>
               <button
@@ -160,7 +160,7 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
 
             {/* Arunachala Line Art */}
             <FadeIn delay={0.2}>
-              <div className="mb-10 md:mb-12">
+              <div className="mt-auto mb-10 md:mb-12 [@media(max-height:500px)]:hidden">
                 {/* Line art recoloured from the theme: the PNG is used as a mask */}
                 <div
                   role="img"
@@ -176,8 +176,8 @@ export default function IndiaNavBar({ keepVisible = false, action }: IndiaNavBar
             </FadeIn>
 
             {/* Menu Links */}
-            <Stagger>
-              <nav className="flex flex-col items-center gap-5 md:gap-6">
+            <Stagger className="my-auto shrink-0">
+              <nav className="flex flex-col items-center gap-5 md:gap-6 [@media(max-height:500px)]:gap-3">
                 {menuLinks.map((link) => (
                   <StaggerItem key={link.name}>
                     <Link

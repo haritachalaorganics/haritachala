@@ -30,6 +30,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
     { name: 'Inside Scoop', href: '/inside_scoop' },
     { name: 'FAQs', href: '/faq' },
     { name: 'Order Now!', href: '/order' },
+    { name: 'Haritachala Organics India', href: '/india' },
   ];
 
   const visibleNavLinks = showOrderNow
@@ -48,21 +49,19 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
         style={{
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.10)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
+          backgroundColor: 'var(--background-purple)',
           transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 md:h-20">
             {/* Logo */}
-            <Link href="/" className="afacad-italic text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl text-white">
+            <Link href="/" className="afacad-italic whitespace-nowrap text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl text-white">
               Haritachala Organics
             </Link>
 
             {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden xl:flex items-center gap-6">
               {visibleNavLinks.map((link) => {
                 if (link.name === 'Order Now!') {
                   return (
@@ -79,7 +78,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="afacad-bold text-lg lg:text-xl xl:text-xl text-white hover:opacity-70 transition-opacity"
+                    className="afacad-bold text-lg lg:text-xl xl:text-xl whitespace-nowrap text-white hover:opacity-70 transition-opacity"
                   >
                     {link.name}
                   </Link>
@@ -130,7 +129,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
             {/* Mobile/Tablet Menu Button */}
             <button
               onClick={toggleMenu}
-              className="lg:hidden text-white p-2 hover:opacity-70 transition-opacity"
+              className="xl:hidden text-white p-2 hover:opacity-70 transition-opacity"
               aria-label="Toggle menu"
             >
               <HiMenuAlt3 className="w-8 h-8" />
@@ -141,7 +140,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
 
       {/* Mobile/Tablet Menu Overlay */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           {/* Background Overlay */}
           <div
             className="absolute inset-0 bg-[#B3B0D1]"
@@ -149,7 +148,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
           />
 
           {/* Menu Content */}
-          <div className="relative w-full h-full flex flex-col items-center justify-center">
+          <div className="relative w-full h-full flex flex-col items-center overflow-y-auto py-12">
             {/* Close Button */}
             <FadeIn delay={0.1}>
               <button
@@ -163,7 +162,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
 
             {/* Arunachala Line Art */}
             <FadeIn delay={0.2}>
-              <div className="mb-12 md:mb-16">
+              <div className="mt-auto mb-12 md:mb-16 [@media(max-height:500px)]:hidden">
                 <Image
                   src="/images/pages/menu/arunachala_lineart.png"
                   alt="Arunachala"
@@ -175,8 +174,8 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
             </FadeIn>
 
             {/* Menu Links */}
-            <Stagger>
-              <nav className="flex flex-col items-center gap-6 md:gap-8">
+            <Stagger className="my-auto shrink-0">
+              <nav className="flex flex-col items-center gap-6 md:gap-8 [@media(max-height:500px)]:gap-3">
                 {visibleNavLinks.map((link) => {
                   if (link.name === 'Order Now!') {
                     return (
