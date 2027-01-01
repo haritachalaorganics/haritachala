@@ -9,7 +9,7 @@ import SlideUp from '@/components/animations/SlideUp';
 export default function AboutSection() {
   return (
     <>
-      <section className="bg-[var(--background-purple)] py-16 md:py-16 lg:py-16">
+      <section id="about-us" className="bg-[var(--background-purple)] py-16 md:py-16 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Title - Centered on all screens */}
           <SlideUp delay={0.3}>
