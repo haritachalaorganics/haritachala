@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     url: '/india',
     images: [
       {
-        url: '/images/organics_products/hibiscus.png',
-        width: 1200,
-        height: 630,
+        url: '/images/pages/india/general_images/products_1_poster.jpg',
+        width: 1280,
+        height: 960,
         alt: 'Haritachala Organics India Products',
       },
     ],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: 'Haritachala Organics India',
     description:
       'Explore products available in India from Haritachala Organics and connect with us in Tiruvannamalai.',
-    images: ['/images/organics_products/hibiscus.png'],
+    images: ['/images/pages/india/general_images/products_1_poster.jpg'],
   },
   alternates: {
     canonical: '/india',
