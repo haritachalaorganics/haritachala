@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { HiMenuAlt3 } from 'react-icons/hi';
@@ -16,12 +16,6 @@ interface NavBarProps {
 
 export default function NavBar({ showOrderNow = false }: NavBarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -47,10 +41,7 @@ export default function NavBar({ showOrderNow = false }: NavBarProps) {
       <nav
         className="w-full sticky top-0 z-50"
         style={{
-          opacity: isVisible ? 1 : 0,
-          transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
           backgroundColor: 'var(--background-purple)',
-          transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -128,8 +128,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="relative min-h-screen">
-      {/* NavBar */}
-      <div className="absolute top-0 left-0 right-0 z-30">
+      {/* NavBar sits above the hero, so it never covers it */}
+      <div className="relative z-30">
         <NavBar />
       </div>
       

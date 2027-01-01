@@ -6,7 +6,7 @@ import SlideUp from '@/components/animations/SlideUp';
 
 export default function AboutHeroSection() {
   return (
-    <section className="relative w-full h-[50vh] md:h-[70vh] lg:h-[85vh] overflow-hidden bg-white">
+    <section className="relative w-full aspect-video overflow-hidden bg-white">
       {/* Hero Video - All Screen Sizes */}
       <div className="absolute inset-0">
         <video
